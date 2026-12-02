@@ -1,0 +1,65 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Lecture</title></head>
+<body>
+<script src="../_shared/kit.js"></script>
+<script>
+// A teacher in the corner talks while a chalkboard builds the lesson: every line writes a new note with its
+// chalk drawing and number; a full board is wiped clean with the eraser.
+let R, F;
+const CHALK = "'Ink Free', 'Segoe Print', cursive";
+const PER = 4;
+
+window.setup = (reel) => {
+  const info = K.init(reel, { chunk: 4 });
+  R = K.R; F = R.fields;
+  R.beats.forEach((b) => (b.note = (b.tags.note || b.text).replace(/[.!]$/, "")));
+  return info;
+};
+
+function note(b, slot, t, k) {
+  const W = R.w, H = R.h, x = W * 0.1, y = H * (0.1 + slot * 0.13);
+  const s = b.note.slice(0, Math.ceil(b.note.length * K.clamp(k * 1.4)));
+  K.ctx.save();
+  K.ctx.font = `700 ${Math.round(W * 0.05)}px ${CHALK}`;
+  const lines = K.wrap(K.ctx, s, W * 0.56).slice(0, 2);
+  K.ctx.fillStyle = "#f4f1e6"; K.ctx.textBaseline = "top";
+  lines.forEach((l, i) => K.ctx.fillText(l, x + W * 0.18, y + i * W * 0.058));
+  K.ctx.restore();
+  K.P.look = "line"; K.P.glow = slot % 2 ? "#ffd84d" : "#f4f1e6"; K.P.lw = 5;
+  const prop = b.tags.props.find(K.hasProp) || "star";
+  K.with(() => K.prop(prop, 0, 0, W * 0.12, t), x + W * 0.07, y + W * 0.05, 0, K.ease.back(K.clamp(k * 3)));
+  if (b.tags.num && k > 0.6) K.label(K.fmtNum(b.tags.num.value, b.tags.num), W * 0.84, y + W * 0.05, W * 0.05, { family: CHALK });
+}
+
+window.seek = (t) => {
+  const c = K.ctx, W = R.w, H = R.h, B = K.beatAt(t);
+  c.setTransform(1, 0, 0, 1, 0, 0);
+  c.fillStyle = "#cdb995"; c.fillRect(0, 0, W, H);
+  const cam = K.camera(t, { push: 0.04, kick: 0.02, drift: 6, offset: 0 });
+  c.save(); K.applyCam(cam, 0.5, 0.35);
+  K.P.look = "flat"; K.P.lw = 8;
+  K.rect(W * 0.04, H * 0.05, W * 0.92, H * 0.6, { fill: F.board === "white" ? "#f6f7f4" : "#2d4a3c", stroke: "#7a5230", lw: 26 });
+  K.ctx.save(); K.ctx.beginPath(); K.ctx.rect(W * 0.04, H * 0.05, W * 0.92, H * 0.6); K.ctx.clip();
+  K.ctx.globalAlpha = 0.07; for (let i = 0; i < 40; i++) K.rect(K.hash(i) * W, H * 0.05 + K.hash(i + 3) * H * 0.6, 140, 30, { fill: "#fff", stroke: false });
+  K.ctx.restore();
+  K.label(F.subject || R.title || "", W / 2, H * 0.08, W * 0.045, { family: CHALK, weight: 700, fill: "#ffd84d" });
+  const page = Math.floor(B.i / PER);
+  for (let j = page * PER; j <= B.i; j++) {
+    const b = R.beats[j];
+    note(b, j - page * PER, t, j === B.i ? K.seg(t, b.start, b.start + Math.min(1.6, (b.end - b.start) * 0.7)) : 1);
+  }
+  // eraser pass at the end of a full board
+  if (B.i % PER === PER - 1 && B.next) {
+    const k = K.seg(t, B.b.end - 0.5, B.b.end);
+    if (k > 0) { K.P.look = "flat"; K.rect(W * 0.04, H * 0.05, W * 0.92 * k, H * 0.6, { fill: "#2d4a3c", stroke: false }); K.rect(W * 0.04 + W * 0.92 * k - 60, H * (0.2 + 0.3 * Math.sin(k * 20)), 120, 60, { fill: "wood", r: 8 }); }
+  }
+  c.restore();
+  K.P.look = "flat"; K.P.lw = 7;
+  const pose = K.pose(B.lt < 0.8 ? "point" : K.beatPose(B.b.tags, B.i), t, { talk: 1 });
+  const fig = K.figure(W * 0.22, H * 1.02, H * 0.46, { kind: "bean", hair: true, pose, dir: 1, mood: B.b.tags.mood || "happy", mouth: K.mouth(t, B.b), blink: K.blink(t), colors: { shirt: "#3f6f9f", skin: "#e8b48c", hair: "#5a3a24" } });
+  K.line([fig.handF, [fig.handF[0] + 120, fig.handF[1] - 150]], { lw: 8, stroke: "wood2" });
+  K.caption(c, t, { y: H * 0.74, size: W * 0.07, x: W * 0.62, maxW: W * 0.6 });
+  K.endCard(c, t);
+};
+</script>
+</body></html>

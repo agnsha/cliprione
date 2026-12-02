@@ -1,0 +1,62 @@
+{
+ "id": "series",
+ "name": "Series log",
+ "description": "A day-by-day log (I let the AI do X): day, a change in green or red, a note. Example numbers.",
+ "aspect": "9:16",
+ "kind": "text",
+ "voice": true,
+ "end_card": true,
+ "fields": {
+  "theme": {
+   "type": "select",
+   "default": "dark",
+   "help": "Colour theme",
+   "options": [
+    "dark",
+    "light"
+   ]
+  },
+  "captions": {
+   "type": "bool",
+   "default": true,
+   "help": "Word captions from the voice"
+  },
+  "music": {
+   "type": "select",
+   "default": "qkthr",
+   "help": "Music bed (low, ducked)",
+   "options": [
+    "qkthr",
+    "none"
+   ]
+  },
+  "cta": {
+   "type": "text",
+   "default": "Follow for part 2",
+   "help": "End card call to action"
+  }
+ },
+ "example": {
+  "title": "Day 14 of letting AI plan my meals",
+  "hook": "DAY 14 OF LETTING *AI* PLAN MY MEALS",
+  "hook_style": "test",
+  "fields": {},
+  "beats": [
+   {
+    "text": "Day 12 | -$8 | Bought too much spinach",
+    "say": "Day twelve. Bought too much spinach again.",
+    "visual": ""
+   },
+   {
+    "text": "Day 13 | +$14 | Leftovers covered lunch",
+    "say": "Day thirteen. Leftovers covered lunch.",
+    "visual": ""
+   },
+   {
+    "text": "Day 14 | +$21 | Best week so far (example)",
+    "say": "Day fourteen. Best week so far.",
+    "visual": ""
+   }
+  ]
+ }
+}

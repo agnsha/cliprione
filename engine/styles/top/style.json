@@ -1,0 +1,62 @@
+{
+ "id": "top",
+ "name": "Top 5",
+ "description": "A voiced countdown: huge rank number, name and one line, the #1 glowing.",
+ "aspect": "9:16",
+ "kind": "text",
+ "voice": true,
+ "end_card": true,
+ "fields": {
+  "theme": {
+   "type": "select",
+   "default": "dark",
+   "help": "Colour theme",
+   "options": [
+    "dark",
+    "light"
+   ]
+  },
+  "captions": {
+   "type": "bool",
+   "default": true,
+   "help": "Word captions from the voice"
+  },
+  "music": {
+   "type": "select",
+   "default": "qkthr",
+   "help": "Music bed (low, ducked)",
+   "options": [
+    "qkthr",
+    "none"
+   ]
+  },
+  "cta": {
+   "type": "text",
+   "default": "Follow for part 2",
+   "help": "End card call to action"
+  }
+ },
+ "example": {
+  "title": "Top 3 cheapest hobbies",
+  "hook": "TOP 3 *CHEAPEST* HOBBIES",
+  "hook_style": "number",
+  "fields": {},
+  "beats": [
+   {
+    "text": "Running | Shoes and a road",
+    "say": "Number three. Running. Shoes and a road.",
+    "visual": ""
+   },
+   {
+    "text": "Library card | Free books, films, games",
+    "say": "Number two. A library card. Free books and more.",
+    "visual": ""
+   },
+   {
+    "text": "Walking | Costs nothing at all",
+    "say": "And number one. Walking. It costs nothing.",
+    "visual": ""
+   }
+  ]
+ }
+}

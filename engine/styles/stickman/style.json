@@ -1,0 +1,35 @@
+{
+ "id": "stickman",
+ "name": "Stickman",
+ "description": "Hand-drawn stick figures on notebook paper, pencil lines that boil, marker circles around the thing that matters. One figure walking through the story, or two facing off in a versus with names and a score.",
+ "aspect": "9:16",
+ "kind": "drawn",
+ "voice": true,
+ "fields": {
+  "mode": {"type": "select", "default": "versus", "options": ["solo", "versus"], "help": "Solo: one figure acts every line. Versus: two figures, the speaker of each line gestures."},
+  "left_name": {"type": "text", "default": "Him", "help": "Versus: name over the left figure."},
+  "right_name": {"type": "text", "default": "Her", "help": "Versus: name over the right figure."},
+  "left_color": {"type": "color", "default": "#e8473c", "help": "Versus: marker colour of the left side."},
+  "right_color": {"type": "color", "default": "#3f7fd6", "help": "Versus: marker colour of the right side."},
+  "accent": {"type": "color", "default": "#e8473c", "help": "Solo: marker colour for circles and numbers."},
+  "paper": {"type": "select", "default": "notebook", "options": ["notebook", "grid", "plain"], "help": "The paper the figures are drawn on."},
+  "place": {"type": "select", "default": "auto", "options": ["auto", "none", "city", "street", "home", "office", "nature", "beach", "space", "school"], "help": "Pencil background. Auto takes it from each line's words."}
+ },
+ "help_visual": "Tags in a beat's visual: side:left|right (who speaks, versus), score:left|right (adds a point), place:<name>, prop:<name>, mood:happy|sad|shock|angry|think, action:run|walk|point|fight.",
+ "example": {
+  "title": "Saver vs spender: one year",
+  "hook": "Same salary. One year later, one of them is broke.",
+  "hook_style": "test",
+  "fields": {"mode": "versus", "left_name": "Saver", "right_name": "Spender", "left_color": "#2f9a52", "right_color": "#e8473c", "paper": "notebook", "place": "none"},
+  "beats": [
+   {"text": "Same salary. One year later, one of them is broke.", "say": "Same salary. One year later, one of them is broke.", "visual": "side:left mood:think prop:money"},
+   {"text": "He buys a new phone every time one comes out.", "say": "He buys a new phone every time one comes out.", "visual": "side:right prop:phone mood:happy"},
+   {"text": "She keeps hers four years and saves the difference.", "say": "She keeps hers four years and saves the difference.", "visual": "side:left prop:coin score:left"},
+   {"text": "He leases a car he can't afford.", "say": "He leases a car he can't afford.", "visual": "side:right prop:car mood:happy"},
+   {"text": "She buys a used one with cash.", "say": "She buys a used one with cash.", "visual": "side:left prop:money score:left"},
+   {"text": "Then the bills hit at once.", "say": "Then the bills hit at once.", "visual": "side:right prop:bomb mood:shock action:fight"},
+   {"text": "Who are you, honestly?", "say": "Who are you, honestly?", "visual": "side:left mood:think prop:question"}
+  ],
+  "note": "Example story, made up."
+ }
+}

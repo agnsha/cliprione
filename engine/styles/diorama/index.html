@@ -1,0 +1,78 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Diorama</title></head>
+<body>
+<script src="../_shared/kit.js"></script>
+<script>
+// A small 3D world on a round wooden base that fills up line by line: houses, trees, cars, people, towers drop in;
+// rain, snow or fire arrive with the words; a brass plaque on the base counts the years or the number.
+let R, F;
+const D = K.d3;
+const PIECE = { house: "house", home: "house", tree: "tree", car: "car", fire: "fire", money: "bank", bank: "bank", rocket: "tower", chart: "tower", laptop: "tower", heart: "people", trophy: "people", water: "lake", ice: "lake" };
+
+window.setup = (reel) => {
+  const info = K.init(reel, { chunk: 4 });
+  R = K.R; F = R.fields;
+  const pieces = [];
+  let count = null;
+  R.beats.forEach((b, i) => {
+    const kinds = b.tags.props.map((p) => PIECE[p]).filter(Boolean);
+    if (b.tags.piece) kinds.unshift(b.tags.piece);
+    if (!kinds.length) kinds.push(["house", "tree", "people", "car", "tower"][i % 5]);
+    kinds.slice(0, 2).forEach((k, j) => { const n = pieces.length, a = n * 2.4, r = 2 + (n % 3) * 1.6; pieces.push({ kind: k, x: Math.cos(a) * r, z: Math.sin(a) * r, at: b.start + 0.15 + j * 0.3, beat: i }); });
+    b.prevCount = count;
+    if (b.tags.num) count = b.tags.num;
+    b.count = count;
+    b.weather = b.tags.weather || (/rain|storm|flood/i.test(b.text) ? "rain" : /snow|winter|freez/i.test(b.text) ? "snow" : null);
+    b.burn = b.tags.props.includes("fire");
+  });
+  R.pieces = pieces;
+  return info;
+};
+
+function piece(p, t) {
+  const k = K.seg(t, p.at, p.at + 0.6);
+  if (k <= 0) return;
+  const drop = (1 - K.ease.bounce(k)) * 6, sq = 1 + 0.2 * Math.sin(k * Math.PI) * (1 - k);
+  D.push(); D.move(p.x, 0.4 + drop, p.z); D.rotY(p.x * 2); D.scale(1 / sq, sq, 1 / sq);
+  if (p.kind === "house") { D.box(1.6, 1.2, 1.4, "#efe3c8"); D.move(0, 1.2, 0); D.prism(1.8, 0.9, 1.6, "#c8564a"); }
+  else if (p.kind === "tree") { D.cyl(0.15, 0.8, "#7a4a24", 5); D.move(0, 0.7, 0); D.cone(0.7, 1.6, "#4e9a3d", 6); }
+  else if (p.kind === "car") { D.box(1.4, 0.4, 0.7, "#3f7fd6"); D.move(0, 0.4, 0); D.box(0.8, 0.35, 0.65, "#bfe6ff"); }
+  else if (p.kind === "tower") { D.box(1, 3.2, 1, "#a9b8cf"); D.move(0, 3.2, 0); D.cone(0.6, 0.6, "#7d8894", 4); }
+  else if (p.kind === "bank") { D.box(1.8, 0.2, 1.4, "#e8e2d6"); for (const s of [-0.6, 0, 0.6]) { D.push(); D.move(s, 0.2, 0.5); D.cyl(0.12, 1, "#f8f3e6", 6); D.pop(); } D.move(0, 1.2, 0); D.prism(2, 0.6, 1.4, "#e8e2d6"); }
+  else if (p.kind === "lake") D.cyl(1.1, 0.06, "#3ea3e0", 10);
+  else if (p.kind === "fire") { D.box(1.4, 1, 1.2, "#6a5a4a"); }
+  else for (let i = 0; i < 3; i++) { D.push(); D.move((i - 1) * 0.5, 0, (i % 2) * 0.4); D.cone(0.18, 0.55, ["#e8473c", "#ffc531", "#3f7fd6"][i], 5); D.move(0, 0.65, 0); D.sphere(0.16, "#f2c39b", 5, 4); D.pop(); }
+  D.pop();
+}
+
+window.seek = (t) => {
+  const c = K.ctx, W = R.w, H = R.h, B = K.beatAt(t), b = B.b;
+  c.setTransform(1, 0, 0, 1, 0, 0);
+  const night = b.tags.time === "night" || b.weather === "rain";
+  const g = c.createRadialGradient(W / 2, H * 0.45, 100, W / 2, H * 0.45, H * 0.8);
+  g.addColorStop(0, night ? "#3a4560" : "#f4ead8"); g.addColorStop(1, night ? "#151a26" : "#c9b89b");
+  c.fillStyle = g; c.fillRect(0, 0, W, H);
+  const ang = t * 0.18 + B.i * 0.4, dist = 23 - 2 * K.ease.io(B.p);
+  D.begin({ pos: [Math.sin(ang) * dist, 15, Math.cos(ang) * dist], target: [0, -1.5, 0], fov: 46 }, { amb: night ? 0.35 : 0.5, outline: "rgba(40,30,20,.55)" });
+  D.cyl(6.2, 0.4, "#9a6a3c", 24, { cap: "#6fae55" });
+  D.push(); D.move(0, -1.2, 0); D.cyl(6.6, 1.2, "#7a4f2a", 24, { cap: "#8a5a34" }); D.pop();
+  R.pieces.forEach((p) => piece(p, t));
+  D.end(c);
+  // fire on the newest pieces, weather over the scene
+  if (b.burn) R.pieces.filter((p) => p.beat === B.i).forEach((p) => { const s = D.project([p.x, 1.6, p.z]); if (s) { K.P.look = "flat"; K.P.lw = 3; K.prop("fire", s[0], s[1] - 60, 160, t); } });
+  if (b.weather === "rain") K.particles(160, t, 0.7, (i, k, r) => { c.strokeStyle = "rgba(200,220,255,.6)"; c.lineWidth = 3; c.beginPath(); c.moveTo(r(1) * W, k * H); c.lineTo(r(1) * W - 10, k * H + 40); c.stroke(); });
+  if (b.weather === "snow") K.particles(120, t, 5, (i, k, r) => { c.fillStyle = "#fff"; c.beginPath(); c.arc(r(1) * W + Math.sin(k * 8 + i) * 30, k * H, 6, 0, K.TAU); c.fill(); });
+  // brass plaque on the base
+  const pl = D.project([Math.sin(ang) * 6.4, -0.6, Math.cos(ang) * 6.4]);
+  if (b.count && pl) {
+    const n = b.count, from = b.prevCount && b.prevCount.year === n.year ? b.prevCount.value : n.year ? n.value : 0;
+    const v = K.lerp(from, n.value, K.ease.io(K.seg(B.lt, 0.1, 1.2)));
+    c.fillStyle = "#c9a24a"; c.strokeStyle = "#6a4f1a"; c.lineWidth = 6;
+    c.beginPath(); c.roundRect(pl[0] - 220, pl[1] - 50, 440, 100, 14); c.fill(); c.stroke();
+    K.text(c, (F.counter_label ? F.counter_label + " " : "") + K.fmtNum(v, n), pl[0], pl[1] + 4, { size: 54, font: K.font(54, "Georgia, serif", 700), fill: "#3a2a0c" });
+  }
+  K.caption(c, t, { y: H * 0.8, size: W * 0.08 });
+  K.endCard(c, t);
+};
+</script>
+</body></html>

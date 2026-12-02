@@ -1,0 +1,84 @@
+{
+ "id": "ps2",
+ "name": "PS2 cutscene",
+ "description": "A low-poly console cutscene: faceted characters in a foggy set at low resolution, letterbox bars, a hard cut to a new camera angle every line, console subtitles with the speaker's name.",
+ "aspect": "9:16",
+ "kind": "drawn",
+ "voice": true,
+ "fields": {
+  "a_name": {
+   "type": "text",
+   "default": "MARCO",
+   "help": "Name of the first speaker."
+  },
+  "b_name": {
+   "type": "text",
+   "default": "VINCE",
+   "help": "Name of the second speaker."
+  },
+  "place": {
+   "type": "select",
+   "default": "street",
+   "options": [
+    "street",
+    "home",
+    "office"
+   ],
+   "help": "The set."
+  },
+  "a_color": {
+   "type": "color",
+   "default": "#3d4a5c",
+   "help": "First speaker's jacket."
+  },
+  "b_color": {
+   "type": "color",
+   "default": "#6a3a2a",
+   "help": "Second speaker's jacket."
+  }
+ },
+ "help_visual": "Tags: who:a|b (speaker; else they take turns), shot:over|close|close2|wide|low|side, place:street|home|office, mood:sad (head down).",
+ "example": {
+  "title": "The last job",
+  "hook": "You said this was the last job.",
+  "hook_style": "callout",
+  "fields": {
+   "a_name": "MARCO",
+   "b_name": "VINCE",
+   "place": "street"
+  },
+  "beats": [
+   {
+    "text": "You said this was the last job.",
+    "say": "You said this was the last job.",
+    "visual": "who:a shot:close"
+   },
+   {
+    "text": "It is. One more drive, then we're out.",
+    "say": "It is. One more drive, then we're out.",
+    "visual": "who:b shot:over"
+   },
+   {
+    "text": "That's what you said in Miami.",
+    "say": "That's what you said in Miami.",
+    "visual": "who:a shot:low"
+   },
+   {
+    "text": "Miami was different. Get in the car.",
+    "say": "Miami was different. Get in the car.",
+    "visual": "who:b shot:wide"
+   },
+   {
+    "text": "If this goes wrong, I'm done with you.",
+    "say": "If this goes wrong, I'm done with you.",
+    "visual": "who:a shot:close2 mood:sad"
+   },
+   {
+    "text": "Would you get in the car?",
+    "say": "Would you get in the car?",
+    "visual": "who:b shot:side"
+   }
+  ],
+  "note": "Example story, made up."
+ }
+}

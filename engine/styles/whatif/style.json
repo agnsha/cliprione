@@ -1,0 +1,57 @@
+{
+ "id": "whatif",
+ "name": "What if",
+ "description": "A what-if told as an escalating timeline: a flat town that changes each step (flood, freeze, heat, money rain, blast, darkness), a T+ clock that jumps, and people reacting.",
+ "aspect": "9:16",
+ "kind": "drawn",
+ "voice": true,
+ "fields": {
+  "question": {
+   "type": "text",
+   "default": "",
+   "help": "The question in the timeline bar. Empty uses the reel title."
+  }
+ },
+ "help_visual": "Tags: time:<T+ label, e.g. 1_hour> (or a time in the line), fx:flood|freeze|heat|money|boom|dark (or props water/ice/fire/money/bomb), prop:<name>, mood:<mood>, action:run.",
+ "example": {
+  "title": "What if the sun went out?",
+  "hook": "What if the sun went out right now?",
+  "hook_style": "gap",
+  "fields": {
+   "question": "What if the sun went out?"
+  },
+  "beats": [
+   {
+    "text": "What if the sun went out right now?",
+    "say": "What if the sun went out right now?",
+    "visual": "time:NOW mood:think"
+   },
+   {
+    "text": "For 8 minutes, nothing. Light is still on its way.",
+    "say": "For 8 minutes, nothing. Light is still on its way.",
+    "visual": "time:8_minutes mood:happy"
+   },
+   {
+    "text": "Then the sky goes black.",
+    "say": "Then the sky goes black.",
+    "visual": "time:9_minutes fx:dark mood:shock"
+   },
+   {
+    "text": "After a week, it's colder than the North Pole.",
+    "say": "After a week, it's colder than the North Pole.",
+    "visual": "time:1_week fx:freeze mood:sad"
+   },
+   {
+    "text": "In a year, the oceans freeze over.",
+    "say": "In a year, the oceans freeze over.",
+    "visual": "time:1_year fx:freeze mood:shock"
+   },
+   {
+    "text": "Would you rather be underground, or at sea?",
+    "say": "Would you rather be underground, or at sea?",
+    "visual": "time:1_year mood:think"
+   }
+  ],
+  "note": "Example. Rough science for illustration; check before posting."
+ }
+}

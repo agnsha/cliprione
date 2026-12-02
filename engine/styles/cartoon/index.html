@@ -1,0 +1,153 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Cartoon money story</title></head>
+<body>
+<script src="../_shared/kit.js"></script>
+<script>
+// Bold flat cartoon money story: bean-bodied cast, a soft street behind, the object of the story popping in on a burst,
+// big gold numbers, a hard cut to a new framing every ~1.5 s.
+let R, F, bg, bgx;
+const CAST = {
+  hero: { kind: "bean", hat: "cap", colors: { shirt: "#ef7d2d", skin: "#8a5a3c", hat: "#2f9a52" } },
+  friend: { kind: "bean", hair: true, colors: { shirt: "#3f7fd6", skin: "#c98b5e", hair: "#22170f" } },
+  boss: { kind: "bean", hat: "top", colors: { shirt: "#3b3f4a", skin: "#f0c09a" } },
+};
+const TYPES = ["close", "medium", "wide", "medium"];
+
+window.setup = (reel) => {
+  const info = K.init(reel);
+  R = K.R; F = R.fields;
+  CAST.hero.colors.shirt = F.hero_shirt || CAST.hero.colors.shirt;
+  CAST.hero.colors.skin = F.hero_skin || CAST.hero.colors.skin;
+  bg = document.createElement("canvas"); bg.width = R.w / 2; bg.height = R.h / 2; bgx = bg.getContext("2d");
+  return info;
+};
+
+function shotAt(t) {
+  const B = K.beatAt(t), cut = Math.max(0.8, Number(F.cut_every) || 1.5), n = Math.max(1, Math.round(B.d / cut));
+  const j = Math.min(n - 1, Math.floor(B.p * n)), a = B.b.start + (B.d * j) / n;
+  let type = TYPES[(B.i + j) % TYPES.length];
+  if (B.i === 0 && j === 0) type = "close";
+  if (B.b.tags.num && j === n - 1 && n > 1) type = "number";
+  return { B, j, n, type, lt: t - a, start: a, len: B.d / n };
+}
+
+function background(place, pan, t, blur) {
+  const main = K.ctx;
+  K.ctx = bgx;
+  bgx.setTransform(0.5, 0, 0, 0.5, 0, 0);
+  K.P.look = "flat"; K.P.lw = 5;
+  K.place(place, { pan, t });
+  K.ctx = main;
+  main.save();
+  main.filter = `blur(${blur}px)`;
+  main.drawImage(bg, -20, -20, R.w + 40, R.h + 40);
+  main.restore();
+}
+
+function burst(x, y, r, k, t) {
+  if (k <= 0 || k >= 1) return;
+  const c = K.ctx;
+  c.save();
+  c.globalAlpha = 1 - k;
+  c.strokeStyle = "#1b1b22"; c.lineWidth = 8; c.lineCap = "round";
+  for (let i = 0; i < 12; i++) {
+    const a = (i / 12) * K.TAU + 0.2, r0 = r * (0.6 + k * 0.6), r1 = r * (0.9 + k * 1.1);
+    c.beginPath(); c.moveTo(x + Math.cos(a) * r0, y + Math.sin(a) * r0); c.lineTo(x + Math.cos(a) * r1, y + Math.sin(a) * r1); c.stroke();
+  }
+  c.restore();
+}
+
+function who(tags) { return CAST[tags.who] ? tags.who : "hero"; }
+
+function actor(name, x, y, h, t, S, extra = {}) {
+  const tags = S.B.b.tags, c = CAST[name];
+  const pname = extra.pose || K.beatPose(tags, S.B.i);
+  const prevTags = S.B.prev?.tags, from = prevTags ? K.beatPose(prevTags, S.B.i - 1) : "idle";
+  const talk = F.lip_sync === false ? 0 : K.mouth(t, S.B.b);
+  const pose = K.pose(pname, t, { from, k: K.seg(t - S.B.b.start, 0, 0.3), talk: name === "hero" ? 1 : 0.3, walk: extra.walk, run: extra.run });
+  const mood = tags.mood === "think" ? "think" : tags.mood || (S.B.i % 3 === 0 ? "happy" : "idle");
+  return K.figure(x, y, h, { ...c, pose, mood, mouth: name === extra.talker ? talk : 0, blink: K.blink(t, x), dir: extra.dir || 1, hold: extra.hold, look: 0.3 });
+}
+
+function drawProp(name, x, y, s, t, k) {
+  const sc = K.ease.back(K.clamp(k));
+  if (sc <= 0) return;
+  K.with(() => K.prop(name, 0, 0, s, t), x, y, Math.sin(t * 1.3) * 0.05, sc);
+}
+
+window.seek = (t) => {
+  const c = K.ctx;
+  c.setTransform(1, 0, 0, 1, 0, 0);
+  const S = shotAt(t), tags = S.B.b.tags, W = R.w, H = R.h;
+  const place = (F.place && F.place !== "auto" ? F.place : tags.place) || ["street", "city", "street", "home"][Math.floor(S.B.i / 2) % 4];
+  const prop = tags.props.find(K.hasProp);
+  const reveal = S.B.i === 0 && S.j === 0 ? K.seg(S.lt + 0.25, 0, 0.45) : K.seg(S.lt, 0.05, 0.45);
+  const cam = { zoom: 1 + 0.05 * K.ease.io(K.clamp(S.lt / S.len)) + 0.035 * (1 - K.ease.out(K.seg(S.lt, 0, 0.25))), x: K.noise(t * 0.4, S.B.i) * 10, y: K.noise(t * 0.3, 7) * 8, rot: 0 };
+  const name = who(tags);
+  K.P.look = "flat"; K.P.ink = "#1b1b22";
+
+  if (S.type === "close") {
+    background(place, S.B.i * 300 + t * 6, t, 7);
+    c.save(); K.applyCam(cam, 0.5, 0.35);
+    K.P.lw = 9;
+    const hx = W * (S.B.i % 2 ? 0.7 : 0.3);
+    const side = S.B.i % 2 ? -1 : 1;
+    actor(name, hx, H * 1.12, H * 0.95, t, S, { pose: prop ? "talk" : undefined, talker: name, dir: side });
+    if (prop) {
+      const px = W * 0.5 + side * W * 0.27, py = H * 0.4 + K.wave(t, 0.7) * 10;
+      burst(px, py, W * 0.3, K.seg(S.lt + (S.B.i === 0 ? 0.25 : 0), 0.1, 0.7), t);
+      drawProp(prop, px, py, W * 0.36, t, reveal);
+    }
+    c.restore();
+  } else if (S.type === "medium") {
+    background(place, S.B.i * 300 + t * 10, t, 3);
+    c.save(); K.applyCam(cam, 0.5, 0.6);
+    K.P.lw = 6;
+    const side = (S.B.i + S.j) % 2 ? 1 : -1;
+    const hx = W * 0.5 - side * W * 0.18;
+    K.ell(hx, H * 0.84, W * 0.12, W * 0.025, { fill: "rgba(0,0,0,.18)", stroke: false });
+    const other = name === "hero" ? (tags.who2 || (S.B.i % 3 === 2 ? "friend" : null)) : "hero";
+    if (other && CAST[other]) { K.ell(hx + side * W * 0.42, H * 0.84, W * 0.1, W * 0.02, { fill: "rgba(0,0,0,.18)", stroke: false }); actor(other, hx + side * W * 0.42, H * 0.84, H * 0.5, t, S, { pose: "idle", dir: -side }); }
+    actor(name, hx, H * 0.84, H * 0.56, t, S, { talker: name, dir: side });
+    if (prop) {
+      burst(W * 0.5 + side * W * 0.2, other ? H * 0.28 : H * 0.6, W * 0.25, K.seg(S.lt, 0.05, 0.6), t);
+      drawProp(prop, W * 0.5 + side * W * 0.2, (other ? H * 0.28 : H * 0.62) + K.wave(t, 0.8) * 8, W * 0.32, t, reveal);
+    }
+    c.restore();
+  } else if (S.type === "wide") {
+    c.save(); K.applyCam({ ...cam, zoom: cam.zoom + 0.04 }, 0.5, 0.6);
+    K.P.lw = 5;
+    K.place(place, { pan: S.B.i * 300 + t * 30, t });
+    const crowd = 7;
+    for (let i = 0; i < crowd; i++) {
+      const d = K.hash(i + S.B.i * 11), sp = (0.25 + K.hash(i + 3) * 0.3) * (i % 2 ? 1 : -1);
+      const x = ((d * W * 1.4 + t * sp * W * 0.12) % (W * 1.4) + W * 1.4) % (W * 1.4) - W * 0.2;
+      const y = H * (0.7 + K.hash(i + 5) * 0.2), h = H * (0.1 + (y / H - 0.7) * 0.4);
+      const cols = { shirt: ["#ef7d2d", "#3f7fd6", "#e8473c", "#4cb05a", "#ffc531"][i % 5], skin: ["#8a5a3c", "#f0c09a", "#c98b5e"][i % 3] };
+      K.figure(x, y, h, { kind: "bean", colors: cols, pose: K.pose("idle", t + i, { walk: true }), dir: sp > 0 ? 1 : -1, mood: "idle", blink: K.blink(t, i), lw: 3 });
+    }
+    if (prop) drawProp(prop, W * 0.5, H * 0.36 + K.wave(t, 0.6) * 12, W * 0.32, t, reveal);
+    c.restore();
+  } else {
+    // the number shot: a burst field and the figure counting up in gold
+    c.fillStyle = "#ffc531"; c.fillRect(0, 0, W, H);
+    c.save(); c.translate(W / 2, H * 0.42); c.rotate(t * 0.15);
+    for (let i = 0; i < 16; i++) { c.fillStyle = i % 2 ? "#ffb21a" : "#ffd24d"; c.beginPath(); c.moveTo(0, 0); c.arc(0, 0, H, (i / 16) * K.TAU, ((i + 1) / 16) * K.TAU); c.fill(); }
+    c.restore();
+    c.save(); K.applyCam(cam, 0.5, 0.45);
+    const n = tags.num, k = K.ease.out(K.seg(S.lt, 0, Math.min(0.9, S.len * 0.7)));
+    const s = K.fmtNum(n.year ? n.value - 40 * (1 - k) : n.value * k, n);
+    const size = Math.min(W * 0.2, (W * 0.9) / Math.max(4, s.length * 0.62));
+    K.text(c, s, W / 2, H * 0.42, { size, font: K.font(size, "'Arial Black', sans-serif"), fill: "#ffffff", stroke: "#1b1b22", lw: size * 0.22, shadow: "rgba(0,0,0,.35)", sy: 14 });
+    K.P.lw = 7;
+    if (prop) drawProp(prop, W * 0.5, H * 0.24, W * 0.3, t, reveal);
+    c.restore();
+  }
+
+  c.setTransform(1, 0, 0, 1, 0, 0);
+  const cy = Number(F.caption_y) || 0.62;
+  K.caption(c, t, { y: H * cy, size: W * 0.085, font: K.font(W * 0.085, "'Arial Black', 'Segoe UI Black', sans-serif"), stroke: "#1b1b22", lw: W * 0.022, shadow: "rgba(0,0,0,.35)" });
+  K.endCard(c, t, { ctaBg: K.YELLOW });
+};
+</script>
+</body></html>

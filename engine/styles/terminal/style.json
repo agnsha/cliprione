@@ -1,0 +1,67 @@
+{
+ "id": "terminal",
+ "name": "Terminal",
+ "description": "A terminal window: each beat types a command and prints its output.",
+ "aspect": "9:16",
+ "kind": "text",
+ "voice": true,
+ "end_card": true,
+ "fields": {
+  "theme": {
+   "type": "select",
+   "default": "dark",
+   "help": "Colour theme",
+   "options": [
+    "dark",
+    "light"
+   ]
+  },
+  "captions": {
+   "type": "bool",
+   "default": true,
+   "help": "Word captions from the voice"
+  },
+  "music": {
+   "type": "select",
+   "default": "qkthr",
+   "help": "Music bed (low, ducked)",
+   "options": [
+    "qkthr",
+    "none"
+   ]
+  },
+  "cta": {
+   "type": "text",
+   "default": "Follow for part 2",
+   "help": "End card call to action"
+  }
+ },
+ "example": {
+  "title": "One command that saves hours",
+  "hook": "ONE COMMAND THAT SAVED ME *HOURS*",
+  "hook_style": "outcome",
+  "fields": {},
+  "beats": [
+   {
+    "text": "git log --oneline -5 | a1c9f fix login | 77b2e add search",
+    "say": "Want your last five commits on one screen? git log one line, dash five.",
+    "visual": ""
+   },
+   {
+    "text": "git stash | Saved working directory",
+    "say": "Half done and need to switch? Git stash parks it.",
+    "visual": ""
+   },
+   {
+    "text": "git stash pop | Restored changes",
+    "say": "Then git stash pop brings it all back.",
+    "visual": ""
+   }
+  ]
+ },
+ "sfx": {
+  "open": "click",
+  "beat": "click",
+  "end": "ding"
+ }
+}

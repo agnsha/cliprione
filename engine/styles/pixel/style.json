@@ -1,0 +1,18 @@
+{"id": "pixel", "name": "16-bit game", "aspect": "9:16", "kind": "drawn", "voice": true,
+ "description": "A 16-bit game: pixel-sharp world on tiles, a pixel hero, an RPG text box that types each word as it is spoken, a choice menu on questions, hearts, gold and level in the HUD.",
+ "fields": {
+  "hero_name": {"type": "text", "default": "HERO", "help": "Name on the text box."},
+  "npc_name": {"type": "text", "default": "", "help": "Name shown on every second line, when a second character talks."},
+  "hero_color": {"type": "color", "default": "#3f7fd6", "help": "The hero's tunic."},
+  "gold": {"type": "number", "default": 0, "help": "Gold at the start; $ amounts in lines add to it."}
+ },
+ "help_visual": "Tags: place:nature|city|home|desert|beach|night|space|bank|shop, choice:Yes/No (menu), who:<NAME> (speaker), prop:money|coin|sword|heart|gift, mood:happy|sad|shock|angry, action:walk|run|fight.",
+ "example": {"title": "I quit my job to become a farmer", "hook": "I quit my job to grow strawberries.", "hook_style": "story",
+  "fields": {"hero_name": "MAYA", "npc_name": "OLD TOM", "hero_color": "#3f7fd6", "gold": 0},
+  "beats": [
+   {"text": "I quit my office job to grow strawberries.", "say": "I quit my office job to grow strawberries.", "visual": "place:city action:walk"},
+   {"text": "Everyone said I'd be broke in a year.", "say": "Everyone said I'd be broke in a year.", "visual": "place:nature who:OLD_TOM mood:angry"},
+   {"text": "Year one, I lost half the crop to frost.", "say": "Year one, I lost half the crop to frost.", "visual": "place:nature mood:sad"},
+   {"text": "Year two, I sold $40,000 at the market.", "say": "Year two, I sold 40 thousand dollars at the market.", "visual": "place:shop prop:money mood:happy"},
+   {"text": "Would you trade your desk for a farm?", "say": "Would you trade your desk for a farm?", "visual": "place:nature choice:Farm/Desk"}
+  ], "note": "Example story, made up."}}

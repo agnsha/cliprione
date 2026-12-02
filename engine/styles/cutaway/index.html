@@ -1,0 +1,83 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Backyard cutaway</title></head>
+<body>
+<script src="../_shared/kit.js"></script>
+<script>
+// A backyard cut open like an ant farm: lawn and house on top, soil, clay, rock and water below.
+// Every line digs one build into the section, the camera slides to it, and the running total climbs.
+let R, F;
+const ROOMS = { money: "vault", gold: "vault", bank: "vault", water: "pool", fire: "bunker", bomb: "bunker", car: "garage", laptop: "office", book: "library", burger: "kitchen", pizza: "kitchen", trophy: "gym", heart: "cinema", star: "cinema", rocket: "silo", shovel: "tunnel", hammer: "workshop", tree: "garden", key: "safe", diamond: "safe" };
+const SLOT = 0.55; // share of the width one build takes
+
+window.setup = (reel) => {
+  const info = K.init(reel, { chunk: 4 });
+  R = K.R; F = R.fields;
+  let total = Number(F.start_total) || 0;
+  R.beats.forEach((b, i) => {
+    b.room = b.tags.build || ROOMS[b.tags.props.find((p) => ROOMS[p])] || ["bunker", "pool", "garage", "cinema", "tunnel", "office"][i % 6];
+    b.prevTotal = total;
+    if (b.tags.num && !b.tags.num.year && !b.tags.num.pct) total += b.tags.num.value;
+    b.total = total;
+    b.depth = 0.62 + (i % 2) * 0.14;
+  });
+  return info;
+};
+
+function room(name, x, y, w, h, t, k) {
+  // the inside of one build, revealed by k (0 dug soil .. 1 finished)
+  K.rect(x, y, w, h * k, { fill: "#f3ead9", r: 18, lw: 8 });
+  if (k < 1) return;
+  const cx = x + w / 2, by = y + h - 20;
+  K.rect(x, by, w, 20, { fill: "#a79b88", stroke: false });
+  if (name === "pool") { K.rect(x + 20, y + h * 0.35, w - 40, h * 0.6, { fill: "#3ea3e0", r: 12 }); for (let i = 0; i < 4; i++) K.line([[x + 60 + i * w * 0.2, y + h * 0.45 + Math.sin(t * 3 + i) * 6], [x + 120 + i * w * 0.2, y + h * 0.45 + Math.sin(t * 3 + i + 1) * 6]], { stroke: "white", lw: 4 }); }
+  else if (name === "vault") { K.prop("gold", cx - w * 0.22, by - 60, 160, t); K.prop("money", cx + w * 0.2, by - 70, 160, t); }
+  else if (name === "garage") K.prop("car", cx, by - 60, w * 0.6, t);
+  else if (name === "cinema") { K.rect(x + 30, y + 30, w - 60, h * 0.45, { fill: "#16202b" }); K.rect(x + 50, y + 50, w - 100, h * 0.45 - 40, { fill: K.mixc("#3f7fd6", "#ffd84d", (Math.sin(t * 2) + 1) / 2), stroke: false }); for (let i = 0; i < 4; i++) K.rect(x + 40 + i * (w - 80) / 4, by - 60, (w - 100) / 4, 50, { fill: "red", r: 10 }); }
+  else if (name === "office") { K.rect(cx - 150, by - 90, 300, 20, { fill: "wood" }); K.prop("laptop", cx, by - 130, 150, t); }
+  else if (name === "kitchen") { K.rect(x + 30, by - 110, w - 60, 110, { fill: "#d8dde3" }); K.prop("burger", cx, by - 160, 110, t); }
+  else if (name === "gym") { K.rect(cx - 160, by - 120, 320, 14, { fill: "metal2" }); K.circ(cx - 170, by - 113, 50, { fill: "dark" }); K.circ(cx + 170, by - 113, 50, { fill: "dark" }); }
+  else if (name === "silo") K.prop("rocket", cx, y + h * 0.5, h * 0.8, t);
+  else if (name === "safe" || name === "workshop" || name === "library") K.prop(name === "safe" ? "diamond" : name === "library" ? "book" : "hammer", cx, by - 100, 160, t);
+  else if (name === "garden") { K.prop("tree", cx, by - 100, 200, t); K.rect(x, y, w, 40, { fill: "#ffe9a8", stroke: false, alpha: 0.6 }); }
+  else { K.rect(x + 30, by - 90, w * 0.35, 90, { fill: "#6c7a3e" }); K.prop("bolt", cx + w * 0.2, by - 90, 110, t); K.prop("can", cx - w * 0.1, by - 140, 70, t); }
+  K.label(name.toUpperCase(), cx, y + 40, 34, { fill: "#6f747d" });
+}
+
+window.seek = (t) => {
+  const c = K.ctx, W = R.w, H = R.h, B = K.beatAt(t), b = B.b;
+  c.setTransform(1, 0, 0, 1, 0, 0);
+  K.P.look = "flat"; K.P.lw = 6; K.P.ink = "#2a2219";
+  const slot = W * SLOT, target = B.i * slot, from = B.i ? (B.i - 1) * slot : 0;
+  const camX = K.lerp(from, target, K.ease.io(K.seg(B.lt, 0, 0.7))) - W * 0.22 + K.noise(t * 0.3) * 10;
+  const zoom = 1 + 0.05 * K.ease.io(B.p);
+  c.save(); c.translate(W / 2, H / 2); c.scale(zoom, zoom); c.translate(-W / 2 - camX, -H / 2);
+  const x0 = camX - W, x1 = camX + W * 2, gy = H * 0.42;
+  K.rect(x0, 0, x1 - x0, gy, { fill: K.grad(0, 0, 0, gy, ["sky", "sky2"]), stroke: false });
+  for (let i = Math.floor(x0 / 700); i < x1 / 700; i++) K.prop(i % 3 ? "tree" : "house", i * 700 + 300, gy - (i % 3 ? 120 : 140), i % 3 ? 200 : 340, t);
+  const layers = [["#5aa84f", 0.02], ["#8a5a34", 0.16], ["#a87346", 0.18], ["#7b6a5a", 0.18], ["#5c6470", 0.2], ["#3d6e8f", 0.3]];
+  let y = gy;
+  for (const [col, hh] of layers) { K.rect(x0, y, x1 - x0, H * hh, { fill: col, stroke: false }); y += H * hh; }
+  K.particles(60, 0, 1, (i, k, r) => K.circ(x0 + r(1) * (x1 - x0), gy + H * 0.05 + r(2) * H * 0.5, 4 + r(3) * 8, { fill: "rgba(0,0,0,.18)", stroke: false }), 5);
+  R.beats.forEach((x, i) => {
+    if (x.start > t) return;
+    const rx = i * slot + 40, ry = H * (0.47 + (i % 2) * 0.12), rw = slot - 80, rh = H * 0.19;
+    const k = i === B.i ? K.seg(t, x.start + 0.2, x.start + 1.2) : 1;
+    K.line([[rx + rw / 2, gy], [rx + rw / 2, ry]], { stroke: "#3b2a1c", lw: 34 }); // access shaft
+    room(x.room, rx, ry, rw, rh, t, K.ease.out(k));
+    if (i === B.i && k < 1) {
+      const dig = K.pose("hold", t * 2, {});
+      dig.aF = [1.2 + Math.sin(t * 12) * 0.6, 0.4];
+      K.figure(rx + rw * 0.5, ry + rh * k + 4, 220, { kind: "bean", hat: "helmet", pose: dig, mood: "happy", colors: { shirt: "#ffc531", skin: "#c98b5e" }, lw: 5, hold: (hd) => K.prop("shovel", hd[0] + 20, hd[1] + 30, 120, t) });
+    }
+  });
+  c.restore();
+  // running total
+  const v = K.lerp(b.prevTotal, b.total, K.ease.out(K.seg(B.lt, 0.3, 1.3)));
+  c.fillStyle = "rgba(20,16,12,.82)"; c.beginPath(); c.roundRect(W * 0.08, H * 0.04, W * 0.84, 150, 30); c.fill();
+  K.text(c, F.total_label || "TOTAL SPENT", W / 2, H * 0.04 + 40, { size: 32, font: K.font(32, "Consolas, monospace", 700), fill: "#cfc6b6" });
+  K.text(c, K.fmtNum(v, { cash: true }), W / 2, H * 0.04 + 100, { size: 80, font: K.font(80, "'Arial Black', sans-serif"), fill: K.YELLOW });
+  K.caption(c, t, { y: H * 0.86, size: W * 0.075 });
+  K.endCard(c, t);
+};
+</script>
+</body></html>

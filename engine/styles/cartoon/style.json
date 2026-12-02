@@ -1,0 +1,107 @@
+{
+ "id": "cartoon",
+ "name": "Cartoon money story",
+ "description": "Bold flat cartoon cast in a bright town, the money object pops in on a burst, big gold numbers, a new framing every 1-2 seconds. For money and history stories of 90-110 words that end on a question.",
+ "aspect": "9:16",
+ "kind": "drawn",
+ "voice": true,
+ "fields": {
+  "place": {
+   "type": "select",
+   "default": "auto",
+   "options": [
+    "auto",
+    "street",
+    "city",
+    "home",
+    "office",
+    "bank",
+    "shop",
+    "nature",
+    "beach",
+    "desert",
+    "airport",
+    "stage",
+    "night"
+   ],
+   "help": "Where the story happens. Auto picks from each line's words."
+  },
+  "hero_shirt": {
+   "type": "color",
+   "default": "#ef7d2d",
+   "help": "Shirt colour of the main character."
+  },
+  "hero_skin": {
+   "type": "color",
+   "default": "#8a5a3c",
+   "help": "Skin tone of the main character."
+  },
+  "cut_every": {
+   "type": "number",
+   "default": 1.5,
+   "help": "Seconds between camera cuts inside a line (0.8 to 3)."
+  },
+  "caption_y": {
+   "type": "number",
+   "default": 0.62,
+   "help": "Caption height as a share of the frame (0.5 middle, 0.8 low)."
+  },
+  "lip_sync": {
+   "type": "bool",
+   "default": true,
+   "help": "The character's mouth moves with the voice."
+  }
+ },
+ "help_visual": "Each beat's visual may hold tags: place:<street|city|home|office|bank|shop|nature|beach|desert|airport|stage|night> prop:<money|bill|coin|gold|phone|car|house|rocket|planet|fire|clock|laptop|chart|trophy|burger|pizza|bread|bomb|heart|skull|bolt|key|gift|diamond|crown|bag|paperclip|can|ticket|letter|book|sword|tree|water|ice|shovel|hammer|jet|star> mood:<happy|sad|shock|angry|think> who:<hero|friend|boss>. Without tags the line's own words pick them.",
+ "example": {
+  "title": "The bill that could not buy a bus ticket",
+  "hook": "This is a 100 trillion dollar bill.",
+  "hook_style": "gap",
+  "fields": {
+   "place": "auto",
+   "hero_shirt": "#ef7d2d",
+   "hero_skin": "#8a5a3c",
+   "cut_every": 1.5,
+   "caption_y": 0.62,
+   "lip_sync": true
+  },
+  "beats": [
+   {
+    "text": "This is a $100 trillion bill.",
+    "say": "This is a 100 trillion dollar bill.",
+    "visual": "prop:bill mood:happy place:street"
+   },
+   {
+    "text": "It could not buy a bus ticket.",
+    "say": "It could not buy a bus ticket.",
+    "visual": "prop:ticket mood:shock"
+   },
+   {
+    "text": "In 2008 prices doubled every day.",
+    "say": "In 2008, prices doubled every single day.",
+    "visual": "prop:chart place:city"
+   },
+   {
+    "text": "Teachers got paid in trillions.",
+    "say": "Teachers got paid in trillions.",
+    "visual": "who:friend prop:money place:school mood:happy"
+   },
+   {
+    "text": "A loaf of bread cost $550 million.",
+    "say": "A loaf of bread cost 550 million dollars.",
+    "visual": "prop:bread place:shop mood:shock"
+   },
+   {
+    "text": "So people stopped counting the zeros.",
+    "say": "So people stopped counting the zeros.",
+    "visual": "prop:question mood:think"
+   },
+   {
+    "text": "Would you hold a trillion that buys nothing?",
+    "say": "Would you hold a trillion that buys nothing?",
+    "visual": "prop:bill mood:think place:street"
+   }
+  ],
+  "note": "Example only. The 2008 Zimbabwe numbers are illustrative; check every fact before posting."
+ }
+}

@@ -1,0 +1,77 @@
+{
+ "id": "screen",
+ "name": "Screen tutorial",
+ "description": "A browser window (your recording, or a drawn app) where the cursor moves, clicks and zooms per step. visual = x,y from 0 to 1.",
+ "aspect": "9:16",
+ "kind": "text",
+ "voice": true,
+ "end_card": true,
+ "fields": {
+  "recording": {
+   "type": "file",
+   "default": "",
+   "help": "Screen recording video"
+  },
+  "url": {
+   "type": "text",
+   "default": "app.example.com",
+   "help": "Address bar text"
+  },
+  "theme": {
+   "type": "select",
+   "default": "dark",
+   "help": "Colour theme",
+   "options": [
+    "dark",
+    "light"
+   ]
+  },
+  "captions": {
+   "type": "bool",
+   "default": true,
+   "help": "Word captions from the voice"
+  },
+  "music": {
+   "type": "select",
+   "default": "qkthr",
+   "help": "Music bed (low, ducked)",
+   "options": [
+    "qkthr",
+    "none"
+   ]
+  },
+  "cta": {
+   "type": "text",
+   "default": "Follow for part 2",
+   "help": "End card call to action"
+  }
+ },
+ "example": {
+  "title": "Turn on dark mode in 3 clicks",
+  "hook": "DARK MODE IN *3 CLICKS*",
+  "hook_style": "outcome",
+  "fields": {},
+  "beats": [
+   {
+    "text": "Open Settings",
+    "say": "Open settings from the side bar.",
+    "visual": "0.1,0.25"
+   },
+   {
+    "text": "Pick Appearance",
+    "say": "Pick appearance.",
+    "visual": "0.55,0.5"
+   },
+   {
+    "text": "Hit Save",
+    "say": "And hit save.",
+    "visual": "0.85,0.9"
+   }
+  ]
+ },
+ "sfx": {
+  "open": "click",
+  "beat": "click",
+  "end": "ding"
+ }
+}

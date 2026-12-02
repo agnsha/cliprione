@@ -1,0 +1,67 @@
+{
+ "id": "meme",
+ "name": "Meme panels",
+ "description": "Meme panels with Impact text and a big reaction that slams in. Made-up content.",
+ "aspect": "9:16",
+ "kind": "text",
+ "voice": true,
+ "end_card": true,
+ "fields": {
+  "theme": {
+   "type": "select",
+   "default": "dark",
+   "help": "Colour theme",
+   "options": [
+    "dark",
+    "light"
+   ]
+  },
+  "captions": {
+   "type": "bool",
+   "default": true,
+   "help": "Word captions from the voice"
+  },
+  "music": {
+   "type": "select",
+   "default": "qkthr",
+   "help": "Music bed (low, ducked)",
+   "options": [
+    "qkthr",
+    "none"
+   ]
+  },
+  "cta": {
+   "type": "text",
+   "default": "Follow for part 2",
+   "help": "End card call to action"
+  }
+ },
+ "example": {
+  "title": "Me on Monday",
+  "hook": "ME ON *MONDAY* MORNING",
+  "hook_style": "callout",
+  "fields": {},
+  "beats": [
+   {
+    "text": "ALARM RINGS | 😴 | 5 MORE MINUTES",
+    "say": "The alarm rings. Five more minutes.",
+    "visual": ""
+   },
+   {
+    "text": "CHECKS TIME | 😳 | IT IS 9:40",
+    "say": "Checks the time. It is nine forty.",
+    "visual": ""
+   },
+   {
+    "text": "GETS TO WORK | 💀 | MEETING STARTED",
+    "say": "Gets to work. The meeting already started.",
+    "visual": ""
+   }
+  ]
+ },
+ "sfx": {
+  "open": "boom",
+  "beat": "hit",
+  "end": "ding"
+ }
+}

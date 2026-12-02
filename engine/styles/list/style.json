@@ -1,0 +1,62 @@
+{
+ "id": "list",
+ "name": "List",
+ "description": "Numbered list that builds up on screen; the current item lit, older ones dimmed.",
+ "aspect": "9:16",
+ "kind": "text",
+ "voice": true,
+ "end_card": true,
+ "fields": {
+  "theme": {
+   "type": "select",
+   "default": "dark",
+   "help": "Colour theme",
+   "options": [
+    "dark",
+    "light"
+   ]
+  },
+  "captions": {
+   "type": "bool",
+   "default": true,
+   "help": "Word captions from the voice"
+  },
+  "music": {
+   "type": "select",
+   "default": "qkthr",
+   "help": "Music bed (low, ducked)",
+   "options": [
+    "qkthr",
+    "none"
+   ]
+  },
+  "cta": {
+   "type": "text",
+   "default": "Follow for part 2",
+   "help": "End card call to action"
+  }
+ },
+ "example": {
+  "title": "3 apps I delete first",
+  "hook": "3 APPS I *DELETE* ON EVERY NEW PHONE",
+  "hook_style": "number",
+  "fields": {},
+  "beats": [
+   {
+    "text": "The flashlight app",
+    "say": "One. Any flashlight app. Your phone already has one.",
+    "visual": ""
+   },
+   {
+    "text": "Free cleaner apps",
+    "say": "Two. Free cleaner apps. They mostly show ads.",
+    "visual": ""
+   },
+   {
+    "text": "Duplicate browsers",
+    "say": "Three. Extra browsers you never open.",
+    "visual": ""
+   }
+  ]
+ }
+}

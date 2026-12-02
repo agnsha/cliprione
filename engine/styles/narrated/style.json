@@ -1,0 +1,81 @@
+{
+ "id": "narrated",
+ "name": "Narrated post",
+ "description": "A forum story (or >greentext) read aloud over an endless runner background (or your own background video).",
+ "aspect": "9:16",
+ "kind": "text",
+ "voice": true,
+ "end_card": true,
+ "fields": {
+  "mode": {
+   "type": "select",
+   "default": "story",
+   "help": "story or greentext",
+   "options": [
+    "story",
+    "greentext"
+   ]
+  },
+  "background": {
+   "type": "file",
+   "default": "",
+   "help": "Optional background video"
+  },
+  "theme": {
+   "type": "select",
+   "default": "dark",
+   "help": "Colour theme",
+   "options": [
+    "dark",
+    "light"
+   ]
+  },
+  "captions": {
+   "type": "bool",
+   "default": true,
+   "help": "Word captions from the voice"
+  },
+  "music": {
+   "type": "select",
+   "default": "qkthr",
+   "help": "Music bed (low, ducked)",
+   "options": [
+    "qkthr",
+    "none"
+   ]
+  },
+  "cta": {
+   "type": "text",
+   "default": "Follow for part 2",
+   "help": "End card call to action"
+  }
+ },
+ "example": {
+  "title": "AITA for eating my own cake",
+  "hook": "AITA FOR EATING MY OWN *CAKE*?",
+  "hook_style": "callout",
+  "fields": {},
+  "beats": [
+   {
+    "text": "My roommate labelled my cake as hers.",
+    "say": "My roommate put her name on the birthday cake I baked for myself.",
+    "visual": ""
+   },
+   {
+    "text": "I ate a slice anyway.",
+    "say": "I ate a slice anyway. It was my cake.",
+    "visual": ""
+   },
+   {
+    "text": "Now she wants me to pay her back.",
+    "say": "Now she says I owe her for the whole cake.",
+    "visual": ""
+   },
+   {
+    "text": "So, am I wrong here?",
+    "say": "So, am I the one in the wrong?",
+    "visual": ""
+   }
+  ]
+ }
+}

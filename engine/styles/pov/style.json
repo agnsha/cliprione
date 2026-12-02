@@ -1,0 +1,67 @@
+{
+ "id": "pov",
+ "name": "POV",
+ "description": "POV meme: letterbox bars, a big reaction and the line. Made-up content.",
+ "aspect": "9:16",
+ "kind": "text",
+ "voice": true,
+ "end_card": true,
+ "fields": {
+  "theme": {
+   "type": "select",
+   "default": "dark",
+   "help": "Colour theme",
+   "options": [
+    "dark",
+    "light"
+   ]
+  },
+  "captions": {
+   "type": "bool",
+   "default": true,
+   "help": "Word captions from the voice"
+  },
+  "music": {
+   "type": "select",
+   "default": "qkthr",
+   "help": "Music bed (low, ducked)",
+   "options": [
+    "qkthr",
+    "none"
+   ]
+  },
+  "cta": {
+   "type": "text",
+   "default": "Follow for part 2",
+   "help": "End card call to action"
+  }
+ },
+ "example": {
+  "title": "POV: the group project",
+  "hook": "POV: YOU DID THE *WHOLE* GROUP PROJECT",
+  "hook_style": "callout",
+  "fields": {},
+  "beats": [
+   {
+    "text": "The group chat goes quiet | 😶",
+    "say": "The group chat goes quiet.",
+    "visual": ""
+   },
+   {
+    "text": "They present your slides | 🙂",
+    "say": "They present your slides like it was them.",
+    "visual": ""
+   },
+   {
+    "text": "Teacher says great teamwork | 💀",
+    "say": "Teacher says, great teamwork everyone.",
+    "visual": ""
+   }
+  ]
+ },
+ "sfx": {
+  "open": "boom",
+  "beat": "hit",
+  "end": "ding"
+ }
+}

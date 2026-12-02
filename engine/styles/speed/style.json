@@ -1,0 +1,67 @@
+{
+ "id": "speed",
+ "name": "Speed demo",
+ "description": "A running stopwatch while the steps tick off, each with its time.",
+ "aspect": "9:16",
+ "kind": "text",
+ "voice": true,
+ "end_card": true,
+ "fields": {
+  "theme": {
+   "type": "select",
+   "default": "dark",
+   "help": "Colour theme",
+   "options": [
+    "dark",
+    "light"
+   ]
+  },
+  "captions": {
+   "type": "bool",
+   "default": true,
+   "help": "Word captions from the voice"
+  },
+  "music": {
+   "type": "select",
+   "default": "qkthr",
+   "help": "Music bed (low, ducked)",
+   "options": [
+    "qkthr",
+    "none"
+   ]
+  },
+  "cta": {
+   "type": "text",
+   "default": "Follow for part 2",
+   "help": "End card call to action"
+  }
+ },
+ "example": {
+  "title": "Making a budget in 20 seconds",
+  "hook": "A BUDGET IN *20 SECONDS*",
+  "hook_style": "test",
+  "fields": {},
+  "beats": [
+   {
+    "text": "Write your income",
+    "say": "Write down what comes in each month.",
+    "visual": ""
+   },
+   {
+    "text": "List fixed bills",
+    "say": "List the fixed bills.",
+    "visual": ""
+   },
+   {
+    "text": "Split the rest 50/30/20",
+    "say": "Split the rest fifty, thirty, twenty.",
+    "visual": ""
+   },
+   {
+    "text": "Done",
+    "say": "Done.",
+    "visual": ""
+   }
+  ]
+ }
+}

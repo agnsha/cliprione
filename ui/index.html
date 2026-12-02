@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="color-scheme" content="light dark">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; connect-src http://127.0.0.1:*; img-src 'self' data: blob: http://127.0.0.1:* https://i.ytimg.com https://*.jtvnw.net https://*.cdninstagram.com; media-src 'self' blob: http://127.0.0.1:*; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self'">
+  <title>Cliprione</title>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/ui.css">
+  <link rel="icon" href="data:,">
+</head>
+<body>
+  <div class="shell">
+    <aside class="side" aria-label="Cliprione">
+      <div class="brand"><span class="mark" aria-hidden="true"></span><b>Cliprione</b></div>
+      <nav class="nav" aria-label="Pages"></nav>
+      <div class="side-foot">
+        <div class="row" id="ai-status"><span class="dot" id="ai-dot"></span><span id="ai-label">AI not connected</span></div>
+        <div class="row"><span class="ic sm" style="--i:url(../icons/folder.svg)" aria-hidden="true"></span><span id="ws-name">Main</span>
+          <button class="btn quiet icon" id="mute" aria-label="Mute sounds" aria-pressed="false" style="margin-left:auto"><span class="ic" style="--i:url(../icons/speaker_2.svg)" aria-hidden="true"></span></button>
+        </div>
+      </div>
+    </aside>
+    <main class="main" id="main"></main>
+  </div>
+  <script src="core.js"></script>
+  <script src="pages/today.js"></script>
+  <script src="pages/trends.js"></script>
+  <script src="pages/make.js"></script>
+  <script src="pages/media.js"></script>
+  <script src="pages/long.js"></script>
+  <script src="pages/grow.js"></script>
+  <script src="pages/learn.js"></script>
+  <script src="pages/ai.js"></script>
+  <script src="pages/system.js"></script>
+</body>
+</html>

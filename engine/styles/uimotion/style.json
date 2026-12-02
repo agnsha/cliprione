@@ -1,0 +1,67 @@
+{
+ "id": "uimotion",
+ "name": "UI motion",
+ "description": "One interface shape that morphs between states: button, loader, card, done.",
+ "aspect": "9:16",
+ "kind": "text",
+ "voice": true,
+ "end_card": true,
+ "fields": {
+  "theme": {
+   "type": "select",
+   "default": "dark",
+   "help": "Colour theme",
+   "options": [
+    "dark",
+    "light"
+   ]
+  },
+  "captions": {
+   "type": "bool",
+   "default": true,
+   "help": "Word captions from the voice"
+  },
+  "music": {
+   "type": "select",
+   "default": "qkthr",
+   "help": "Music bed (low, ducked)",
+   "options": [
+    "qkthr",
+    "none"
+   ]
+  },
+  "cta": {
+   "type": "text",
+   "default": "Follow for part 2",
+   "help": "End card call to action"
+  }
+ },
+ "example": {
+  "title": "What happens when you tap pay",
+  "hook": "WHAT HAPPENS WHEN YOU TAP *PAY*",
+  "hook_style": "gap",
+  "fields": {},
+  "beats": [
+   {
+    "text": "Tap Pay | 💳",
+    "say": "You tap pay.",
+    "visual": ""
+   },
+   {
+    "text": "Checking | ⏳",
+    "say": "Your bank checks the card.",
+    "visual": ""
+   },
+   {
+    "text": "Approved | ✅",
+    "say": "Approved in under two seconds.",
+    "visual": ""
+   },
+   {
+    "text": "Receipt sent | 📩",
+    "say": "And the receipt lands.",
+    "visual": ""
+   }
+  ]
+ }
+}

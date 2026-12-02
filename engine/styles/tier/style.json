@@ -1,0 +1,72 @@
+{
+ "id": "tier",
+ "name": "Tier list",
+ "description": "S to D tier rows; each beat drops an item into its tier.",
+ "aspect": "9:16",
+ "kind": "text",
+ "voice": true,
+ "end_card": true,
+ "fields": {
+  "tiers": {
+   "type": "text",
+   "default": "S,A,B,C,D",
+   "help": "Tier names, comma separated"
+  },
+  "theme": {
+   "type": "select",
+   "default": "dark",
+   "help": "Colour theme",
+   "options": [
+    "dark",
+    "light"
+   ]
+  },
+  "captions": {
+   "type": "bool",
+   "default": true,
+   "help": "Word captions from the voice"
+  },
+  "music": {
+   "type": "select",
+   "default": "qkthr",
+   "help": "Music bed (low, ducked)",
+   "options": [
+    "qkthr",
+    "none"
+   ]
+  },
+  "cta": {
+   "type": "text",
+   "default": "Follow for part 2",
+   "help": "End card call to action"
+  }
+ },
+ "example": {
+  "title": "Ranking breakfast foods",
+  "hook": "RANKING *BREAKFAST* FOODS",
+  "hook_style": "callout",
+  "fields": {},
+  "beats": [
+   {
+    "text": "Pancakes | S",
+    "say": "Pancakes. S tier, no question.",
+    "visual": ""
+   },
+   {
+    "text": "Cereal | B",
+    "say": "Cereal. B tier. Reliable.",
+    "visual": ""
+   },
+   {
+    "text": "Toast | C",
+    "say": "Plain toast. C tier.",
+    "visual": ""
+   },
+   {
+    "text": "Eggs | A",
+    "say": "Eggs, A tier.",
+    "visual": ""
+   }
+  ]
+ }
+}

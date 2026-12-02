@@ -1,0 +1,69 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Duo</title></head>
+<body>
+<script src="../_shared/kit.js"></script>
+<script>
+// A person asks, an AI character answers. Each answer pins a part card on the board above them, with a running total.
+let R, F;
+
+window.setup = (reel) => {
+  const info = K.init(reel, { chunk: 4 });
+  R = K.R; F = R.fields;
+  let total = 0, n = 0;
+  R.beats.forEach((b) => {
+    b.asker = b.tags.who ? b.tags.who === "person" : /\?\s*$/.test(b.text);
+    if (!b.asker) { n++; b.card = n; total += b.tags.num && !b.tags.num.year ? b.tags.num.value : 0; }
+    b.total = total; b.cards = n;
+  });
+  return info;
+};
+
+function bot(x, y, s, t, talk, mood) {
+  const bob = K.wave(t, 0.5) * s * 0.03;
+  K.line([[x, y - s * 0.62 + bob], [x, y - s * 0.78 + bob]], { lw: 8 });
+  K.circ(x, y - s * 0.8 + bob, s * 0.05, { fill: talk ? "yellow" : "metal" });
+  K.rect(x - s * 0.36, y - s * 0.62 + bob, s * 0.72, s * 0.5, { fill: "#e9eef5", r: s * 0.12 });
+  K.rect(x - s * 0.28, y - s * 0.54 + bob, s * 0.56, s * 0.34, { fill: "#16202b", r: s * 0.08 });
+  const bl = K.blink(t, 4), ey = y - s * 0.4 + bob;
+  for (const d of [-1, 1]) K.ell(x + d * s * 0.12, ey, s * 0.05, s * 0.07 * (1 - bl * 0.9), { fill: "#5fe1ff", stroke: false });
+  const m = talk ? 0.02 + talk * 0.06 : 0.015;
+  K.rect(x - s * 0.08, y - s * 0.3 + bob - m * s / 2, s * 0.16, m * s, { fill: "#5fe1ff", stroke: false, r: 4 });
+  K.rect(x - s * 0.26, y - s * 0.1 + bob, s * 0.52, s * 0.4, { fill: "#d5dde8", r: s * 0.1 });
+  if (mood === "think") K.prop("question", x + s * 0.4, y - s * 0.7, s * 0.25, t);
+}
+
+window.seek = (t) => {
+  const c = K.ctx, W = R.w, H = R.h, B = K.beatAt(t), b = B.b;
+  c.setTransform(1, 0, 0, 1, 0, 0);
+  K.P.look = "flat"; K.P.lw = 7;
+  K.rect(0, 0, W, H, { fill: K.grad(0, 0, 0, H, ["#20304a", "#101826"]), stroke: false });
+  const cam = K.camera(t, { push: 0.05, kick: 0.03, offset: 10 });
+  c.save(); K.applyCam(cam, 0.5, 0.5);
+  // the board of parts
+  K.rect(W * 0.06, H * 0.06, W * 0.88, H * 0.46, { fill: "#f3ede0", r: 24, stroke: "#8a6a44", lw: 14 });
+  const cards = R.beats.filter((x) => x.card && x.start <= t);
+  cards.slice(-6).forEach((x, i) => {
+    const k = K.ease.back(K.seg(t, x.start, x.start + 0.45)), col = i % 2, row = Math.floor(i / 2);
+    const cx = W * (0.29 + col * 0.42), cy = H * (0.13 + row * 0.13);
+    K.with(() => {
+      K.rect(-W * 0.19, -H * 0.05, W * 0.38, H * 0.1, { fill: "white", r: 16, lw: 5 });
+      K.prop(x.tags.props.find(K.hasProp) || "star", -W * 0.12, 0, W * 0.1, t);
+      K.label((x.tags.label || x.text.split(" ").slice(0, 2).join(" ")).toUpperCase(), W * 0.04, -H * 0.012, W * 0.032, { fill: "dark" });
+      if (x.tags.num) K.label(K.fmtNum(x.tags.num.value, x.tags.num), W * 0.04, H * 0.024, W * 0.034, { fill: "money2" });
+      K.circ(0, -H * 0.05, 10, { fill: "red", lw: 3 });
+    }, cx, cy, (K.hash(i) - 0.5) * 0.08, k);
+  });
+  if (b.total) K.label("TOTAL " + K.fmtNum(b.total, { cash: true }), W / 2, H * 0.49, W * 0.05, { fill: "dark" });
+  // the two of them
+  const gy = H * 0.98, talkP = b.asker ? K.mouth(t, b) : 0, talkB = b.asker ? 0 : K.mouth(t, b);
+  K.figure(W * 0.26, gy, H * 0.42, { kind: "bean", hair: true, pose: K.pose(b.asker ? "talk" : "think", t, { talk: b.asker ? 1 : 0 }), mood: b.asker ? "think" : b.tags.mood === "shock" ? "shock" : "happy", mouth: talkP, blink: K.blink(t, 2), colors: { shirt: F.person_color || "#ef7d2d", skin: "#d9a27a", hair: "#2a1d17" } });
+  bot(W * 0.74, gy - H * 0.12, H * 0.3, t, talkB, b.asker ? "think" : null);
+  // speech tail toward whoever talks
+  const sx = b.asker ? W * 0.26 : W * 0.74;
+  K.poly([[sx - 30, H * 0.6], [sx + 30, H * 0.6], [sx, H * 0.64]], { fill: "white", lw: 5 });
+  c.restore();
+  K.caption(c, t, { y: H * 0.57, size: W * 0.065, box: true, boxColor: "rgba(255,255,255,.95)", fill: "#16181d", stroke: "#16181d", lw: 7 });
+  K.endCard(c, t);
+};
+</script>
+</body></html>

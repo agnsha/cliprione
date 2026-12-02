@@ -1,0 +1,62 @@
+{
+ "id": "slides",
+ "name": "Slides",
+ "description": "Clean editorial slides that swipe across, page count in the corner; also good for carousels.",
+ "aspect": "9:16",
+ "kind": "text",
+ "voice": true,
+ "end_card": true,
+ "fields": {
+  "theme": {
+   "type": "select",
+   "default": "dark",
+   "help": "Colour theme",
+   "options": [
+    "dark",
+    "light"
+   ]
+  },
+  "captions": {
+   "type": "bool",
+   "default": true,
+   "help": "Word captions from the voice"
+  },
+  "music": {
+   "type": "select",
+   "default": "qkthr",
+   "help": "Music bed (low, ducked)",
+   "options": [
+    "qkthr",
+    "none"
+   ]
+  },
+  "cta": {
+   "type": "text",
+   "default": "Follow for part 2",
+   "help": "End card call to action"
+  }
+ },
+ "example": {
+  "title": "How to read faster",
+  "hook": "HOW TO READ *2X* FASTER",
+  "hook_style": "outcome",
+  "fields": {},
+  "beats": [
+   {
+    "text": "Stop saying words *in your head*",
+    "say": "First, stop saying every word in your head.",
+    "visual": ""
+   },
+   {
+    "text": "Use a pointer",
+    "say": "Second, run a finger or pen under the line.",
+    "visual": ""
+   },
+   {
+    "text": "Read in *chunks*",
+    "say": "Third, take in three or four words at a time.",
+    "visual": ""
+   }
+  ]
+ }
+}

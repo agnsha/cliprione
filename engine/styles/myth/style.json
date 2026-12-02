@@ -1,0 +1,62 @@
+{
+ "id": "myth",
+ "name": "Myth busted",
+ "description": "MYTH card with the claim, then a BUSTED or TRUE stamp slams on.",
+ "aspect": "9:16",
+ "kind": "text",
+ "voice": true,
+ "end_card": true,
+ "fields": {
+  "theme": {
+   "type": "select",
+   "default": "dark",
+   "help": "Colour theme",
+   "options": [
+    "dark",
+    "light"
+   ]
+  },
+  "captions": {
+   "type": "bool",
+   "default": true,
+   "help": "Word captions from the voice"
+  },
+  "music": {
+   "type": "select",
+   "default": "qkthr",
+   "help": "Music bed (low, ducked)",
+   "options": [
+    "qkthr",
+    "none"
+   ]
+  },
+  "cta": {
+   "type": "text",
+   "default": "Follow for part 2",
+   "help": "End card call to action"
+  }
+ },
+ "example": {
+  "title": "Myths about sleep",
+  "hook": "3 SLEEP *MYTHS* YOU STILL BELIEVE",
+  "hook_style": "myth",
+  "fields": {},
+  "beats": [
+   {
+    "text": "Myth: you can catch up on sleep at the weekend | BUSTED",
+    "say": "Myth one. You can catch up on sleep at the weekend. Busted.",
+    "visual": ""
+   },
+   {
+    "text": "Myth: screens before bed keep you up | TRUE",
+    "say": "Myth two. Screens before bed keep you awake. Mostly true.",
+    "visual": ""
+   },
+   {
+    "text": "Myth: cheese gives you nightmares | BUSTED",
+    "say": "Myth three. Cheese gives you nightmares. Busted.",
+    "visual": ""
+   }
+  ]
+ }
+}

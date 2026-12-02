@@ -1,0 +1,57 @@
+{
+ "id": "tv",
+ "name": "CRT TV",
+ "description": "An old CRT set: glowing phosphor line-art figures and places, scanlines, bloom, a rolling bar, and static with a new channel number between lines.",
+ "aspect": "9:16",
+ "kind": "drawn",
+ "voice": true,
+ "fields": {
+  "phosphor": {
+   "type": "select",
+   "default": "green",
+   "options": [
+    "green",
+    "amber",
+    "white"
+   ],
+   "help": "Colour of the glowing picture."
+  }
+ },
+ "help_visual": "Tags: place:<name>, prop:<name>, mood:happy|sad|shock|angry|think, action:walk|run|point.",
+ "example": {
+  "title": "Late night channel surfing",
+  "hook": "Every channel at 3 AM is the same three things.",
+  "hook_style": "callout",
+  "fields": {
+   "phosphor": "green"
+  },
+  "beats": [
+   {
+    "text": "Every channel at 3 AM is the same three things.",
+    "say": "Every channel at 3 AM is the same three things.",
+    "visual": "place:home mood:think"
+   },
+   {
+    "text": "Channel three: a man selling a knife that cuts a shoe.",
+    "say": "Channel three: a man selling a knife that cuts a shoe.",
+    "visual": "prop:sword mood:happy"
+   },
+   {
+    "text": "Channel four: a psychic who can't see the weather.",
+    "say": "Channel four: a psychic who can't see the weather.",
+    "visual": "prop:bolt mood:shock place:nature"
+   },
+   {
+    "text": "Channel five: a car you can win if you call now.",
+    "say": "Channel five: a car you can win if you call now.",
+    "visual": "prop:car place:city mood:happy"
+   },
+   {
+    "text": "So which one did you call?",
+    "say": "So which one did you call?",
+    "visual": "prop:phone mood:think"
+   }
+  ],
+  "note": "Example story, made up."
+ }
+}

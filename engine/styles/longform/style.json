@@ -1,0 +1,91 @@
+{
+ "id": "longform",
+ "name": "Long video 16:9",
+ "description": "16:9 narrated long video for YouTube: chapter title cards, the pictures or clips you pick with slow pans (a drawn place when there are none), word-by-word narration captions and a progress bar per chapter.",
+ "aspect": "16:9",
+ "kind": "drawn",
+ "voice": true,
+ "fields": {
+  "look": {
+   "type": "select",
+   "default": "doc",
+   "options": [
+    "doc",
+    "paper"
+   ],
+   "help": "Dark documentary or warm paper title cards."
+  },
+  "chapters": {
+   "type": "longtext",
+   "default": "",
+   "help": "Filled by the long video renderer: [{title, start, end, media: [paths]}]."
+  }
+ },
+ "example": {
+  "title": "The Town That Sold Its Name",
+  "hook": "In 2004 a small town agreed to rename itself for money.",
+  "hook_style": "gap",
+  "fields": {
+   "look": "doc",
+   "chapters": [
+    {
+     "title": "The Town That Sold Its Own Name",
+     "start": 0.0,
+     "media": [],
+     "end": 13.4
+    },
+    {
+     "title": "What Happened Next",
+     "start": 13.4,
+     "media": [],
+     "end": 26.34
+    }
+   ]
+  },
+  "beats": [
+   {
+    "text": "In 2004 a small town agreed to rename itself for money.",
+    "say": "In 2004 a small town agreed to rename itself for money.",
+    "visual": "",
+    "start": 2.1,
+    "end": 6.88
+   },
+   {
+    "text": "A website offered every family a cash payment.",
+    "say": "A website offered every family a cash payment.",
+    "visual": "place:street",
+    "start": 6.88,
+    "end": 10.52
+   },
+   {
+    "text": "The vote passed by eleven votes.",
+    "say": "The vote passed by eleven votes.",
+    "visual": "place:city",
+    "start": 10.52,
+    "end": 13.4
+   },
+   {
+    "text": "Tourists came to take photos of the sign.",
+    "say": "Tourists came to take photos of the sign.",
+    "visual": "place:street",
+    "start": 15.5,
+    "end": 19.14
+   },
+   {
+    "text": "Then the company went quiet, and the money stopped.",
+    "say": "Then the company went quiet, and the money stopped.",
+    "visual": "place:office",
+    "start": 19.14,
+    "end": 23.16
+   },
+   {
+    "text": "Would your town sell its name?",
+    "say": "Would your town sell its name?",
+    "visual": "place:nature",
+    "start": 23.16,
+    "end": 26.04
+   }
+  ],
+  "note": "Example story, made up."
+ }
+}

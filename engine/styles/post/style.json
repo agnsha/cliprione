@@ -1,0 +1,82 @@
+{
+ "id": "post",
+ "name": "Post card",
+ "description": "A social post or thread: cards slide up, the text types in time with the voice, likes tick up.",
+ "aspect": "9:16",
+ "kind": "text",
+ "voice": true,
+ "end_card": true,
+ "fields": {
+  "name": {
+   "type": "text",
+   "default": "Maya Builds",
+   "help": "Display name"
+  },
+  "handle": {
+   "type": "text",
+   "default": "@mayabuilds",
+   "help": "Handle"
+  },
+  "likes": {
+   "type": "text",
+   "default": "12.4K",
+   "help": "Like count to count up to"
+  },
+  "theme": {
+   "type": "select",
+   "default": "dark",
+   "help": "Colour theme",
+   "options": [
+    "dark",
+    "light"
+   ]
+  },
+  "captions": {
+   "type": "bool",
+   "default": true,
+   "help": "Word captions from the voice"
+  },
+  "music": {
+   "type": "select",
+   "default": "qkthr",
+   "help": "Music bed (low, ducked)",
+   "options": [
+    "qkthr",
+    "none"
+   ]
+  },
+  "cta": {
+   "type": "text",
+   "default": "Follow for part 2",
+   "help": "End card call to action"
+  }
+ },
+ "example": {
+  "title": "The best career advice I got",
+  "hook": "THE *BEST* ADVICE I EVER GOT AT WORK",
+  "hook_style": "callout",
+  "fields": {},
+  "beats": [
+   {
+    "text": "Write down what you did every Friday.",
+    "say": "Write down what you did every Friday.",
+    "visual": ""
+   },
+   {
+    "text": "At review time you will have a year of proof.",
+    "say": "At review time, you will have a whole year of proof.",
+    "visual": ""
+   },
+   {
+    "text": "Nobody remembers your wins but you.",
+    "say": "Nobody remembers your wins except you.",
+    "visual": ""
+   }
+  ]
+ },
+ "sfx": {
+  "open": "pop",
+  "beat": "pop",
+  "end": "ding"
+ }
+}

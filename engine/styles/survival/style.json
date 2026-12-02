@@ -1,0 +1,74 @@
+{
+ "id": "survival",
+ "name": "Survival story",
+ "description": "A lone survivor in silhouette landscapes, dawn to night line by line, a DAY counter, hunger / water / energy bars, and a camp that grows as days pass.",
+ "aspect": "9:16",
+ "kind": "drawn",
+ "voice": true,
+ "fields": {
+  "place": {
+   "type": "select",
+   "default": "island",
+   "options": [
+    "island",
+    "forest",
+    "snow",
+    "desert"
+   ],
+   "help": "Where the survivor is stranded."
+  },
+  "start_day": {
+   "type": "number",
+   "default": 1,
+   "help": "Day number at the first line."
+  }
+ },
+ "help_visual": "Tags: day:<n> (or say 'day 12' in the line), time:dawn|day|dusk|night, prop:fire|house|water|tree|hammer|sword|rocket (fire, shelter, spear, flare stay in the camp), mood:<mood>, action:walk|run.",
+ "example": {
+  "title": "30 days on a desert island",
+  "hook": "Day 1. Nothing but a knife and the clothes on my back.",
+  "hook_style": "test",
+  "fields": {
+   "place": "island",
+   "start_day": 1
+  },
+  "beats": [
+   {
+    "text": "Day 1. Nothing but a knife and the clothes on my back.",
+    "say": "Day 1. Nothing but a knife and the clothes on my back.",
+    "visual": "mood:sad action:walk"
+   },
+   {
+    "text": "Day 2. Fire first, or the nights will kill me.",
+    "say": "Day 2. Fire first, or the nights will kill me.",
+    "visual": "prop:fire mood:think"
+   },
+   {
+    "text": "Day 5. Rain. I finally have water.",
+    "say": "Day 5. Rain. I finally have water.",
+    "visual": "prop:water mood:happy time:day"
+   },
+   {
+    "text": "Day 9. A shelter from palm leaves.",
+    "say": "Day 9. A shelter from palm leaves.",
+    "visual": "prop:hammer mood:happy time:dusk"
+   },
+   {
+    "text": "Day 17. A storm takes half of it.",
+    "say": "Day 17. A storm takes half of it.",
+    "visual": "prop:bolt mood:shock time:night"
+   },
+   {
+    "text": "Day 30. A ship on the horizon.",
+    "say": "Day 30. A ship on the horizon.",
+    "visual": "prop:rocket mood:happy time:dawn"
+   },
+   {
+    "text": "Would you have lasted?",
+    "say": "Would you have lasted?",
+    "visual": "mood:think"
+   }
+  ],
+  "note": "Example story, made up."
+ }
+}

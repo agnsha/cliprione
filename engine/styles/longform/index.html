@@ -1,0 +1,83 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Long video</title></head>
+<body>
+<script src="../_shared/kit.js"></script>
+<script>
+// 16:9 narrated long video. fields.chapters = [{title, start, end, media: [file paths of images or clips]}].
+// Each chapter opens on a title card, then its pictures play under the narration with slow pans; clips are seeked frame
+// by frame. Without pictures a drawn place stands in. A thin bar per chapter shows where the viewer is.
+let R, F, CH = [];
+const media = {};
+
+window.setup = async (reel) => {
+  const info = K.init(reel, { w: 1920, h: 1080, chunk: 7 });
+  R = K.R; F = R.fields;
+  CH = (F.chapters || []).map((c, i) => ({ ...c, i, media: c.media || [] }));
+  if (!CH.length) CH = [{ title: R.title || "", start: 0, end: K.dur, media: [], i: 0 }];
+  const load = (p) => new Promise((res) => {
+    const url = /^(file|https?):/.test(p) ? p : "file:///" + p.replace(/\\/g, "/");
+    if (/\.(mp4|mov|webm|mkv)$/i.test(p)) {
+      const v = document.createElement("video");
+      v.muted = true; v.preload = "auto"; v.src = url;
+      v.onloadeddata = () => res((media[p] = v)); v.onerror = () => res(null);
+    } else { const im = new Image(); im.onload = () => res((media[p] = im)); im.onerror = () => res(null); im.src = url; }
+  });
+  await Promise.all(CH.flatMap((c) => c.media).map(load));
+  return info;
+};
+
+const LOOKS = { doc: { bg: "#0e1013", ink: "#f2f2ee", accent: K.YELLOW, card: "#0e1013" }, paper: { bg: "#efe6d2", ink: "#1d1b17", accent: "#c8482c", card: "#efe6d2" } };
+
+function cover(c, src, t, seedI) {
+  const W = R.w, H = R.h, sw = src.videoWidth || src.width, sh = src.videoHeight || src.height;
+  const z = 1.06 + 0.06 * K.ease.io(K.clamp(t / 8)), s = Math.max(W / sw, H / sh) * z;
+  const dx = (K.hash(seedI) - 0.5) * W * 0.06 * K.clamp(t / 8), dy = (K.hash(seedI + 3) - 0.5) * H * 0.05 * K.clamp(t / 8);
+  c.drawImage(src, (W - sw * s) / 2 + dx, (H - sh * s) / 2 + dy, sw * s, sh * s);
+}
+
+window.seek = async (t) => {
+  const c = K.ctx, W = R.w, H = R.h, L = LOOKS[F.look] || LOOKS.doc;
+  c.setTransform(1, 0, 0, 1, 0, 0);
+  const ch = CH.find((x) => t >= x.start && t < x.end) || CH[CH.length - 1], lt = t - ch.start, B = K.beatAt(t);
+  const pics = ch.media.map((p) => media[p]).filter(Boolean);
+  if (pics.length) {
+    const span = Math.max(1, (ch.end - ch.start - 2) / pics.length), k = Math.min(pics.length - 1, Math.floor(Math.max(0, lt - 2) / span));
+    const src = pics[k], local = Math.max(0, lt - 2 - k * span);
+    if (src.tagName === "VIDEO") {
+      const want = local % Math.max(0.5, src.duration || 1);
+      if (Math.abs(src.currentTime - want) > 0.01) await new Promise((res) => { src.onseeked = res; src.currentTime = want; setTimeout(res, 1500); });
+    }
+    cover(c, src, local, ch.i * 10 + k);
+    const g = c.createLinearGradient(0, H * 0.55, 0, H);
+    g.addColorStop(0, "rgba(0,0,0,0)"); g.addColorStop(1, "rgba(0,0,0,.7)");
+    c.fillStyle = g; c.fillRect(0, 0, W, H);
+  } else {
+    K.P.look = "flat"; K.P.lw = 5;
+    c.save(); c.translate(W / 2, H / 2); c.scale(1.08, 1.08); c.translate(-W / 2, -H / 2);
+    K.place(B.b.tags.place || ["city", "nature", "street", "office", "space"][ch.i % 5], { t, pan: t * 18 + ch.i * 400 });
+    c.restore();
+    c.fillStyle = F.look === "paper" ? "rgba(239,230,210,.35)" : "rgba(10,12,16,.45)"; c.fillRect(0, 0, W, H);
+  }
+  // chapter title card over the first two seconds of a chapter
+  const card = 1 - K.seg(lt, 1.6, 2.1);
+  if (card > 0) {
+    c.save(); c.globalAlpha = card;
+    c.fillStyle = L.card; c.fillRect(0, 0, W, H);
+    const k = K.ease.out(K.seg(lt, 0, 0.6));
+    K.text(c, `CHAPTER ${ch.i + 1}`, W * 0.1, H * 0.42, { size: 34, font: K.font(34, "Consolas, monospace", 700), align: "left", fill: L.accent });
+    c.globalAlpha = card * k;
+    K.text(c, ch.title || "", W * 0.1 + (1 - k) * 60, H * 0.53, { size: 92, font: K.font(92, "'Segoe UI', 'Arial', sans-serif", 800), align: "left", fill: L.ink });
+    c.fillStyle = L.accent; c.fillRect(W * 0.1, H * 0.62, W * 0.25 * k, 8);
+    c.restore();
+  } else K.caption(c, t, { y: H * 0.86, size: 58, font: K.font(58, "'Segoe UI', Arial, sans-serif", 800), maxW: W * 0.7, upper: false, stroke: "#000", lw: 12 });
+  // progress: one segment per chapter, the current one filling
+  const gap = 8, bw = (W - 96 - gap * (CH.length - 1)) / CH.length;
+  CH.forEach((x, i) => {
+    const fill = t >= x.end ? 1 : t < x.start ? 0 : (t - x.start) / (x.end - x.start);
+    c.fillStyle = "rgba(255,255,255,.22)"; c.fillRect(48 + i * (bw + gap), H - 26, bw, 6);
+    c.fillStyle = i === ch.i ? K.YELLOW : "rgba(255,255,255,.8)"; c.fillRect(48 + i * (bw + gap), H - 26, bw * fill, 6);
+  });
+  K.endCard(c, t);
+};
+</script>
+</body></html>

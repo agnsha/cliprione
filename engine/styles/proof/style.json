@@ -1,0 +1,57 @@
+{
+ "id": "proof",
+ "name": "Before / after",
+ "description": "Before and after with a wipe that reveals the result.",
+ "aspect": "9:16",
+ "kind": "text",
+ "voice": true,
+ "end_card": true,
+ "fields": {
+  "theme": {
+   "type": "select",
+   "default": "dark",
+   "help": "Colour theme",
+   "options": [
+    "dark",
+    "light"
+   ]
+  },
+  "captions": {
+   "type": "bool",
+   "default": true,
+   "help": "Word captions from the voice"
+  },
+  "music": {
+   "type": "select",
+   "default": "qkthr",
+   "help": "Music bed (low, ducked)",
+   "options": [
+    "qkthr",
+    "none"
+   ]
+  },
+  "cta": {
+   "type": "text",
+   "default": "Follow for part 2",
+   "help": "End card call to action"
+  }
+ },
+ "example": {
+  "title": "My desk before and after",
+  "hook": "MY DESK *BEFORE* AND AFTER",
+  "hook_style": "outcome",
+  "fields": {},
+  "beats": [
+   {
+    "text": "Cables everywhere | One cable tray",
+    "say": "Before, cables everywhere. After, one cable tray.",
+    "visual": ""
+   },
+   {
+    "text": "Two lamps | One light bar",
+    "say": "Two lamps became one light bar.",
+    "visual": ""
+   }
+  ]
+ }
+}

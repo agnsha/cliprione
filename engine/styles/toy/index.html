@@ -1,0 +1,85 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Toy mascot</title></head>
+<body>
+<script src="../_shared/kit.js"></script>
+<script>
+// A glossy vinyl-toy mascot on a studio sweep: a soft round body shaded like a 3D figure that turns, squashes,
+// hops and talks with the voice; toy props roll in beside it and the camera dollies on every line.
+let R, F;
+
+window.setup = (reel) => {
+  const info = K.init(reel, { chunk: 4 });
+  R = K.R; F = R.fields;
+  return info;
+};
+
+function ball(x, y, rx, ry, col, light = [-0.35, -0.4]) {
+  const c = K.ctx, g = c.createRadialGradient(x + rx * light[0], y + ry * light[1], rx * 0.1, x, y, Math.max(rx, ry) * 1.05);
+  g.addColorStop(0, K.shade(col, 0.45)); g.addColorStop(0.45, col); g.addColorStop(1, K.shade(col, -0.45));
+  c.fillStyle = g; c.beginPath(); c.ellipse(x, y, rx, ry, 0, 0, K.TAU); c.fill();
+}
+
+function mascot(x, y, s, t, o) {
+  const c = K.ctx, turn = o.turn, hop = o.hop, sq = 1 + 0.08 * Math.sin(t * 5) * (o.hop ? 1 : 0.3), col = F.color || "#ff8a3d";
+  c.fillStyle = "rgba(0,0,0,.18)"; c.beginPath(); c.ellipse(x, y + s * 0.02, s * 0.42 * (1 - hop * 0.3), s * 0.07, 0, 0, K.TAU); c.fill();
+  const by = y - s * 0.42 - hop * s * 0.4;
+  for (const d of [-1, 1]) ball(x + d * s * 0.2, y - s * 0.04 - hop * s * 0.4, s * 0.13, s * 0.08, K.shade(col, -0.25));
+  const arm = (d) => { const a = o.cheer ? -1.2 : d === 1 && o.wave ? -1.6 + Math.sin(t * 9) * 0.4 : 0.6 + Math.sin(t * 2 + d) * 0.15; ball(x + d * s * 0.42 + Math.cos(a) * d * s * 0.08, by + Math.sin(a) * s * 0.18, s * 0.09, s * 0.12, K.shade(col, -0.1)); };
+  arm(-1);
+  ball(x, by, s * 0.42 / sq, s * 0.42 * sq, col);
+  // belly patch and the face slide across the sphere as it turns
+  const fx = x + turn * s * 0.18, fy = by - s * 0.05;
+  ball(fx, by + s * 0.16, s * 0.22 * (1 - Math.abs(turn) * 0.3), s * 0.18, "#fff1dc");
+  const bl = K.blink(t, 3);
+  for (const d of [-1, 1]) {
+    const ex = fx + d * s * 0.12 * (1 - Math.abs(turn) * 0.25);
+    c.fillStyle = "#fff"; c.beginPath(); c.ellipse(ex, fy, s * 0.085, s * 0.1 * (1 - bl * 0.9), 0, 0, K.TAU); c.fill();
+    c.fillStyle = "#1b1b22"; c.beginPath(); c.ellipse(ex + turn * s * 0.03, fy + s * 0.01, s * 0.05, s * 0.065 * (1 - bl * 0.9), 0, 0, K.TAU); c.fill();
+    c.fillStyle = "#fff"; c.beginPath(); c.arc(ex + turn * s * 0.03 - s * 0.02, fy - s * 0.025, s * 0.016, 0, K.TAU); c.fill();
+  }
+  const m = o.talk, my = fy + s * 0.16;
+  c.fillStyle = "#6a1f2a";
+  c.beginPath();
+  if (m > 0.05 || o.mood === "shock") c.ellipse(fx, my, s * 0.07, s * 0.02 + s * 0.07 * Math.max(m, o.mood === "shock" ? 0.8 : 0), 0, 0, K.TAU);
+  else c.ellipse(fx, my, s * 0.06, s * 0.025, 0, 0, Math.PI);
+  c.fill();
+  if (o.mood === "happy") for (const d of [-1, 1]) { c.fillStyle = "rgba(255,90,110,.35)"; c.beginPath(); c.ellipse(fx + d * s * 0.22, fy + s * 0.1, s * 0.05, s * 0.03, 0, 0, K.TAU); c.fill(); }
+  ball(x - s * 0.02, by - s * 0.44 * sq, s * 0.05, s * 0.05, "#ffd84d");
+  c.strokeStyle = K.shade(col, -0.3); c.lineWidth = s * 0.02; c.beginPath(); c.moveTo(x, by - s * 0.4 * sq); c.lineTo(x - s * 0.02, by - s * 0.42 * sq); c.stroke();
+  arm(1);
+  c.fillStyle = "rgba(255,255,255,.5)"; c.beginPath(); c.ellipse(x - s * 0.17, by - s * 0.22, s * 0.08, s * 0.04, -0.6, 0, K.TAU); c.fill();
+}
+
+window.seek = (t) => {
+  const c = K.ctx, W = R.w, H = R.h, B = K.beatAt(t), b = B.b, tags = b.tags;
+  c.setTransform(1, 0, 0, 1, 0, 0);
+  const bg = F.backdrop || "#9fd3e8";
+  const g = c.createLinearGradient(0, 0, 0, H);
+  g.addColorStop(0, K.shade(bg, 0.25)); g.addColorStop(0.62, bg); g.addColorStop(1, K.shade(bg, -0.3));
+  c.fillStyle = g; c.fillRect(0, 0, W, H);
+  const spot = c.createRadialGradient(W / 2, H * 0.62, 50, W / 2, H * 0.62, W * 0.8);
+  spot.addColorStop(0, "rgba(255,255,255,.35)"); spot.addColorStop(1, "rgba(255,255,255,0)");
+  c.fillStyle = spot; c.fillRect(0, 0, W, H);
+  const cam = K.camera(t, { push: 0.1, kick: 0.05, offset: 60 });
+  c.save(); K.applyCam(cam, 0.5, 0.65);
+  const side = B.i % 2 ? 1 : -1, prop = tags.props.find(K.hasProp);
+  const mx = prop ? W * (0.5 + side * 0.14) : W / 2;
+  const hop = tags.mood === "happy" || tags.action === "jump" ? Math.abs(Math.sin(t * 4)) * 0.35 : B.lt < 0.25 ? (1 - B.lt / 0.25) * 0.15 : 0;
+  mascot(mx, H * 0.74, W * 0.62, t, { turn: -side * 0.5 * (prop ? 1 : 0) + Math.sin(t * 0.7) * 0.2, hop, talk: K.mouth(t, b), mood: tags.mood, wave: tags.action === "point" || B.i === 0, cheer: tags.mood === "happy" });
+  if (prop) {
+    const k = K.ease.back(K.seg(B.lt, 0.05, 0.5)), px = W * (0.5 - side * 0.27), py = H * 0.56;
+    c.fillStyle = "rgba(0,0,0,.15)"; c.beginPath(); c.ellipse(px, H * 0.75, W * 0.12 * k, W * 0.025, 0, 0, K.TAU); c.fill();
+    K.P.look = "flat"; K.P.lw = 7; K.P.ink = "#2b2b35";
+    K.with(() => K.prop(prop, 0, 0, W * 0.3, t), px, py + Math.sin(t * 2) * 12, Math.sin(t * 1.4) * 0.12, k);
+    c.fillStyle = "rgba(255,255,255,.25)"; c.beginPath(); c.ellipse(px - W * 0.06, py - W * 0.07, W * 0.05 * k, W * 0.02 * k, -0.5, 0, K.TAU); c.fill();
+  }
+  c.restore();
+  if (tags.num) {
+    const n = tags.num, k = K.ease.out(K.seg(B.lt, 0, 0.8));
+    K.text(c, K.fmtNum(n.year ? n.value : n.value * k, n), W / 2, H * 0.14, { size: W * 0.13, font: K.font(W * 0.13, "'Arial Black', sans-serif"), fill: "#fff", stroke: "#2b2b35", lw: 18, shadow: "rgba(0,0,0,.25)", sy: 10 });
+  }
+  K.caption(c, t, { y: H * 0.88, size: W * 0.08, stroke: "#2b2b35" });
+  K.endCard(c, t);
+};
+</script>
+</body></html>

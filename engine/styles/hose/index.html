@@ -1,0 +1,134 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Rubber hose</title></head>
+<body>
+<script src="../_shared/kit.js"></script>
+<script>
+// A 1930s rubber hose cartoon: noodle-armed cast in white gloves bouncing to the beat, animated on twos (12 drawings a second),
+// grey film with grain, scratches, flicker and gate weave, iris wipes between scenes and ornate title cards.
+let R, F;
+const SERIF = "Georgia, 'Times New Roman', serif";
+const CAST = [
+  { name: "hero", colors: { shirt: "#151515", pants: "#f4f1e8", skin: "#f4f1e8" } },
+  { name: "pal", colors: { shirt: "#2b2b2b", pants: "#9a968c", skin: "#f4f1e8" } },
+];
+
+window.setup = (reel) => {
+  const info = K.init(reel, { chunk: 4 });
+  R = K.R; F = R.fields;
+  R.beats.forEach((b, i) => {
+    const prev = R.beats[i - 1];
+    b.place = b.tags.place || (prev ? prev.place : null) || "street";
+    b.iris = i > 0 && (b.place !== prev.place || b.tags.card || prev.tags.card || i % 3 === 0);
+  });
+  return info;
+};
+
+function filmFrame(t) {
+  // grain, scratches, dust and a flicker over the whole picture
+  const c = K.ctx, W = R.w, H = R.h, f = Math.floor(t * 24);
+  K.grain(0.22, t, 3);
+  c.save();
+  c.strokeStyle = "rgba(20,20,20,.5)";
+  for (let i = 0; i < 2; i++) if (K.hash(f * 3 + i) > 0.55) { const x = K.hash(f + i * 9) * W; c.lineWidth = 1 + K.hash(f + i) * 2.5; c.beginPath(); c.moveTo(x, 0); c.lineTo(x + (K.hash(f + 4) - 0.5) * 40, H); c.stroke(); }
+  for (let i = 0; i < 6; i++) { const k = K.hash(f * 7 + i * 13); if (k > 0.6) { c.fillStyle = k > 0.8 ? "rgba(250,250,245,.7)" : "rgba(10,10,10,.6)"; c.beginPath(); c.ellipse(K.hash(f + i * 5) * W, K.hash(f * 2 + i) * H, 2 + k * 7, 2 + k * 4, k * 3, 0, K.TAU); c.fill(); } }
+  c.fillStyle = `rgba(0,0,0,${0.05 + 0.07 * K.hash(f * 1.7)})`;
+  c.fillRect(0, 0, W, H);
+  c.restore();
+  K.vignette(0.75, "8,8,6");
+}
+
+function iris(t, B) {
+  // a closing circle into the end of a scene and an opening one out of the start of the next
+  const c = K.ctx, W = R.w, H = R.h, full = Math.hypot(W, H) * 0.6;
+  let r = null;
+  if (B.b.iris && B.lt < 0.35) r = full * K.ease.in(K.seg(B.lt, 0, 0.35));
+  if (B.next && B.next.iris && B.b.end - (B.lt + B.b.start) < 0.3) r = full * K.ease.in(K.seg(B.b.end - (B.lt + B.b.start), 0, 0.3));
+  if (r == null) return;
+  c.save();
+  c.fillStyle = "#050505";
+  c.beginPath(); c.rect(0, 0, W, H); c.arc(W * 0.5, H * 0.42, Math.max(0, r), 0, K.TAU, true); c.fill("evenodd");
+  c.restore();
+}
+
+function card(text, t, k) {
+  // an ornate intertitle: double rule frame, corner flourishes, the words set in a serif
+  const c = K.ctx, W = R.w, H = R.h;
+  c.fillStyle = "#121212"; c.fillRect(0, 0, W, H);
+  c.save();
+  c.globalAlpha = k;
+  c.strokeStyle = "#e9e4d6";
+  for (const [m, lw] of [[70, 8], [96, 3]]) { c.lineWidth = lw; c.strokeRect(m, H * 0.22 + m, W - 2 * m, H * 0.56 - 2 * m); }
+  for (const [x, y, sx, sy] of [[96, H * 0.22 + 96, 1, 1], [W - 96, H * 0.22 + 96, -1, 1], [96, H * 0.78 - 96, 1, -1], [W - 96, H * 0.78 - 96, -1, -1]]) {
+    c.beginPath(); c.moveTo(x, y + sy * 90); c.quadraticCurveTo(x, y, x + sx * 90, y); c.moveTo(x + sx * 20, y + sy * 60); c.quadraticCurveTo(x + sx * 20, y + sy * 20, x + sx * 60, y + sy * 20); c.stroke();
+  }
+  const size = W * 0.08;
+  K.textBlock(c, text, W / 2, H * 0.5, W * 0.7, { font: `italic 700 ${size}px ${SERIF}`, size, lh: size * 1.25, fill: "#efeadb" });
+  c.restore();
+}
+
+function scenery(place, t2) {
+  K.P.look = "gray"; K.P.ink = "#0d0d0d"; K.P.lw = 7;
+  const c = K.ctx;
+  c.save();
+  // the whole set breathes with the beat, the way rubber hose backgrounds do
+  const sq = 1 + 0.012 * Math.sin(t2 * Math.PI * 4);
+  c.translate(R.w / 2, R.h * 0.8); c.scale(1 / sq, sq); c.translate(-R.w / 2, -R.h * 0.8);
+  K.place(place === "space" ? "night" : place, { t: t2, pan: 0 });
+  c.restore();
+}
+
+function hoser(x, y, h, t2, b, i, who, speaking) {
+  const tags = b.tags, bounce = Math.abs(Math.sin(t2 * Math.PI * 2));
+  let pname = speaking ? K.beatPose(tags, i) : "idle";
+  if (pname === "shock") pname = "cheer";
+  const pose = K.pose(pname, t2 + who, { talk: speaking ? 1 : 0.2, walk: tags.action === "walk" || tags.action === "run", run: tags.action === "run" });
+  pose.lF[1] += bounce * 0.3; pose.lB[1] += bounce * 0.3;
+  // hose arms swing out from the body and curve, never across the face
+  if (pname !== "cheer") { pose.aF = [Math.min(1.05, pose.aF[0] + 0.3), -Math.abs(pose.aF[1]) * 0.7]; pose.aB = [Math.max(-1.5, -Math.abs(pose.aB[0]) - 0.5), Math.abs(pose.aB[1]) * 0.7]; }
+  const hop = bounce * h * 0.05;
+  return K.figure(x, y, h, { kind: "hose", pose, dir: who ? -1 : 1, hop, mood: speaking ? tags.mood || "happy" : "happy", mouth: speaking ? K.mouth(t2, b) : 0, blink: K.blink(t2, who * 5), colors: CAST[who].colors, lw: h * 0.026, hat: who ? "top" : null });
+}
+
+window.seek = (t) => {
+  const c = K.ctx, W = R.w, H = R.h;
+  c.setTransform(1, 0, 0, 1, 0, 0);
+  const t2 = Math.floor(t * 12) / 12; // animated on twos
+  const B = K.beatAt(t), b = B.b, tags = b.tags;
+  // gate weave: the film moves a pixel or two in the projector
+  const f = Math.floor(t * 24);
+  c.translate((K.hash(f) - 0.5) * 6, (K.hash(f + 3) - 0.5) * 5);
+  if (tags.card) card(b.text, t, K.seg(B.lt, 0, 0.3));
+  else {
+    const cam = K.camera(t2, { push: 0.07, kick: 0.04, drift: 6, offset: 20, roll: 0 });
+    c.save(); K.applyCam(cam, 0.5, 0.6);
+    scenery(b.place, t2);
+    const gy = H * 0.86, prop = tags.props.find(K.hasProp), two = F.cast !== "one";
+    const speaker = !two ? 0 : tags.who === "pal" ? 1 : tags.who === "hero" ? 0 : B.i % 2;
+    hoser(W * (two ? 0.3 : 0.5), gy, H * 0.5, t2, b, B.i, 0, speaker === 0);
+    if (two) hoser(W * 0.72, gy, H * 0.47, t2, b, B.i, 1, speaker === 1);
+    if (prop) {
+      const k = K.ease.elastic(K.seg(B.lt, 0.1, 0.9)), bob = Math.abs(Math.sin(t2 * Math.PI * 2)) * 24;
+      K.P.look = "gray";
+      K.with(() => K.prop(prop, 0, 0, W * 0.3, t2), W * 0.5, H * 0.3 - bob, Math.sin(t2 * Math.PI * 2) * 0.1, k);
+    }
+    if (tags.mood === "happy" || B.i === 0) for (let i = 0; i < 3; i++) {
+      const k = (t2 * 0.5 + i / 3) % 1, x = W * (0.2 + i * 0.3) + Math.sin(k * 6 + i) * 30, y = H * (0.5 - k * 0.3);
+      K.ctx.save(); K.ctx.globalAlpha = 1 - k;
+      K.label("♪", x, y, W * 0.07, { family: SERIF, fill: "#111" });
+      K.ctx.restore();
+    }
+    c.restore();
+    iris(t, B);
+  }
+  // opening title card, then the picture irises open
+  if (F.title_card !== false && t < 1.4 && R.title) {
+    const k = 1 - K.seg(t, 1.1, 1.4);
+    c.save(); c.globalAlpha = k; card(R.title, t, 1); c.restore();
+  }
+  filmFrame(t);
+  c.setTransform(1, 0, 0, 1, 0, 0);
+  if (!tags.card) K.caption(c, t, { y: H * 0.74, size: W * 0.08, font: `700 ${Math.round(W * 0.08)}px ${SERIF}`, stroke: "#0b0b0b", lw: W * 0.024, upper: false });
+  K.endCard(c, t, { bg: "rgba(12,12,12,.94)", font: `italic 700 ${Math.round(W * 0.08)}px ${SERIF}` });
+};
+</script>
+</body></html>

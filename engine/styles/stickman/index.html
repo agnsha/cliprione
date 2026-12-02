@@ -1,0 +1,119 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Stickman</title></head>
+<body>
+<script src="../_shared/kit.js"></script>
+<script>
+// Hand-drawn stick figures on paper. Lines boil 8 times a second like a pencil test; one figure walks through the story,
+// or two face off (versus) with names, a score and the speaker gesturing on his line.
+let R, F;
+const FONT = "'Ink Free', 'Segoe Print', 'Comic Sans MS', cursive";
+
+window.setup = (reel) => {
+  const info = K.init(reel, { chunk: 4 });
+  R = K.R; F = R.fields;
+  F.mode = F.mode || "solo";
+  // who speaks on each beat in versus: the visual's side:left/right, else they take turns
+  let score = { left: 0, right: 0 };
+  R.beats.forEach((b, i) => {
+    b.side = b.tags.side || (i % 2 ? "right" : "left");
+    if (b.tags.score) score[b.tags.score] = (score[b.tags.score] || 0) + 1;
+    b.score = { ...score };
+  });
+  return info;
+};
+
+function paper(t) {
+  const c = K.ctx, W = R.w, H = R.h;
+  c.fillStyle = "#fbf8f0"; c.fillRect(0, 0, W, H);
+  const kind = F.paper || "notebook";
+  c.save();
+  if (kind === "notebook" || kind === "grid") {
+    c.strokeStyle = "rgba(70,120,200,.18)"; c.lineWidth = 3;
+    for (let y = 120; y < H; y += 72) { c.beginPath(); c.moveTo(0, y); c.lineTo(W, y); c.stroke(); }
+    if (kind === "grid") for (let x = 0; x < W; x += 72) { c.beginPath(); c.moveTo(x, 0); c.lineTo(x, H); c.stroke(); }
+    if (kind === "notebook") { c.strokeStyle = "rgba(220,70,70,.35)"; c.beginPath(); c.moveTo(120, 0); c.lineTo(120, H); c.stroke(); }
+  }
+  c.restore();
+}
+
+function scene(place, t, pan) {
+  // the place in washed pencil and marker behind the cast
+  K.P.look = "sketch"; K.P.wash = "#fbf8f0"; K.P.washK = 0.72; K.P.lw = 4;
+  K.ctx.save(); K.ctx.globalAlpha = 0.9;
+  if (place === "space") { K.P.washK = 0.3; K.place("space", { t, pan }); }
+  else if (place) K.place(place, { t, pan });
+  K.ctx.restore();
+  K.P.wash = null;
+}
+
+function stick(x, y, h, t, b, i, o) {
+  const tags = b.tags, speaking = o.speaker;
+  const name = speaking ? K.beatPose(tags, i) : tags.mood === "shock" ? "shock" : "idle";
+  const prev = R.beats[i - 1], from = prev ? (speaking ? K.beatPose(prev.tags, i - 1) : "idle") : name;
+  const pose = K.pose(name, t + o.seed, { from, k: K.seg(t - b.start, 0, 0.35), talk: speaking ? 1 : 0, walk: o.walk, run: o.run });
+  return K.figure(x, y, h, { kind: "stick", pose, dir: o.dir, mood: speaking ? tags.mood || "idle" : o.react || "idle", mouth: speaking ? K.mouth(t, b) : 0, blink: K.blink(t, o.seed), colors: { head: "#ffffff" }, lw: h * 0.028, hold: o.hold });
+}
+
+function band(x, y, color, h) { K.line([[x - h * 0.1, y], [x + h * 0.1, y - 4]], { stroke: color, lw: h * 0.03 }); }
+
+window.seek = (t) => {
+  const c = K.ctx, W = R.w, H = R.h;
+  c.setTransform(1, 0, 0, 1, 0, 0);
+  const B = K.beatAt(t), b = B.b, tags = b.tags;
+  K.P.boil = Math.floor(t * 8) % 4; K.P.seed = B.i; K.P.ink = "#1d1d24";
+  paper(t);
+  const cam = K.camera(t, { push: 0.1, kick: 0.07, drift: 14, offset: 30, shake: tags.action === "fight" ? 10 * (1 - B.p) : 0 });
+  c.save(); K.applyCam(cam, 0.5, 0.55);
+  const place = F.place === "none" ? null : tags.place || (F.place && F.place !== "auto" ? F.place : null);
+  scene(place, t, B.i * 260 + t * 8);
+  K.P.look = "sketch"; K.P.lw = 7;
+  const gy = H * 0.78;
+  K.line([[-40, gy + 6], [W + 40, gy - 4]], { lw: 6 });
+  const prop = tags.props.find(K.hasProp);
+  const pk = K.ease.back(K.seg(B.lt, 0.1, 0.5));
+  const marker = F.accent || "#e8473c";
+  if (F.mode === "versus") {
+    const L = { x: W * 0.27, color: F.left_color || "#e8473c", name: F.left_name || "Left" }, Rt = { x: W * 0.73, color: F.right_color || "#3f7fd6", name: F.right_name || "Right" };
+    const sp = b.side === "right" ? Rt : L;
+    for (const [s, who] of [[1, L], [-1, Rt]]) {
+      const speaker = who === sp, h = H * 0.4 * (speaker ? 1.05 : 0.97);
+      const lunge = speaker && tags.action === "fight" ? K.ease.out(K.seg(B.lt, 0, 0.3)) * W * 0.08 * s : 0;
+      const fig = stick(who.x + lunge, gy, h, t, b, B.i, { speaker, dir: s, seed: s * 3, react: speaker ? null : tags.mood === "happy" ? "sad" : tags.mood === "angry" ? "shock" : "idle" });
+      band(fig.head[0], fig.head[1] - fig.hr * 0.55, who.color, h);
+      K.label(who.name.toUpperCase(), who.x, H * 0.12, W * 0.065, { family: FONT, weight: 700, fill: who.color });
+      K.line([[who.x - W * 0.14, H * 0.145], [who.x + W * 0.14, H * 0.14]], { stroke: who.color, lw: 8 });
+      K.label(String(b.score[who === L ? "left" : "right"] || 0), who.x, H * 0.19, W * 0.07, { family: FONT, weight: 700, fill: "dark" });
+      if (speaker && prop) K.with(() => K.prop(prop, 0, 0, W * 0.3, t), who.x + s * W * 0.2, gy - H * 0.5 + K.wave(t, 0.8) * 8, 0, pk);
+    }
+    const vs = 1 + 0.06 * K.wave(t, 1.1);
+    K.with(() => K.label("VS", 0, 0, W * 0.12, { family: FONT, weight: 700, fill: "#ffd84d", stroke: "#1d1d24", lw: 10 }), W / 2, H * 0.15, -0.08, vs);
+  } else {
+    // solo: the figure walks in at the start of a place change, then acts the line
+    const newPlace = B.i === 0 || (R.beats[B.i - 1].tags.place || null) !== (tags.place || null);
+    const walkK = newPlace && B.i > 0 ? K.seg(B.lt, 0, 0.9) : 1;
+    const side = B.i % 2 ? 1 : -1;
+    const x = K.lerp(side < 0 ? -W * 0.2 : W * 1.2, W * (0.5 + side * 0.17), K.ease.out(walkK));
+    const run = tags.action === "run";
+    stick(x, gy, H * 0.42, t, b, B.i, { speaker: true, dir: -side, seed: 1, walk: walkK < 1 || run, run });
+    if (prop) {
+      const px = W * (0.5 - side * 0.2), py = gy - H * 0.3;
+      K.with(() => { K.P.look = "sketch"; K.prop(prop, 0, 0, W * 0.34, t); }, px, py + K.wave(t, 0.7) * 10, Math.sin(t) * 0.05, pk);
+      // marker circle around the object, drawn on as the line starts
+      const k = K.seg(B.lt, 0.35, 0.9);
+      if (k > 0) K.line(K.ellPts(px, py, W * 0.24, W * 0.22, -1.2, -1.2 + k * 6.6, 40), { stroke: marker, lw: 9 });
+    }
+    if (tags.num) {
+      const n = tags.num, k = K.ease.out(K.seg(B.lt, 0, 0.8));
+      K.with(() => K.label(K.fmtNum(n.year ? n.value : n.value * k, n), 0, 0, W * 0.13, { family: FONT, weight: 700, fill: marker }), W / 2, H * 0.2, -0.05, 1);
+    }
+  }
+  // action marks
+  if (tags.mood === "shock") for (let i = 0; i < 3; i++) K.line([[W * (0.4 + i * 0.1), H * 0.4], [W * (0.38 + i * 0.12), H * 0.35]], { lw: 6, alpha: K.seg(B.lt, 0.1, 0.3) });
+  if (tags.action === "fight" && B.lt < 0.6) K.with(() => K.label("POW!", 0, 0, W * 0.14, { family: FONT, weight: 700, fill: "#ffd84d", stroke: "#1d1d24", lw: 12 }), W / 2, H * 0.5, -0.15, K.ease.back(K.seg(B.lt, 0.05, 0.3)));
+  c.restore();
+  K.caption(c, t, { y: H * 0.89, size: W * 0.085, font: K.font(W * 0.085, FONT, 700), fill: "#1d1d24", stroke: "#fbf8f0", lw: W * 0.022, hi: K.YELLOW, hiStroke: "#1d1d24", upper: false });
+  // the yellow word needs an ink edge on paper
+  K.endCard(c, t, { bg: "rgba(251,248,240,.94)", fg: "#1d1d24", font: K.font(W * 0.08, FONT, 700), ctaFg: "#1d1d24" });
+};
+</script>
+</body></html>

@@ -1,0 +1,19 @@
+{"id": "blox", "name": "Blocky game", "aspect": "9:16", "kind": "drawn", "voice": true,
+ "description": "A blocky game world in 3D: studded baseplate, block trees and houses, two block avatars with painted faces that walk, jump and wave, name tags over the speaker, a coin counter and a circling camera.",
+ "fields": {
+  "me_name": {"type": "text", "default": "you", "help": "Name tag of the first avatar."},
+  "friend_name": {"type": "text", "default": "builder_kid", "help": "Name tag of the second avatar."},
+  "me_shirt": {"type": "color", "default": "#3f7fd6", "help": "First avatar's shirt."},
+  "friend_shirt": {"type": "color", "default": "#e8473c", "help": "Second avatar's shirt."},
+  "scene": {"type": "select", "default": "plain", "options": ["plain", "obby"], "help": "Plain baseplate, or one with a jump course."}
+ },
+ "help_visual": "Tags: who:me|friend (speaker; else they take turns), prop:money|coin|car|house|heart|gift|diamond (floats in the middle), mood:<mood>, action:walk|run|jump|point. Numbers in lines add to the coin counter.",
+ "example": {"title": "My friend spent 50,000 coins on a hat", "hook": "My friend spent 50,000 coins on one hat.", "hook_style": "callout",
+  "fields": {"me_name": "you", "friend_name": "builder_kid", "scene": "obby"},
+  "beats": [
+   {"text": "My friend spent 50,000 coins on one hat.", "say": "My friend spent 50 thousand coins on one hat.", "visual": "who:me prop:coin mood:shock"},
+   {"text": "Bro, it's limited edition.", "say": "Bro, it's limited edition.", "visual": "who:friend mood:happy action:jump"},
+   {"text": "It's literally a gray box.", "say": "It's literally a gray box.", "visual": "who:me prop:gift action:point"},
+   {"text": "Next week it's worth double.", "say": "Next week it's worth double.", "visual": "who:friend prop:diamond mood:happy"},
+   {"text": "Would you buy the hat?", "say": "Would you buy the hat?", "visual": "who:me mood:think"}
+  ], "note": "Example story, made up."}}

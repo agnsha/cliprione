@@ -1,0 +1,72 @@
+{
+ "id": "chat",
+ "name": "Chat story",
+ "description": "A text conversation: typing dots, then the bubble. A: is them, B: is you.",
+ "aspect": "9:16",
+ "kind": "text",
+ "voice": true,
+ "end_card": true,
+ "fields": {
+  "theme": {
+   "type": "select",
+   "default": "dark",
+   "help": "Colour theme",
+   "options": [
+    "dark",
+    "light"
+   ]
+  },
+  "captions": {
+   "type": "bool",
+   "default": true,
+   "help": "Word captions from the voice"
+  },
+  "music": {
+   "type": "select",
+   "default": "qkthr",
+   "help": "Music bed (low, ducked)",
+   "options": [
+    "qkthr",
+    "none"
+   ]
+  },
+  "cta": {
+   "type": "text",
+   "default": "Follow for part 2",
+   "help": "End card call to action"
+  }
+ },
+ "example": {
+  "title": "My landlord texted at 2am",
+  "hook": "MY LANDLORD TEXTED ME AT *2AM*",
+  "hook_style": "callout",
+  "fields": {},
+  "beats": [
+   {
+    "text": "A: are you awake",
+    "say": "Are you awake?",
+    "visual": ""
+   },
+   {
+    "text": "B: it is 2am??",
+    "say": "It is two A M.",
+    "visual": ""
+   },
+   {
+    "text": "A: your rent went down",
+    "say": "Good news. Your rent went down.",
+    "visual": ""
+   },
+   {
+    "text": "B: wait what",
+    "say": "Wait, what?",
+    "visual": ""
+   }
+  ]
+ },
+ "sfx": {
+  "open": "pop",
+  "beat": "pop",
+  "end": "ding"
+ }
+}

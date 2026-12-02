@@ -1,0 +1,84 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Retro quest</title></head>
+<body>
+<script src="../_shared/kit.js"></script>
+<script>
+// A PS2-era fantasy quest in third person: a low-poly hero walks a foggy valley toward a castle, the chase camera swings,
+// QUEST UPDATED and item pop-ups follow the story, with health and magic bars and a compass.
+let R, F, lo, lx;
+const D = K.d3, SC = 2.5;
+
+window.setup = (reel) => {
+  const info = K.init(reel, { chunk: 5 });
+  R = K.R; F = R.fields;
+  lo = document.createElement("canvas"); lo.width = Math.round(R.w / SC); lo.height = Math.round(R.h / SC); lx = lo.getContext("2d");
+  let hp = 1;
+  R.beats.forEach((b, i) => {
+    b.quest = b.tags.quest ? b.tags.quest.replace(/_/g, " ") : null;
+    b.item = b.tags.item ? b.tags.item.replace(/_/g, " ") : b.tags.num ? `Gold x${K.fmtNum(b.tags.num.value)}` : null;
+    if (b.tags.mood === "sad" || b.tags.action === "fight") hp = Math.max(0.2, hp - 0.25); else if (b.tags.mood === "happy") hp = Math.min(1, hp + 0.2);
+    b.hp = hp;
+  });
+  return info;
+};
+
+function hero(t, walk, o) {
+  const sw = walk ? Math.sin(t * 7) : 0;
+  D.push();
+  for (const s of [-1, 1]) { D.push(); D.move(s * 0.17, 0.9, 0); D.rotX(sw * s * 0.6); D.move(0, -0.9, 0); D.box(0.22, 0.9, 0.26, "#4a3a2a"); D.pop(); }
+  D.push(); D.move(0, 0.9 + Math.abs(sw) * 0.04, 0); D.box(0.62, 0.75, 0.34, o.tunic); D.box(0.66, 0.12, 0.38, "#6a4a24");
+  D.push(); D.move(0, 0.1, -0.2); D.rotX(0.15); D.face([[-0.34, 0.7, 0], [0.34, 0.7, 0], [0.4, -0.5, -0.1], [-0.4, -0.5, -0.1]], "#8a2a2a", { both: true }); D.pop();
+  for (const s of [-1, 1]) { D.push(); D.move(s * 0.4, 0.7, 0); D.rotX(-sw * s * 0.5 - (s === 1 && o.swing ? 1.8 : 0)); D.move(0, -0.66, 0); D.box(0.17, 0.66, 0.2, o.tunic);
+    if (s === 1) { D.move(0, -0.1, 0.05); D.box(0.06, 0.1, 0.3, "#d89611"); D.move(0, 0, 0.15); D.rotX(Math.PI / 2); D.box(0.08, 1.1, 0.03, "#d0d8e0"); } D.pop(); }
+  D.move(0, 0.76, 0); D.sphere(0.2, "#e2b48e", 6, 4, { sy: 1.2 }); D.move(0, 0.16, -0.03); D.sphere(0.22, "#c88a3a", 6, 3, { sy: 0.6 });
+  D.pop(); D.pop();
+}
+
+function valley(t) {
+  D.ground(-40, -95, 40, 20, (i, j) => ((i * 3 + j) % 4 ? "#5f8a46" : "#567f40"), 26);
+  D.push(); D.move(0, 0, -75);
+  D.box(14, 7, 6, "#8f8b84"); for (const s of [-1, 1]) { D.push(); D.move(s * 8, 0, 0); D.cyl(2, 11, "#a5a19a", 8); D.move(0, 11, 0); D.cone(2.6, 4, "#3f5a8a", 8); D.pop(); }
+  D.move(0, 7, 0); D.cyl(1.6, 6, "#a5a19a", 8); D.move(0, 6, 0); D.cone(2.2, 4, "#3f5a8a", 8); D.pop();
+  for (let i = 0; i < 14; i++) { const x = (K.hash(i) - 0.5) * 50, z = -K.hash(i + 7) * 50 + 8; if (Math.abs(x) < 3) continue; D.push(); D.move(x, 0, z); D.cyl(0.25, 1.4, "#5a3a20", 5); D.move(0, 1.2, 0); D.cone(1.4, 3.5, "#2f5a2a", 6); D.pop(); }
+  for (let i = 0; i < 3; i++) { D.push(); D.move(-30 + i * 30, 0, -90); D.cone(16, 18, "#6a7a8a", 6); D.pop(); }
+}
+
+window.seek = (t) => {
+  const c = K.ctx, W = R.w, H = R.h, B = K.beatAt(t), b = B.b, tags = b.tags;
+  c.setTransform(1, 0, 0, 1, 0, 0);
+  const walk = tags.action !== "point" && tags.mood !== "shock";
+  const z = -t * 0.9, swing = tags.action === "fight" && B.lt % 0.8 < 0.3;
+  const yaw = Math.sin(B.i * 1.7) * 0.6 + Math.sin(t * 0.25) * 0.15, dist = 4.5 + (B.i % 3) * 1.2;
+  lx.setTransform(1, 0, 0, 1, 0, 0);
+  const sky = lx.createLinearGradient(0, 0, 0, lo.height);
+  sky.addColorStop(0, "#6f9ccf"); sky.addColorStop(0.6, "#d7e4ea"); lx.fillStyle = sky; lx.fillRect(0, 0, lo.width, lo.height);
+  D.begin({ pos: [Math.sin(yaw) * dist, 2.4 + (B.i % 2) * 0.8, z + Math.cos(yaw) * dist], target: [0, 1.4, z - 2], fov: 55 }, { view: { w: lo.width, h: lo.height }, amb: 0.5, fog: { color: "#c9d8e0", near: 12, far: 85 }, light: [0.4, 0.9, 0.6] });
+  valley(t);
+  D.push(); D.move(0, 0, z); D.rotY(Math.PI); hero(t, walk, { tunic: F.tunic || "#2f6a8a", swing }); D.pop();
+  D.end(lx);
+  c.imageSmoothingEnabled = true; c.drawImage(lo, 0, 0, W, H);
+  c.save(); c.globalCompositeOperation = "lighter"; c.globalAlpha = 0.18; c.filter = "blur(14px)"; c.drawImage(lo, 0, 0, W, H); c.restore();
+  K.vignette(0.4);
+  // HUD: bars, compass, quest and item pop-ups
+  const hp = K.lerp(B.prev ? B.prev.hp : 1, b.hp, K.seg(B.lt, 0, 0.6));
+  for (const [i, col, v] of [[0, "#d63a3a", hp], [1, "#3a7ad6", 0.6 + 0.3 * Math.sin(t * 0.2)]]) {
+    c.fillStyle = "rgba(0,0,0,.55)"; c.fillRect(50, 70 + i * 44, 420, 30); c.fillStyle = col; c.fillRect(54, 74 + i * 44, 412 * v, 22);
+    c.strokeStyle = "#d8c690"; c.lineWidth = 3; c.strokeRect(50, 70 + i * 44, 420, 30);
+  }
+  c.save(); c.translate(W - 130, 140); c.strokeStyle = "#d8c690"; c.lineWidth = 5; c.fillStyle = "rgba(0,0,0,.5)"; c.beginPath(); c.arc(0, 0, 80, 0, K.TAU); c.fill(); c.stroke();
+  c.rotate(-yaw); c.fillStyle = "#e8473c"; c.beginPath(); c.moveTo(0, -64); c.lineTo(14, 0); c.lineTo(-14, 0); c.fill(); K.text(c, "N", 0, -95, { size: 34, font: K.font(34, "Georgia, serif", 700), fill: "#f3e7c0" }); c.restore();
+  const pop = (y, head, body, k) => {
+    if (k <= 0) return;
+    c.save(); c.globalAlpha = Math.min(1, k * 4, (1 - k) * 4);
+    c.fillStyle = "rgba(10,8,4,.75)"; c.fillRect(W * 0.12, y - 70, W * 0.76, 140); c.strokeStyle = "#d8c690"; c.lineWidth = 3; c.strokeRect(W * 0.12, y - 70, W * 0.76, 140);
+    K.text(c, head, W / 2, y - 28, { size: 38, font: K.font(38, "Georgia, serif", 700), fill: "#e8c86a" });
+    K.text(c, body, W / 2, y + 28, { size: 44, font: K.font(44, "Georgia, serif", 700), fill: "#fff" });
+    c.restore();
+  };
+  if (b.quest) pop(H * 0.25, "QUEST UPDATED", b.quest, K.seg(B.lt, 0.2, 3));
+  if (b.item) pop(H * 0.4, "OBTAINED", b.item, K.seg(B.lt, 0.5, 3));
+  K.caption(c, t, { y: H * 0.82, size: W * 0.065, font: K.font(W * 0.065, "Georgia, serif", 700), upper: false, stroke: "#000", lw: 12 });
+  K.endCard(c, t, { font: K.font(80, "Georgia, serif", 700) });
+};
+</script>
+</body></html>

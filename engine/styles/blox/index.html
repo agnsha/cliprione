@@ -1,0 +1,99 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Blox</title></head>
+<body>
+<script src="../_shared/kit.js"></script>
+<script>
+// A blocky game world in canvas 3D: studded baseplate, block trees and houses, two block avatars with painted faces
+// that walk, jump and wave; chat bubbles over the speaker, a coin counter, and the camera circling the scene.
+let R, F;
+const D = K.d3;
+const SKIN = "#f5c84c";
+
+window.setup = (reel) => {
+  const info = K.init(reel, { chunk: 4 });
+  R = K.R; F = R.fields;
+  let coins = 0;
+  R.beats.forEach((b, i) => { b.who = b.tags.who === "friend" ? 1 : b.tags.who === "me" ? 0 : i % 2; if (b.tags.num) coins += b.tags.num.value; b.coins = coins; });
+  return info;
+};
+
+function face(mood, talk) {
+  return (c) => {
+    c.fillStyle = "#1b1b1f";
+    c.fillRect(0.28, 0.55, 0.12, 0.16); c.fillRect(0.6, 0.55, 0.12, 0.16);
+    c.beginPath();
+    if (talk > 0.2 || mood === "shock") c.ellipse(0.5, 0.3, 0.12, 0.04 + 0.08 * Math.max(talk, mood === "shock" ? 1 : 0), 0, 0, K.TAU);
+    else if (mood === "sad") c.arc(0.5, 0.18, 0.16, 0.2 * Math.PI, 0.8 * Math.PI);
+    else c.arc(0.5, 0.42, 0.2, 1.15 * Math.PI, 1.85 * Math.PI);
+    c.lineWidth = 0.05; c.strokeStyle = "#1b1b1f";
+    talk > 0.2 || mood === "shock" ? c.fill() : c.stroke();
+  };
+}
+
+function avatar(x, z, rot, t, o) {
+  const walk = o.walk ? Math.sin(t * 10) * 0.7 : 0, jump = o.jump ? Math.abs(Math.sin(t * 5)) * 1.2 : 0;
+  D.push(); D.move(x, jump, z); D.rotY(rot);
+  for (const s of [-1, 1]) { D.push(); D.move(s * 0.5, 2, 0); D.rotX(walk * s); D.move(0, -2, 0); D.box(0.95, 2, 1, o.pants); D.pop(); }
+  D.push(); D.move(0, 2, 0); D.box(2, 2, 1, o.shirt); D.pop();
+  for (const s of [-1, 1]) {
+    D.push(); D.move(s * 1.5, 4, 0);
+    const wave = o.wave && s === 1 ? Math.PI * 0.85 + Math.sin(t * 8) * 0.3 : -walk * s + (o.talk && s === 1 ? 0.3 + Math.sin(t * 4) * 0.3 : 0);
+    D.rotX(-wave); D.move(0, -2, 0); D.box(0.95, 2, 1, SKIN); D.pop();
+  }
+  D.push(); D.move(0, 4, 0); D.box(1.25, 1.2, 1.2, SKIN, { decals: { front: face(o.mood, o.talk) } }); D.pop();
+  D.pop();
+}
+
+function world(t, scene) {
+  D.ground(-30, -30, 30, 30, (i, j) => ((i + j) % 2 ? "#55b547" : "#4fae42"), 12);
+  for (const [x, z, h] of [[-10, -12, 5], [12, -10, 4], [-14, 6, 6], [14, 8, 5], [3, -18, 4]]) {
+    D.push(); D.move(x, 0, z); D.box(1, h, 1, "#7a4a24"); D.move(0, h, 0); D.box(4, 3, 4, "#3e9b3a"); D.box(2.4, 4.5, 2.4, "#48ad44"); D.pop();
+  }
+  D.push(); D.move(-6, 0, -9); D.box(7, 4, 6, "#e8e2d6"); D.move(0, 4, 0); D.prism(7.6, 3, 6.4, "#d6453a"); D.pop();
+  D.push(); D.move(0, 0, 0); D.cyl(1.6, 0.2, "#9aa3ad", 10); D.pop(); // spawn pad
+  if (scene === "obby") for (let i = 0; i < 6; i++) { D.push(); D.move(-8 + i * 3.3, 1 + i * 0.8, -14 - i); D.box(2.4, 0.6, 2.4, ["#e8473c", "#3f7fd6", "#ffc531"][i % 3]); D.pop(); }
+}
+
+function prop(name, t, k) {
+  if (k <= 0) return;
+  D.push(); D.move(0, 5 + Math.sin(t * 2) * 0.4 + (1 - k) * 6, -2.5); D.rotY(t * 1.5); D.scale(k);
+  if (name === "money" || name === "bill" || name === "bag") for (let i = 0; i < 3; i++) { D.push(); D.move(0, i * 0.5, 0); D.box(2.4, 0.45, 1.2, i % 2 ? "#4d9a45" : "#7cc46a"); D.pop(); }
+  else if (name === "car") { D.box(3.6, 1, 1.8, "#e8473c"); D.move(0, 1, 0); D.box(2, 0.9, 1.6, "#bfe6ff"); }
+  else if (name === "house") { D.box(2.5, 2, 2.5, "#e8e2d6"); D.move(0, 2, 0); D.prism(2.8, 1.4, 2.8, "#d6453a"); }
+  else if (name === "heart" || name === "gift") D.box(1.8, 1.8, 1.8, "#e8473c");
+  else if (name === "diamond") { D.cone(1.2, -1.6, "#7fd8ff", 6); D.cone(1.2, 0.6, "#bfeaff", 6); }
+  else { D.rotX(Math.PI / 2); D.cyl(1.2, 0.35, "#ffc531", 12, { cap: "#ffd84d" }); }
+  D.pop();
+}
+
+window.seek = (t) => {
+  const c = K.ctx, W = R.w, H = R.h, B = K.beatAt(t), b = B.b, tags = b.tags;
+  c.setTransform(1, 0, 0, 1, 0, 0);
+  const sky = c.createLinearGradient(0, 0, 0, H);
+  sky.addColorStop(0, "#5aa9f0"); sky.addColorStop(1, "#cfe9ff");
+  c.fillStyle = sky; c.fillRect(0, 0, W, H);
+  const ang = B.i * 1.1 + t * 0.12, dist = 21 - 3 * K.ease.io(B.p) + (B.lt < 0.3 ? 2 * (1 - B.lt / 0.3) : 0);
+  const spx = b.who ? 2.6 : -2.6;
+  D.begin({ pos: [spx * 0.3 + Math.sin(ang) * dist, 7, Math.cos(ang) * dist], target: [spx * 0.3, 3.2, 0], fov: 52 }, { outline: "#1b1b1f", amb: 0.55 });
+  world(t, F.scene);
+  const run = tags.action === "run" || tags.action === "walk", jump = tags.action === "jump" || tags.mood === "happy";
+  const look = (who) => Math.atan2(Math.sin(ang) * dist, Math.cos(ang) * dist) * 0.5 + (who ? -0.7 : 0.7);
+  avatar(-2.6, 0, look(0), t, { shirt: F.me_shirt || "#3f7fd6", pants: "#2c3446", mood: b.who ? "idle" : tags.mood, talk: b.who ? 0 : K.mouth(t, b), walk: !b.who && run, jump: !b.who && jump && B.lt < 1.2, wave: !b.who && tags.action === "point" });
+  avatar(2.6, 0, look(1), t + 1, { shirt: F.friend_shirt || "#e8473c", pants: "#3a2a1c", mood: b.who ? tags.mood : "idle", talk: b.who ? K.mouth(t, b) : 0, walk: b.who && run, jump: b.who && jump && B.lt < 1.2, wave: b.who && tags.action === "point" });
+  prop(tags.props[0], t, K.ease.back(K.seg(B.lt, 0.1, 0.5)));
+  D.end(c);
+  // chat bubble over the speaker
+  const p = D.project([b.who ? 2.6 : -2.6, 6.6, 0]);
+  if (p) {
+    const name = (b.who ? F.friend_name || "builder_kid" : F.me_name || "you").slice(0, 16);
+    c.fillStyle = "rgba(255,255,255,.95)"; c.beginPath(); c.roundRect(p[0] - 150, p[1] - 90, 300, 70, 18); c.fill();
+    K.text(c, name, p[0], p[1] - 55, { size: 34, font: K.font(34, "'Segoe UI', sans-serif", 800), fill: "#2a2d33" });
+  }
+  c.fillStyle = "rgba(0,0,0,.45)"; c.beginPath(); c.roundRect(W - 330, 50, 280, 80, 16); c.fill();
+  c.fillStyle = "#ffc531"; c.beginPath(); c.arc(W - 290, 90, 24, 0, K.TAU); c.fill();
+  K.text(c, K.fmtNum(Math.round(K.lerp(B.prev ? B.prev.coins : 0, b.coins, K.seg(B.lt, 0.2, 1)))), W - 250, 92, { size: 44, font: K.font(44, "'Segoe UI', sans-serif", 800), align: "left", fill: "#fff" });
+  K.caption(c, t, { y: H * 0.8, size: W * 0.08, font: K.font(W * 0.08, "'Segoe UI Black', 'Arial Black', sans-serif") });
+  K.endCard(c, t);
+};
+</script>
+</body></html>

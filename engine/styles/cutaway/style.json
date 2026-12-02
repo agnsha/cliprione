@@ -1,0 +1,63 @@
+{
+ "id": "cutaway",
+ "name": "Backyard cutaway",
+ "description": "A backyard cut open like an ant farm: each line digs one build (bunker, pool, garage, cinema, vault...) into the soil, the camera slides to it and a running total climbs.",
+ "aspect": "9:16",
+ "kind": "drawn",
+ "voice": true,
+ "fields": {
+  "start_total": {
+   "type": "number",
+   "default": 0,
+   "help": "Money already spent before the first line."
+  },
+  "total_label": {
+   "type": "text",
+   "default": "TOTAL SPENT",
+   "help": "Label over the running total."
+  }
+ },
+ "help_visual": "Tags: build:bunker|pool|garage|cinema|vault|office|kitchen|gym|silo|safe|workshop|library|garden|tunnel (or a prop picks it); a $ number in the line adds to the total.",
+ "example": {
+  "title": "I built a secret base under my yard",
+  "hook": "It started with a $15,000 bunker.",
+  "hook_style": "number",
+  "fields": {
+   "start_total": 0,
+   "total_label": "TOTAL SPENT"
+  },
+  "beats": [
+   {
+    "text": "It started with a $15,000 bunker.",
+    "say": "It started with a $15,000 bunker.",
+    "visual": "build:bunker"
+   },
+   {
+    "text": "Then a $40,000 underground pool.",
+    "say": "Then a $40,000 underground pool.",
+    "visual": "build:pool"
+   },
+   {
+    "text": "A hidden garage for $35,000.",
+    "say": "A hidden garage for $35,000.",
+    "visual": "build:garage"
+   },
+   {
+    "text": "A cinema room, $60,000.",
+    "say": "A cinema room, $60,000.",
+    "visual": "build:cinema"
+   },
+   {
+    "text": "And a vault for $50,000.",
+    "say": "And a vault for $50,000.",
+    "visual": "build:vault"
+   },
+   {
+    "text": "Which room would you build first?",
+    "say": "Which room would you build first?",
+    "visual": "build:tunnel"
+   }
+  ],
+  "note": "Example story, made up."
+ }
+}

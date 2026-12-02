@@ -1,0 +1,62 @@
+{
+ "id": "diorama",
+ "name": "Diorama",
+ "description": "A small 3D world on a round wooden base that fills up line by line: houses, trees, cars, people and towers drop in, rain, snow or fire arrive, and a brass plaque counts the years.",
+ "aspect": "9:16",
+ "kind": "drawn",
+ "voice": true,
+ "fields": {
+  "counter_label": {
+   "type": "text",
+   "default": "",
+   "help": "Word before the plaque number, e.g. YEAR or POP."
+  }
+ },
+ "help_visual": "Tags: piece:house|tree|car|tower|bank|lake|people|fire, weather:rain|snow, time:night, prop:<name> (fire sets the new pieces alight). A number in the line goes on the plaque.",
+ "example": {
+  "title": "How a town grew in 100 years",
+  "hook": "In 1920 this town was one house.",
+  "hook_style": "number",
+  "fields": {
+   "counter_label": "YEAR"
+  },
+  "beats": [
+   {
+    "text": "In 1920 this town was one house.",
+    "say": "In 1920 this town was one house.",
+    "visual": "piece:house"
+   },
+   {
+    "text": "By 1940, a farm and a forest.",
+    "say": "By 1940, a farm and a forest.",
+    "visual": "piece:tree piece:people"
+   },
+   {
+    "text": "In 1960 came the cars.",
+    "say": "In 1960 came the cars.",
+    "visual": "piece:car"
+   },
+   {
+    "text": "1980: a fire took the old mill.",
+    "say": "1980: a fire took the old mill.",
+    "visual": "prop:fire piece:house"
+   },
+   {
+    "text": "By 2000, the first tower.",
+    "say": "By 2000, the first tower.",
+    "visual": "piece:tower"
+   },
+   {
+    "text": "In 2020 it floods every spring.",
+    "say": "In 2020 it floods every spring.",
+    "visual": "piece:lake weather:rain"
+   },
+   {
+    "text": "Would you live here?",
+    "say": "Would you live here?",
+    "visual": "piece:people"
+   }
+  ],
+  "note": "Example story, made up."
+ }
+}

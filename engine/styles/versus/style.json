@@ -1,0 +1,72 @@
+{
+ "id": "versus",
+ "name": "Versus",
+ "description": "A vs B on a red/blue split: one round per beat, the winner side lights up.",
+ "aspect": "9:16",
+ "kind": "text",
+ "voice": true,
+ "end_card": true,
+ "fields": {
+  "left": {
+   "type": "text",
+   "default": "Cats",
+   "help": "Left side name"
+  },
+  "right": {
+   "type": "text",
+   "default": "Dogs",
+   "help": "Right side name"
+  },
+  "theme": {
+   "type": "select",
+   "default": "dark",
+   "help": "Colour theme",
+   "options": [
+    "dark",
+    "light"
+   ]
+  },
+  "captions": {
+   "type": "bool",
+   "default": true,
+   "help": "Word captions from the voice"
+  },
+  "music": {
+   "type": "select",
+   "default": "qkthr",
+   "help": "Music bed (low, ducked)",
+   "options": [
+    "qkthr",
+    "none"
+   ]
+  },
+  "cta": {
+   "type": "text",
+   "default": "Follow for part 2",
+   "help": "End card call to action"
+  }
+ },
+ "example": {
+  "title": "Cats vs dogs: who wins",
+  "hook": "CATS VS DOGS: WHO *WINS*?",
+  "hook_style": "test",
+  "fields": {},
+  "beats": [
+   {
+    "text": "Cost a year | Cats: lower | Dogs: higher | A",
+    "say": "Round one, the cost. Cats usually cost less a year.",
+    "visual": ""
+   },
+   {
+    "text": "Walks | Cats: none | Dogs: daily | B",
+    "say": "Round two, exercise. Dogs get you outside every day.",
+    "visual": ""
+   },
+   {
+    "text": "Alone time | Cats: fine | Dogs: lonely | A",
+    "say": "Round three. Cats handle a long work day better.",
+    "visual": ""
+   }
+  ]
+ }
+}

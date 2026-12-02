@@ -1,0 +1,29 @@
+{
+ "id": "hose",
+ "name": "Rubber hose 1930s",
+ "description": "A 1930s rubber hose cartoon: two bouncing characters with noodle arms, white gloves and pie-cut eyes, animated on twos on grey film with grain and scratches, iris wipes between scenes and ornate title cards.",
+ "aspect": "9:16",
+ "kind": "drawn",
+ "voice": true,
+ "fields": {
+  "cast": {"type": "select", "default": "two", "options": ["one", "two"], "help": "One character, or two that take turns speaking."},
+  "title_card": {"type": "bool", "default": true, "help": "Open on a title card with the reel's title for one second."}
+ },
+ "help_visual": "Tags: card (this line is an intertitle card), who:hero|pal (who speaks), place:street|city|home|office|bank|shop|nature|beach|desert|stage|night, prop:<name>, mood:happy|sad|shock|angry|think, action:walk|run|point|fight.",
+ "example": {
+  "title": "The Penny That Doubled",
+  "hook": "Would you take a million dollars or a penny that doubles every day?",
+  "hook_style": "test",
+  "fields": {"cast": "two", "title_card": true},
+  "beats": [
+   {"text": "A million dollars now, or a penny that doubles every day?", "say": "A million dollars now, or a penny that doubles every day for a month?", "visual": "who:pal prop:money mood:happy place:street"},
+   {"text": "I'll take the million, thank you kindly!", "say": "I'll take the million, thank you kindly!", "visual": "who:hero prop:bag mood:happy"},
+   {"text": "Day ten: five dollars and twelve cents.", "say": "Day ten. Five dollars and twelve cents.", "visual": "card"},
+   {"text": "Ha! A penny pincher's fortune!", "say": "Ha! A penny pincher's fortune!", "visual": "who:hero prop:coin mood:happy"},
+   {"text": "Day thirty: five million, three hundred thousand.", "say": "Day thirty. Five million, three hundred thousand dollars.", "visual": "who:pal prop:gold mood:happy place:bank"},
+   {"text": "Well, I'll be a monkey's uncle!", "say": "Well, I'll be a monkey's uncle!", "visual": "who:hero mood:shock place:bank"},
+   {"text": "Which one would you have taken?", "say": "Which one would you have taken?", "visual": "who:pal prop:question mood:think place:bank"}
+  ],
+  "note": "Example. The doubling math is real: one cent doubled for 30 days ends near $5.37 million."
+ }
+}

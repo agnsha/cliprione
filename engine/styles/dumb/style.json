@@ -1,0 +1,72 @@
+{
+ "id": "dumb",
+ "name": "Dumb edit",
+ "description": "Chaotic meme edit: zoom punches, shake, flashes, huge emoji. Made-up content.",
+ "aspect": "9:16",
+ "kind": "text",
+ "voice": true,
+ "end_card": true,
+ "fields": {
+  "theme": {
+   "type": "select",
+   "default": "dark",
+   "help": "Colour theme",
+   "options": [
+    "dark",
+    "light"
+   ]
+  },
+  "captions": {
+   "type": "bool",
+   "default": true,
+   "help": "Word captions from the voice"
+  },
+  "music": {
+   "type": "select",
+   "default": "qkthr",
+   "help": "Music bed (low, ducked)",
+   "options": [
+    "qkthr",
+    "none"
+   ]
+  },
+  "cta": {
+   "type": "text",
+   "default": "Follow for part 2",
+   "help": "End card call to action"
+  }
+ },
+ "example": {
+  "title": "My cat at 3am",
+  "hook": "MY CAT AT *3AM*",
+  "hook_style": "callout",
+  "fields": {},
+  "beats": [
+   {
+    "text": "ZOOMIES | 🐈",
+    "say": "Three A M. Zoomies.",
+    "visual": ""
+   },
+   {
+    "text": "KNOCKS CUP | 💥",
+    "say": "Knocks the cup off the table.",
+    "visual": ""
+   },
+   {
+    "text": "LOOKS AT ME | 😐",
+    "say": "Looks right at me.",
+    "visual": ""
+   },
+   {
+    "text": "DOES IT AGAIN | 🤯",
+    "say": "Does it again.",
+    "visual": ""
+   }
+  ]
+ },
+ "sfx": {
+  "open": "boom",
+  "beat": "hit",
+  "end": "ding"
+ }
+}

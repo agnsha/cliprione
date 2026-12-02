@@ -1,0 +1,62 @@
+{
+ "id": "lecture",
+ "name": "Lecture",
+ "description": "A teacher in the corner talks while a chalkboard builds the lesson: every line writes a note with a chalk drawing and its number; a full board is wiped.",
+ "aspect": "9:16",
+ "kind": "drawn",
+ "voice": true,
+ "fields": {
+  "subject": {
+   "type": "text",
+   "default": "",
+   "help": "Heading chalked at the top of the board. Empty uses the reel title."
+  },
+  "board": {
+   "type": "select",
+   "default": "chalk",
+   "options": [
+    "chalk",
+    "white"
+   ],
+   "help": "Chalkboard or whiteboard."
+  }
+ },
+ "help_visual": "Tags: note:<short_board_text> (what is written; default is the line), prop:<name> (the drawing), mood:<mood>.",
+ "example": {
+  "title": "Why your coffee costs a car",
+  "hook": "Your daily coffee costs more than a car.",
+  "hook_style": "number",
+  "fields": {
+   "subject": "The latte math",
+   "board": "chalk"
+  },
+  "beats": [
+   {
+    "text": "Your daily coffee costs more than a car.",
+    "say": "Your daily coffee costs more than a car.",
+    "visual": "prop:can note:Coffee_=_a_car?"
+   },
+   {
+    "text": "$5 a day is about $1,800 a year.",
+    "say": "$5 a day is about $1,800 a year.",
+    "visual": "prop:coin note:$5_x_365_days"
+   },
+   {
+    "text": "Invest it at 7% for 20 years.",
+    "say": "Invest it at 7% for 20 years.",
+    "visual": "prop:chart note:7%_for_20_years"
+   },
+   {
+    "text": "That grows to roughly $78,000.",
+    "say": "That grows to roughly $78,000.",
+    "visual": "prop:money note:=_about_$78,000"
+   },
+   {
+    "text": "So is the latte worth it?",
+    "say": "So is the latte worth it?",
+    "visual": "prop:question note:Worth_it?"
+   }
+  ],
+  "note": "Example. The math is illustrative: $1,825 a year at 7% for 20 years is about $75-80k."
+ }
+}

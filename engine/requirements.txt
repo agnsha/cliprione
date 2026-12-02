@@ -1,0 +1,12 @@
+numpy
+Pillow
+opencv-python
+playwright
+faster-whisper
+requests
+edge-tts
+soundfile
+cryptography
+yt-dlp
+# optional: the free local Kokoro voice
+# kokoro-onnx

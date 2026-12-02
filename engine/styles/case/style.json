@@ -1,0 +1,67 @@
+{
+ "id": "case",
+ "name": "Scam autopsy",
+ "description": "A case file: evidence cards pinned one by one, each with what the scammer did.",
+ "aspect": "9:16",
+ "kind": "text",
+ "voice": true,
+ "end_card": true,
+ "fields": {
+  "theme": {
+   "type": "select",
+   "default": "dark",
+   "help": "Colour theme",
+   "options": [
+    "dark",
+    "light"
+   ]
+  },
+  "captions": {
+   "type": "bool",
+   "default": true,
+   "help": "Word captions from the voice"
+  },
+  "music": {
+   "type": "select",
+   "default": "qkthr",
+   "help": "Music bed (low, ducked)",
+   "options": [
+    "qkthr",
+    "none"
+   ]
+  },
+  "cta": {
+   "type": "text",
+   "default": "Follow for part 2",
+   "help": "End card call to action"
+  }
+ },
+ "example": {
+  "title": "How the fake parcel text works",
+  "hook": "HOW THE *PARCEL TEXT* SCAM WORKS",
+  "hook_style": "mistake",
+  "fields": {},
+  "beats": [
+   {
+    "text": "The text | Your parcel is held, pay $1.99",
+    "say": "It starts with a text. Your parcel is held, pay a small fee.",
+    "visual": ""
+   },
+   {
+    "text": "The link | A site that copies the courier",
+    "say": "The link opens a site that copies the courier's look.",
+    "visual": ""
+   },
+   {
+    "text": "The card form | Takes your full card details",
+    "say": "Then a form asks for your full card details.",
+    "visual": ""
+   },
+   {
+    "text": "The tell | Couriers never text for fees",
+    "say": "The tell? Real couriers do not text you for fees.",
+    "visual": ""
+   }
+  ]
+ }
+}

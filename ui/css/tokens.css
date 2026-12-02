@@ -1,0 +1,70 @@
+/* Cliprione: an edit bay. Graphite Mica, timecode numerals, and one signal colour: the caption yellow the reels
+   themselves use for the word being spoken. Yellow marks the one primary action per page and the live playhead. */
+@font-face { font-family: "Inter Variable"; src: url(../fonts/inter-latin-wght-normal.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Space Grotesk Variable"; src: url(../fonts/space-grotesk-latin-wght-normal.woff2) format("woff2"); font-weight: 300 700; font-display: swap; }
+@font-face { font-family: "JetBrains Mono Variable"; src: url(../fonts/jetbrains-mono-latin-wght-normal.woff2) format("woff2"); font-weight: 100 800; font-display: swap; }
+
+:root {
+  color-scheme: light dark;
+  --font: "Inter Variable", "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  --display: "Space Grotesk Variable", "Inter Variable", system-ui, sans-serif;
+  --mono: "JetBrains Mono Variable", "Cascadia Code", Consolas, monospace; /* timecodes, counts, data only */
+
+  /* light: warm paper and ink. Cards (--surface) sit on the canvas, the canvas sits on Mica */
+  --bg: #efeee9;              /* window fallback under Mica */
+  --canvas: #f5f4f0;
+  --surface: #ffffff;
+  --surface-2: #f0efea;       /* wells, rails */
+  --surface-3: #e5e3dc;
+  --field: #ffffff;           /* inputs */
+  --ink: #1c1b19;             /* on --surface 17.0:1 */
+  --ink-2: #57544d;           /* on --surface 7.5:1 */
+  --ink-3: #6f6b63;           /* on --surface 5.0:1, on --canvas 4.6:1: hints, axis labels */
+  --line: rgb(28 27 25 / 0.10);
+  --line-2: rgb(28 27 25 / 0.20);
+  --signal: #ffd84d;          /* caption yellow; --on-signal on it 12.4:1 */
+  --on-signal: #1c1b19;
+  --signal-ink: #7d5f00;      /* yellow as text on light: 5.9:1 */
+  --signal-wash: color-mix(in srgb, var(--signal) 22%, var(--surface));
+  --ok: #18794e;              /* 5.4:1 */
+  --warn: #965800;            /* 5.5:1 */
+  --bad: #c0352b;             /* 5.0:1 */
+  --info: #1d6fb8;            /* 5.1:1 */
+  --series: #ffd84d, #3aa6d8, #f2765a, #4cb782, #8f96a3;
+  --glass: rgb(248 247 243 / 0.62);
+  --shadow-1: 0 1px 2px rgb(40 30 10 / .06), 0 2px 8px rgb(40 30 10 / .05);
+  --shadow-card: 0 1px 2px rgb(40 30 10 / .05), 0 6px 20px rgb(40 30 10 / .06);
+  --shadow-2: 0 8px 28px rgb(40 30 10 / .16), 0 2px 6px rgb(40 30 10 / .08);
+
+  --r-1: 6px; --r-2: 10px; --r-3: 14px; --r-4: 18px;
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px; --s-6: 32px; --s-7: 48px;
+  --dur-faster: 83ms; --dur-fast: 167ms; --dur-normal: 250ms;          /* WinUI motion values */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1); --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1); --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-enter: var(--ease-out); --ease-exit: cubic-bezier(0.4, 0, 1, 1); /* exits are rare and short */
+  --sidebar: 244px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1b1a18;            /* warm graphite, never pure black */
+    --canvas: #1d1c1a;
+    --surface: #262522;
+    --surface-2: #2e2d29;
+    --surface-3: #3a3935;
+    --field: #2e2d29;
+    --ink: #f2f0ea;           /* on --surface 14.7:1 */
+    --ink-2: #bab6ad;         /* on --surface 8.3:1 */
+    --ink-3: #9d998f;         /* on --surface 5.6:1, on --canvas 6.2:1 */
+    --line: rgb(255 250 240 / 0.09);
+    --line-2: rgb(255 250 240 / 0.18);
+    --signal-ink: #ffd84d;    /* 11.6:1 on --surface */
+    --signal-wash: color-mix(in srgb, var(--signal) 13%, var(--surface));
+    --ok: #4cc38a; --warn: #f0b429; --bad: #f2766b; --info: #5fb0ea;
+    --glass: rgb(32 31 28 / 0.55);
+    --shadow-1: 0 1px 2px rgb(0 0 0 / .35);
+    --shadow-card: 0 1px 2px rgb(0 0 0 / .3), 0 8px 24px rgb(0 0 0 / .28);
+    --shadow-2: 0 12px 40px rgb(0 0 0 / .55);
+  }
+}
+@media (prefers-contrast: more) {
+  :root { --line: var(--line-2); --ink-3: var(--ink-2); }
+}

@@ -1,0 +1,67 @@
+{
+ "id": "ask",
+ "name": "Ask the AI",
+ "description": "A chat with an assistant: the question types in, the answer streams word by word with the voice.",
+ "aspect": "9:16",
+ "kind": "text",
+ "voice": true,
+ "end_card": true,
+ "fields": {
+  "theme": {
+   "type": "select",
+   "default": "dark",
+   "help": "Colour theme",
+   "options": [
+    "dark",
+    "light"
+   ]
+  },
+  "captions": {
+   "type": "bool",
+   "default": true,
+   "help": "Word captions from the voice"
+  },
+  "music": {
+   "type": "select",
+   "default": "qkthr",
+   "help": "Music bed (low, ducked)",
+   "options": [
+    "qkthr",
+    "none"
+   ]
+  },
+  "cta": {
+   "type": "text",
+   "default": "Follow for part 2",
+   "help": "End card call to action"
+  }
+ },
+ "example": {
+  "title": "I asked AI to fix my sleep",
+  "hook": "I ASKED AI TO FIX MY *SLEEP*",
+  "hook_style": "test",
+  "fields": {},
+  "beats": [
+   {
+    "text": "Q: how do I fall asleep faster",
+    "say": "How do I fall asleep faster?",
+    "visual": ""
+   },
+   {
+    "text": "A: Same wake time every day, even weekends.",
+    "say": "Wake up at the same time every day, even on weekends.",
+    "visual": ""
+   },
+   {
+    "text": "A: No caffeine after 2pm.",
+    "say": "No caffeine after two P M.",
+    "visual": ""
+   }
+  ]
+ },
+ "sfx": {
+  "open": "pop",
+  "beat": "pop",
+  "end": "ding"
+ }
+}

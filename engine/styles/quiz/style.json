@@ -1,0 +1,57 @@
+{
+ "id": "quiz",
+ "name": "Quiz",
+ "description": "Guess what happened: a question with options, a countdown, then the right answer turns green.",
+ "aspect": "9:16",
+ "kind": "text",
+ "voice": true,
+ "end_card": true,
+ "fields": {
+  "theme": {
+   "type": "select",
+   "default": "dark",
+   "help": "Colour theme",
+   "options": [
+    "dark",
+    "light"
+   ]
+  },
+  "captions": {
+   "type": "bool",
+   "default": true,
+   "help": "Word captions from the voice"
+  },
+  "music": {
+   "type": "select",
+   "default": "qkthr",
+   "help": "Music bed (low, ducked)",
+   "options": [
+    "qkthr",
+    "none"
+   ]
+  },
+  "cta": {
+   "type": "text",
+   "default": "Follow for part 2",
+   "help": "End card call to action"
+  }
+ },
+ "example": {
+  "title": "Guess what he did",
+  "hook": "GUESS WHAT HE *DID* NEXT",
+  "hook_style": "gap",
+  "fields": {},
+  "beats": [
+   {
+    "text": "He found a wallet with $500. What did he do? | Kept it | *Returned it* | Spent it",
+    "say": "He found a wallet with five hundred dollars. What did he do? Kept it, returned it, or spent it?",
+    "visual": ""
+   },
+   {
+    "text": "The owner offered a reward. Did he take it? | *No* | Yes | Half",
+    "say": "The owner offered him a reward. Did he take it? Three, two, one.",
+    "visual": ""
+   }
+  ]
+ }
+}

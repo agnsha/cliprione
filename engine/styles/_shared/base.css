@@ -1,0 +1,61 @@
+/* Shared by every style page: fonts (the app's own, from ui/fonts), the stage, theme colours, captions, hook card,
+   end card. Sizes are in px on the 1080-wide stage; safe areas keep text clear of the Reels / Shorts buttons. */
+@font-face { font-family: "Inter"; src: url(../../../ui/fonts/inter-latin-wght-normal.woff2) format("woff2"); font-weight: 100 900; }
+@font-face { font-family: "Space Grotesk"; src: url(../../../ui/fonts/space-grotesk-latin-wght-normal.woff2) format("woff2"); font-weight: 300 700; }
+@font-face { font-family: "JetBrains Mono"; src: url(../../../ui/fonts/jetbrains-mono-latin-wght-normal.woff2) format("woff2"); font-weight: 100 800; }
+
+:root {
+  --font: "Inter", "Segoe UI", Arial, sans-serif;
+  --display: "Space Grotesk", "Inter", sans-serif;
+  --mono: "JetBrains Mono", Consolas, monospace;
+  --emoji: "Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", sans-serif;
+  --yellow: #FFD84D;          /* caption yellow: the word being spoken */
+  --red: #FF4B3E; --green: #2BD67B; --blue: #3AA6FF; --orange: #FF8A3D;
+  --bg: #0E0F12; --bg-2: #17191E; --card: #1E2127; --ink: #F5F6F8; --ink-2: #AEB3BC; --ink-3: #6E747E; --line: rgb(255 255 255 / .12);
+  --safe-top: 210px; --safe-bottom: 400px; --safe-x: 64px;
+}
+:root[data-theme="light"] {
+  --bg: #F3F1EC; --bg-2: #E8E5DE; --card: #FFFFFF; --ink: #15171B; --ink-2: #4D525B; --ink-3: #8A8F98; --line: rgb(0 0 0 / .1);
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; overflow: hidden; background: var(--bg); }
+body { font-family: var(--font); color: var(--ink); -webkit-font-smoothing: antialiased; text-rendering: geometricPrecision; }
+#stage { position: relative; overflow: hidden; background: var(--bg); }
+.abs { position: absolute; }
+.fill { position: absolute; inset: 0; }
+.emoji { font-family: var(--emoji); }
+.hl { color: var(--yellow); }
+.mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+
+/* captions: the spoken chunk, the word being said in caption yellow */
+.cap { position: absolute; left: var(--safe-x); right: var(--safe-x); display: flex; flex-wrap: wrap; justify-content: center;
+  align-items: center; gap: 0 .26em; text-align: center; font: 900 82px/1.04 var(--font); letter-spacing: -.01em;
+  color: #fff; text-transform: uppercase; -webkit-text-stroke: 12px #000; paint-order: stroke fill;
+  filter: drop-shadow(0 6px 0 rgb(0 0 0 / .55)); transform-origin: 50% 50%; z-index: 40; pointer-events: none; }
+.cap.lower { text-transform: none; }
+.cap span { display: inline-block; transform-origin: 50% 70%; }
+.cap span.on { color: var(--yellow); }
+.cap.box { -webkit-text-stroke: 0; filter: none; color: #111; }
+.cap.box span { background: #fff; padding: .02em .16em; border-radius: .14em; margin: .04em 0; }
+.cap.box span.on { background: var(--yellow); color: #111; }
+.cap.clean { -webkit-text-stroke: 0; filter: drop-shadow(0 4px 14px rgb(0 0 0 / .65)); font-weight: 800; text-transform: none; }
+
+/* hook card: white box, black type, the starred word on caption yellow */
+.hook { position: absolute; left: 50%; display: grid; justify-items: center; gap: 10px; transform-origin: 50% 50%; z-index: 30;
+  width: max-content; max-width: 940px; }
+.hook .ln { background: #fff; color: #0E0F12; font: 900 76px/1.02 var(--font); letter-spacing: -.02em; text-transform: uppercase;
+  padding: 10px 26px 14px; border-radius: 16px; text-align: center; box-shadow: 0 14px 0 rgb(0 0 0 / .28); }
+.hook .ln .hl { background: var(--yellow); color: #0E0F12; border-radius: 10px; padding: 0 12px; margin: 0 -4px;
+  box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+
+/* end card */
+.endcard { position: absolute; inset: 0; z-index: 60; display: grid; place-content: center; justify-items: center; gap: 34px;
+  background: rgb(10 11 14 / .86); color: #fff; opacity: 0; text-align: center; padding: 0 90px; }
+.endcard .av { width: 190px; height: 190px; border-radius: 50%; background: var(--yellow); color: #0E0F12; display: grid;
+  place-items: center; font: 800 96px/1 var(--display); box-shadow: 0 0 0 10px rgb(255 216 77 / .22); }
+.endcard .t { font: 800 74px/1.05 var(--display); letter-spacing: -.02em; max-width: 900px; }
+.endcard .cta { font: 800 52px/1 var(--font); background: var(--yellow); color: #0E0F12; padding: 26px 54px; border-radius: 999px; }
+
+/* thin progress line at the very top */
+.progress { position: absolute; left: 0; top: 0; height: 10px; background: var(--yellow); z-index: 50; }
+.grain { position: absolute; inset: -64px; pointer-events: none; z-index: 45; opacity: .07; mix-blend-mode: overlay; }

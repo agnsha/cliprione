@@ -1,0 +1,62 @@
+{
+ "id": "vote",
+ "name": "Comment vote",
+ "description": "A story where the comments vote: comment cards with likes, then the poll result.",
+ "aspect": "9:16",
+ "kind": "text",
+ "voice": true,
+ "end_card": true,
+ "fields": {
+  "theme": {
+   "type": "select",
+   "default": "dark",
+   "help": "Colour theme",
+   "options": [
+    "dark",
+    "light"
+   ]
+  },
+  "captions": {
+   "type": "bool",
+   "default": true,
+   "help": "Word captions from the voice"
+  },
+  "music": {
+   "type": "select",
+   "default": "qkthr",
+   "help": "Music bed (low, ducked)",
+   "options": [
+    "qkthr",
+    "none"
+   ]
+  },
+  "cta": {
+   "type": "text",
+   "default": "Follow for part 2",
+   "help": "End card call to action"
+  }
+ },
+ "example": {
+  "title": "You voted, so I did it",
+  "hook": "PART 3: YOU *VOTED*, SO I DID IT",
+  "hook_style": "callout",
+  "fields": {},
+  "beats": [
+   {
+    "text": "sam_k | paint the door yellow | 2.1K",
+    "say": "Top comment said paint the door yellow.",
+    "visual": ""
+   },
+   {
+    "text": "lena | do it, no regrets | 880",
+    "say": "And this one said do it, no regrets.",
+    "visual": ""
+   },
+   {
+    "text": "poll | Yellow | Keep it white | 71",
+    "say": "Seventy one percent voted yellow. So I painted it.",
+    "visual": ""
+   }
+  ]
+ }
+}

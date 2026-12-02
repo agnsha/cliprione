@@ -1,0 +1,58 @@
+{
+ "id": "toy",
+ "name": "Toy mascot",
+ "description": "A glossy vinyl-toy mascot on a studio sweep: a soft round body shaded like a 3D figure that turns, squashes, hops and talks with the voice, toy props beside it, a dolly on every line.",
+ "aspect": "9:16",
+ "kind": "drawn",
+ "voice": true,
+ "fields": {
+  "color": {
+   "type": "color",
+   "default": "#ff8a3d",
+   "help": "The mascot's colour."
+  },
+  "backdrop": {
+   "type": "color",
+   "default": "#9fd3e8",
+   "help": "Studio backdrop colour."
+  }
+ },
+ "help_visual": "Tags: prop:<name> (stands beside the mascot), mood:happy|shock|sad, action:jump|point. A number in the line shows big above.",
+ "example": {
+  "title": "3 money habits I wish I knew at 18",
+  "hook": "Three money habits I wish I knew at 18.",
+  "hook_style": "number",
+  "fields": {
+   "color": "#ff8a3d",
+   "backdrop": "#9fd3e8"
+  },
+  "beats": [
+   {
+    "text": "Three money habits I wish I knew at 18.",
+    "say": "Three money habits I wish I knew at 18.",
+    "visual": "mood:happy action:point"
+   },
+   {
+    "text": "One: pay yourself first, even $20.",
+    "say": "One: pay yourself first, even $20.",
+    "visual": "prop:coin"
+   },
+   {
+    "text": "Two: never buy on the first day you want it.",
+    "say": "Two: never buy on the first day you want it.",
+    "visual": "prop:clock mood:think"
+   },
+   {
+    "text": "Three: your phone bill is a subscription to stress.",
+    "say": "Three: your phone bill is a subscription to stress.",
+    "visual": "prop:phone mood:shock"
+   },
+   {
+    "text": "Which one do you already do?",
+    "say": "Which one do you already do?",
+    "visual": "prop:question mood:happy"
+   }
+  ],
+  "note": "Example tips, general advice."
+ }
+}

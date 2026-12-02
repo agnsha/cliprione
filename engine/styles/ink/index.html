@@ -1,0 +1,98 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Ink story</title></head>
+<body>
+<script src="../_shared/kit.js"></script>
+<script>
+// A narrated true story told in inked caricature cels: big heads, heavy brush outlines, cross-hatched shadows,
+// warm paper with grain, and a camera that never stops gliding. A typewriter stamp sets the place and the year.
+let R, F;
+const SERIF = "Georgia, 'Times New Roman', serif";
+const WARM = { sky: "#e7cf9f", sky2: "#f6e7c4", ground: "#cfa66a", sand: "#e3c48c", wall: "#ecd6ad", wall2: "#d9bb88", road: "#7b6a55",
+  leaf: "#8c9a52", leaf2: "#6c7a3e", water: "#6f9aa0", glass: "#c8dcd2", white: "#f8efd9", paper: "#f8efd9", red: "#b8492f", blue: "#4e6f8f", night: "#2e2a35" };
+const CAST = {
+  hero: { hair: true, colors: { shirt: "#5b6f8a", skin: "#e9b78f", hair: "#3a2516" } },
+  other: { hat: "top", colors: { shirt: "#8a3b2b", skin: "#dca27c" } },
+};
+
+window.setup = (reel) => {
+  const info = K.init(reel, { chunk: 5 });
+  R = K.R; F = R.fields;
+  let stamp = F.stamp || "";
+  R.beats.forEach((b, i) => {
+    if (b.tags.date) stamp = b.tags.date;
+    b.stamp = stamp; b.newStamp = i === 0 || b.tags.date;
+    b.dir = i % 2 ? -1 : 1;
+    b.place = b.tags.place || (i ? R.beats[i - 1].place : "street");
+  });
+  return info;
+};
+
+function hatch(x, y, w, h, gap = 22, alpha = 0.35) {
+  const c = K.ctx;
+  c.save();
+  c.beginPath(); c.rect(x, y, w, h); c.clip();
+  c.strokeStyle = `rgba(40,24,12,${alpha})`; c.lineWidth = 3;
+  for (let i = -h; i < w; i += gap) { c.beginPath(); c.moveTo(x + i, y + h); c.lineTo(x + i + h, y); c.stroke(); }
+  c.restore();
+}
+
+function cel(b, i, t, alpha) {
+  // one cel: place, hatching, cast and the story's object, painted larger than the frame so the camera can glide over it
+  const c = K.ctx, W = R.w, H = R.h, tags = b.tags, lt = t - b.start;
+  c.save();
+  c.globalAlpha = alpha;
+  const glide = (t - b.start) * 26 * b.dir, z = 1.12 + 0.03 * (t - b.start);
+  c.translate(W / 2 + glide, H * 0.55); c.scale(z, z); c.translate(-W / 2, -H * 0.55);
+  K.P.look = "ink"; K.P.pal = WARM; K.P.ink = "#2a1a0e"; K.P.lw = 7; K.P.wash = "#f1dfb9"; K.P.washK = 0.25;
+  K.place(b.place, { t, pan: i * 400 + (t - b.start) * 14 });
+  K.P.wash = null;
+  hatch(-200, H * 0.82, W + 400, H * 0.3, 20, 0.28);
+  const two = tags.who === "both" || tags.who === "other" || (i % 3 === 2);
+  const main = tags.who === "other" ? "other" : "hero";
+  const pname = K.beatPose(tags, i), prev = R.beats[i - 1];
+  const pose = K.pose(pname, t, { from: prev ? K.beatPose(prev.tags, i - 1) : pname, k: K.seg(lt, 0, 0.4), talk: 0.6, walk: tags.action === "walk" || tags.action === "run", run: tags.action === "run" });
+  const hx = two ? W * 0.34 : W * 0.5, gy = H * 0.86;
+  K.ell(hx, gy, W * 0.13, 16, { fill: "rgba(40,24,12,.25)", stroke: false });
+  K.figure(hx, gy, H * 0.52, { kind: "ink", ...CAST[main], pose, dir: two ? 1 : b.dir, mood: tags.mood || "idle", blink: K.blink(t, i), look: 0.4, lw: 9 });
+  if (two) {
+    const o = main === "hero" ? "other" : "hero";
+    K.ell(W * 0.72, gy, W * 0.12, 14, { fill: "rgba(40,24,12,.25)", stroke: false });
+    K.figure(W * 0.72, gy, H * 0.48, { kind: "ink", ...CAST[o], pose: K.pose(tags.mood === "shock" ? "shock" : "idle", t + 2), dir: -1, mood: tags.mood === "happy" ? "happy" : "think", blink: K.blink(t, 9), lw: 9 });
+  }
+  const prop = tags.props.find(K.hasProp);
+  if (prop) K.with(() => K.prop(prop, 0, 0, W * 0.3, t), two ? W * 0.53 : W * 0.5 + b.dir * W * 0.28, H * 0.3 + K.wave(t, 0.5) * 8, K.wave(t, 0.3) * 0.06, K.ease.out(K.seg(lt, 0.15, 0.7)));
+  c.restore();
+}
+
+function stamp(b, t) {
+  if (!b.stamp) return;
+  const c = K.ctx, W = R.w, lt = t - b.start;
+  const n = b.newStamp ? Math.floor(K.clamp(lt / 0.9) * b.stamp.length) : b.stamp.length;
+  const s = b.stamp.slice(0, n).toUpperCase();
+  c.save();
+  c.font = `700 ${Math.round(W * 0.045)}px 'Courier New', Consolas, monospace`;
+  const w = c.measureText(b.stamp.toUpperCase()).width;
+  c.fillStyle = "rgba(248,239,217,.92)"; c.fillRect(W * 0.07, R.h * 0.07, w + 50, W * 0.075);
+  c.strokeStyle = "#2a1a0e"; c.lineWidth = 4; c.strokeRect(W * 0.07, R.h * 0.07, w + 50, W * 0.075);
+  c.fillStyle = "#2a1a0e"; c.textBaseline = "middle";
+  c.fillText(s + (Math.floor(t * 2) % 2 && n < b.stamp.length ? "_" : ""), W * 0.07 + 25, R.h * 0.07 + W * 0.04);
+  c.restore();
+}
+
+window.seek = (t) => {
+  const c = K.ctx, W = R.w, H = R.h;
+  c.setTransform(1, 0, 0, 1, 0, 0);
+  c.fillStyle = "#f3e4c4"; c.fillRect(0, 0, W, H);
+  const B = K.beatAt(t);
+  // dissolve into the next cel while both keep moving
+  const fade = B.next ? K.seg(t, B.b.end - 0.35, B.b.end) : 0;
+  cel(B.b, B.i, t, 1);
+  if (fade > 0) cel(B.next, B.i + 1, t, K.ease.io(fade));
+  K.grain(0.16, t, 2);
+  K.vignette(0.55, "60,32,10");
+  stamp(fade > 0.5 ? B.next : B.b, t);
+  K.caption(c, t, { y: H * 0.8, size: W * 0.072, font: `700 ${Math.round(W * 0.072)}px ${SERIF}`, stroke: "#2a1a0e", lw: W * 0.02, upper: false });
+  K.endCard(c, t, { bg: "rgba(42,26,14,.9)", fg: "#f8efd9", font: `700 ${Math.round(W * 0.075)}px ${SERIF}` });
+};
+</script>
+</body></html>

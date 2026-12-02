@@ -1,0 +1,67 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>What if</title></head>
+<body>
+<script src="../_shared/kit.js"></script>
+<script>
+// "What if...?" as an escalating timeline: a flat town that changes with every step (flood, freeze, heat, fire,
+// money rain, crowds, darkness), a T+ clock that jumps forward, and people reacting in the street.
+let R, F;
+const FX = { water: "flood", ice: "freeze", fire: "heat", money: "money", coin: "money", bomb: "boom", skull: "dark", bolt: "dark", clock: "clock" };
+
+window.setup = (reel) => {
+  const info = K.init(reel, { chunk: 4 });
+  R = K.R; F = R.fields;
+  R.beats.forEach((b, i) => {
+    const m = b.text.match(/(\d+\s*(seconds?|minutes?|hours?|days?|weeks?|months?|years?))/i);
+    b.when = b.tags.time ? b.tags.time.replace(/_/g, " ") : m ? m[1] : i === 0 ? "NOW" : null;
+    b.fx = b.tags.fx || FX[b.tags.props.find((p) => FX[p])] || null;
+  });
+  let last = "NOW";
+  R.beats.forEach((b) => (b.when = b.when || last, last = b.when));
+  return info;
+};
+
+function town(t, pan, fx, k) {
+  const W = R.w, H = R.h;
+  K.P.look = "flat"; K.P.lw = 6; K.P.ink = "#1d2230";
+  const dark = fx === "dark", hot = fx === "heat", cold = fx === "freeze";
+  K.rect(0, 0, W, H, { fill: K.grad(0, 0, 0, H * 0.6, dark ? ["#05070f", "#1b2240"] : hot ? ["#ff8a3d", "#ffd08a"] : cold ? ["#b8d6ee", "#eef6ff"] : ["#7cc6f5", "#d8f0ff"]), stroke: false });
+  K.place("city", { t, pan, night: dark });
+  if (cold) { K.ctx.save(); K.ctx.globalAlpha = 0.45 * k; K.rect(0, H * 0.58, W, H, { fill: "#ffffff", stroke: false }); K.ctx.restore(); K.particles(70, t, 4, (i, q, r) => K.circ(r(1) * W + Math.sin(q * 6 + i) * 20, q * H, 5, { fill: "white", stroke: false }), 2); }
+  if (hot) { K.ctx.save(); K.ctx.globalAlpha = 0.25 * k; K.rect(0, 0, W, H, { fill: "#ff5a1f", stroke: false }); K.ctx.restore(); }
+  if (fx === "flood") { const y = H * K.lerp(0.95, 0.7, K.ease.out(k)); K.rect(-20, y + Math.sin(t * 2) * 8, W + 40, H, { fill: "rgba(62,163,224,.85)", stroke: false }); }
+  if (fx === "money") K.particles(26, t, 3, (i, q, r) => K.with(() => K.prop("bill", 0, 0, 120, t), r(1) * W, q * H, q * 6 + i), 1);
+  if (fx === "boom") { const s = K.ease.out(k) * W; K.ctx.save(); K.ctx.globalAlpha = 1 - k; K.circ(W / 2, H * 0.45, s, { fill: "#fff3c2", stroke: false }); K.ctx.restore(); }
+}
+
+window.seek = (t) => {
+  const c = K.ctx, W = R.w, H = R.h, B = K.beatAt(t), b = B.b, tags = b.tags;
+  c.setTransform(1, 0, 0, 1, 0, 0);
+  const cam = K.camera(t, { push: 0.1, kick: 0.06, shake: b.fx === "boom" ? 14 * (1 - B.p) : 0 });
+  c.save(); K.applyCam(cam, 0.5, 0.6);
+  town(t, B.i * 350 + t * 25, b.fx, K.seg(B.lt, 0, 1.2));
+  for (let i = 0; i < 3; i++) {
+    const x = W * (0.25 + i * 0.25), mood = i === 1 ? tags.mood || "shock" : tags.mood === "happy" ? "happy" : "shock";
+    K.figure(x, H * 0.9, H * 0.28, { kind: "bean", pose: K.pose(i === 1 ? K.beatPose(tags, B.i) : K.moodPose[mood] || "idle", t + i, { talk: i === 1 ? 1 : 0.2, walk: tags.action === "run", run: tags.action === "run" }), mood, mouth: i === 1 ? K.mouth(t, b) : 0, blink: K.blink(t, i), dir: i === 2 ? -1 : 1, colors: { shirt: ["#e8473c", "#ffc531", "#3f7fd6"][i], skin: ["#f0c09a", "#8a5a3c", "#c98b5e"][i] } });
+  }
+  const prop = tags.props.find((p) => K.hasProp(p) && !FX[p]);
+  if (prop) K.with(() => K.prop(prop, 0, 0, W * 0.3, t), W / 2, H * 0.32, 0, K.ease.back(K.seg(B.lt, 0.1, 0.5)));
+  c.restore();
+  // the timeline: one chip per step, the current one in yellow
+  const steps = R.beats.map((x) => x.when).filter((w, i, a) => a.indexOf(w) === i), cur = steps.indexOf(b.when);
+  c.save();
+  c.fillStyle = "rgba(10,14,24,.78)"; c.beginPath(); c.roundRect(W * 0.05, H * 0.04, W * 0.9, 130, 30); c.fill();
+  K.text(c, (F.question || R.title || "WHAT IF").toUpperCase(), W / 2, H * 0.04 + 38, { size: 34, font: K.font(34, "'Arial Black', sans-serif"), fill: "#fff" });
+  const n = Math.min(steps.length, 5), first = Math.max(0, Math.min(cur - 2, steps.length - n));
+  for (let j = 0; j < n; j++) {
+    const s = steps[first + j], on = first + j === cur, x = W * (0.14 + (j * 0.72) / Math.max(1, n - 1));
+    c.fillStyle = on ? K.YELLOW : first + j < cur ? "#8f96a3" : "#3a4152";
+    c.beginPath(); c.arc(x, H * 0.04 + 92, on ? 16 : 11, 0, K.TAU); c.fill();
+    if (on || n <= 4) K.text(c, (first + j ? "T+" : "") + s.toUpperCase(), x, H * 0.04 + 160, { size: on ? 40 : 26, font: K.font(on ? 40 : 26, "Consolas, monospace", 700), fill: on ? K.YELLOW : "#fff", stroke: "#0a0e18", lw: 8 });
+  }
+  c.restore();
+  K.caption(c, t, { y: H * 0.66, size: W * 0.08 });
+  K.endCard(c, t);
+};
+</script>
+</body></html>

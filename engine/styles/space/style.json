@@ -1,0 +1,57 @@
+{
+ "id": "space",
+ "name": "Space what-if",
+ "description": "Flat what-if space scenes: one big subject per line (planet, sun, black hole, moon, asteroid, rocket, astronaut), zooms across scale and a distance readout.",
+ "aspect": "9:16",
+ "kind": "drawn",
+ "voice": true,
+ "fields": {
+  "scale_label": {
+   "type": "text",
+   "default": "NOT TO SCALE",
+   "help": "Little scale note in the corner."
+  }
+ },
+ "help_visual": "Tags: subject:planet|sun|hole|moon|asteroid|astronaut|rocket|star, unit:<text after a number, e.g. km>, prop:<name>.",
+ "example": {
+  "title": "What if you fell into a black hole?",
+  "hook": "What would happen if you fell into a black hole?",
+  "hook_style": "gap",
+  "fields": {
+   "scale_label": "NOT TO SCALE"
+  },
+  "beats": [
+   {
+    "text": "What would happen if you fell into a black hole?",
+    "say": "What would happen if you fell into a black hole?",
+    "visual": "subject:astronaut"
+   },
+   {
+    "text": "First you'd cross a point 30 km out.",
+    "say": "First you'd cross a point 30 km out.",
+    "visual": "subject:hole unit:km"
+   },
+   {
+    "text": "From outside, you'd seem to freeze in time.",
+    "say": "From outside, you'd seem to freeze in time.",
+    "visual": "subject:astronaut mood:shock"
+   },
+   {
+    "text": "Your feet get pulled harder than your head.",
+    "say": "Your feet get pulled harder than your head.",
+    "visual": "subject:hole"
+   },
+   {
+    "text": "Scientists call it spaghettification.",
+    "say": "Scientists call it spaghettification.",
+    "visual": "subject:star"
+   },
+   {
+    "text": "Would you look back?",
+    "say": "Would you look back?",
+    "visual": "subject:planet"
+   }
+  ],
+  "note": "Example. The 30 km figure is for a black hole of about 10 suns; check facts before posting."
+ }
+}

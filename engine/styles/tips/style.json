@@ -1,0 +1,67 @@
+{
+ "id": "tips",
+ "name": "Tip",
+ "description": "One tip as steps: a STEP pill, the instruction, and a progress row that ticks off.",
+ "aspect": "9:16",
+ "kind": "text",
+ "voice": true,
+ "end_card": true,
+ "fields": {
+  "theme": {
+   "type": "select",
+   "default": "dark",
+   "help": "Colour theme",
+   "options": [
+    "dark",
+    "light"
+   ]
+  },
+  "captions": {
+   "type": "bool",
+   "default": true,
+   "help": "Word captions from the voice"
+  },
+  "music": {
+   "type": "select",
+   "default": "qkthr",
+   "help": "Music bed (low, ducked)",
+   "options": [
+    "qkthr",
+    "none"
+   ]
+  },
+  "cta": {
+   "type": "text",
+   "default": "Follow for part 2",
+   "help": "End card call to action"
+  }
+ },
+ "example": {
+  "title": "Fix a slow laptop in 60 seconds",
+  "hook": "FIX A SLOW LAPTOP IN *60 SECONDS*",
+  "hook_style": "outcome",
+  "fields": {},
+  "beats": [
+   {
+    "text": "Open Task Manager",
+    "say": "Press control shift escape to open Task Manager.",
+    "visual": ""
+   },
+   {
+    "text": "Click *Startup apps*",
+    "say": "Click startup apps.",
+    "visual": ""
+   },
+   {
+    "text": "Disable what you do not need",
+    "say": "Disable everything you do not need at boot.",
+    "visual": ""
+   },
+   {
+    "text": "Restart",
+    "say": "Restart. That is it.",
+    "visual": ""
+   }
+  ]
+ }
+}

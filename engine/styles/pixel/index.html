@@ -1,0 +1,118 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>16-bit</title></head>
+<body>
+<script src="../_shared/kit.js"></script>
+<script>
+// A 16-bit game: the world is drawn at 270x480 and blown up pixel-sharp. Pixel cast on tiles, an RPG text box that
+// types each word as it is spoken (the spoken word in yellow), a choice menu on questions and a HUD with hearts and gold.
+let R, F, lo, lx;
+const PW = 270, PH = 480, FONT = "Consolas, 'Courier New', monospace";
+const ZONES = { nature: ["#5fb04a", "#4e9a3d"], city: ["#8f96a3", "#7d8490"], home: ["#b98a5a", "#a87a4c"], desert: ["#e8c27a", "#d9b36b"], beach: ["#ecd49a", "#3ea3e0"], night: ["#2c4a3a", "#243f31"], space: ["#101830", "#0c1226"], bank: ["#a5a19a", "#8f8b84"], shop: ["#c9b28c", "#b9a27c"] };
+
+window.setup = (reel) => {
+  const info = K.init(reel, { chunk: 99 });
+  R = K.R; F = R.fields;
+  lo = document.createElement("canvas"); lo.width = PW; lo.height = PH; lx = lo.getContext("2d");
+  let gold = Number(F.gold) || 0, hp = 3;
+  R.beats.forEach((b, i) => {
+    b.zone = b.tags.place && ZONES[b.tags.place] ? b.tags.place : i ? R.beats[i - 1].zone : "nature";
+    if (b.tags.num && b.tags.num.cash) gold += b.tags.num.value;
+    if (b.tags.mood === "sad" || b.tags.mood === "shock") hp = Math.max(1, hp - 1); else if (b.tags.mood === "happy") hp = Math.min(5, hp + 1);
+    b.gold = gold; b.hp = hp;
+    b.choice = b.tags.choice || (i === R.beats.length - 1 && /\?/.test(b.text) ? ["YES", "NO"] : null);
+  });
+  return info;
+};
+
+const px = (x, y, w, h, c) => { lx.fillStyle = c; lx.fillRect(Math.round(x), Math.round(y), w, h); };
+
+function sprite(x, y, t, o) {
+  // a 12x20 hero drawn at 2x: hair, face, tunic, legs that step when walking
+  lx.save(); lx.translate(x, y); lx.scale(2, 2); x = 0; y = -12;
+  const step = o.walk ? Math.floor(t * 8) % 2 : 0, bob = o.walk ? step : Math.floor(t * 2) % 2;
+  y -= bob;
+  px(x - 6, y + 14, 4, 6 - step * 2, "#3a2a1c"); px(x + 2, y + 14, 4, 4 + step * 2, "#3a2a1c");
+  px(x - 6, y + 6, 12, 9, o.shirt); px(x - 8, y + 7, 2, 6, o.skin); px(x + 6, y + 7, 2, 6, o.skin);
+  px(x - 5, y - 4, 10, 10, o.skin); px(x - 6, y - 6, 12, 4, o.hair); px(x - 6, y - 4, 2, 5, o.hair);
+  const blink = K.blink(t, o.seed) > 0.5;
+  px(x + (o.dir > 0 ? 0 : -4), y, 2, blink ? 1 : 2, "#111"); px(x + (o.dir > 0 ? 4 : 0), y, 2, blink ? 1 : 2, "#111");
+  if (o.talk > 0.3) px(x - 1 + o.dir, y + 3, 3, 2, "#7a2020");
+  if (o.mood === "shock") { px(x - 1, y - 14, 2, 5, "#ffd84d"); px(x - 1, y - 8, 2, 2, "#ffd84d"); }
+  if (o.mood === "happy") { px(x - 9, y - 12, 3, 3, "#ff6b8a"); px(x + 7, y - 14, 3, 3, "#ff6b8a"); }
+  lx.restore();
+}
+
+function world(b, t, B) {
+  const [g1, g2] = ZONES[b.zone] || ZONES.nature, scroll = Math.floor((B.i * 64 + t * 12) % 16);
+  for (let y = 0; y < PH; y += 16) for (let x = -16; x < PW + 16; x += 16) px(x - scroll, y, 16, 16, ((x + y) / 16) % 2 ? g1 : g2);
+  for (let x = -16; x < PW + 16; x += 16) px(x - scroll, 300, 16, 32, "#d8c08a");
+  const seed = B.i * 5;
+  for (let i = 0; i < 7; i++) {
+    const tx = ((K.hash(i + seed) * 360 - t * 12) % 300 + 300) % 300 - 15, ty = 120 + K.hash(i * 3 + seed) * 150;
+    if (b.zone === "city" || b.zone === "home" || b.zone === "bank" || b.zone === "shop") { px(tx - 14, ty - 20, 28, 24, "#e8d6b0"); px(tx - 16, ty - 28, 32, 8, "#c8564a"); px(tx - 4, ty - 8, 8, 12, "#5a3a24"); }
+    else if (b.zone === "space") px(tx, ty, 2, 2, "#ffffff");
+    else { px(tx - 8, ty - 16, 16, 14, "#2f7a3a"); px(tx - 6, ty - 18, 12, 4, "#3f9a4a"); px(tx - 2, ty - 2, 4, 8, "#6a4a2a"); }
+  }
+  // chests, coins and monsters keep the field busy
+  const prop = b.tags.props[0];
+  if (prop) {
+    const k = K.seg(B.lt, 0.2, 0.6), y = 270 - Math.round(K.ease.out(k) * 20) + Math.floor(t * 3) % 2;
+    if (prop === "money" || prop === "coin" || prop === "gold" || prop === "bag") { px(180, y, 12, 12, "#ffc531"); px(182, y + 2, 8, 8, "#d89611"); }
+    else if (prop === "sword") { px(186, y - 10, 3, 18, "#c8d0d8"); px(182, y + 6, 11, 3, "#d89611"); }
+    else if (prop === "heart") { px(180, y, 5, 4, "#e8473c"); px(187, y, 5, 4, "#e8473c"); px(181, y + 4, 10, 4, "#e8473c"); px(184, y + 8, 4, 3, "#e8473c"); }
+    else { px(176, y, 20, 14, "#8a5a2a"); px(176, y + 5, 20, 2, "#d89611"); px(184, y + 6, 4, 4, "#ffd84d"); }
+  }
+  if (b.tags.mood === "angry" || b.tags.action === "fight") { const sx = 200 + Math.floor(t * 4) % 2 * 2; px(sx, 270, 16, 12, "#4a8a3a"); px(sx + 3, 273, 3, 3, "#fff"); px(sx + 10, 273, 3, 3, "#fff"); }
+}
+
+function hud(b, B) {
+  for (let i = 0; i < 5; i++) { const c = i < b.hp ? "#e8473c" : "#3a3a44"; px(8 + i * 14, 8, 5, 4, c); px(14 + i * 14, 8, 5, 4, c); px(9 + i * 14, 12, 9, 3, c); px(11 + i * 14, 15, 5, 2, c); }
+  px(PW - 90, 6, 84, 16, "#101020"); px(PW - 86, 9, 10, 10, "#ffc531");
+}
+
+window.seek = (t) => {
+  const c = K.ctx, W = R.w, H = R.h, B = K.beatAt(t), b = B.b, tags = b.tags, S = W / PW;
+  lx.setTransform(1, 0, 0, 1, 0, 0);
+  world(b, t, B);
+  const walk = tags.action === "walk" || tags.action === "run" || B.lt < 0.6;
+  const hx = Math.round(K.lerp(60, 110, K.ease.out(K.seg(B.lt, 0, 0.6))));
+  sprite(hx, 262, t, { walk, dir: 1, shirt: F.hero_color || "#3f7fd6", skin: "#f2c39b", hair: "#5a3a24", talk: K.mouth(t, b), mood: tags.mood, seed: 1 });
+  if (tags.who || B.i % 2) sprite(150, 262, t, { dir: -1, shirt: "#c8564a", skin: "#d9a27a", hair: "#222", talk: 0, mood: null, seed: 4 });
+  hud(b, B);
+  c.imageSmoothingEnabled = false;
+  c.setTransform(1, 0, 0, 1, 0, 0);
+  const shake = tags.mood === "shock" && B.lt < 0.3 ? Math.round(K.hash(Math.floor(t * 30)) * 3) * S : 0;
+  c.drawImage(lo, shake, 0, W, H);
+  // gold number in the HUD
+  const gold = Math.round(K.lerp(B.prev ? B.prev.gold : 0, b.gold, K.seg(B.lt, 0.2, 1)));
+  K.text(c, String(gold), W - 26, 14 * S, { font: `700 ${8 * S}px ${FONT}`, align: "right", fill: "#ffd84d" });
+  K.text(c, `LV ${B.i + 1}`, W / 2, 14 * S, { font: `700 ${8 * S}px ${FONT}`, fill: "#fff", stroke: "#000", lw: 8 });
+  // the text box types each word as it is said
+  const bx = 8 * S, by = 340 * S, bw = W - 16 * S, bh = 120 * S;
+  c.fillStyle = "#101848"; c.fillRect(bx, by, bw, bh);
+  c.strokeStyle = "#fff"; c.lineWidth = 3 * S; c.strokeRect(bx + 2 * S, by + 2 * S, bw - 4 * S, bh - 4 * S);
+  const name = (tags.who || (B.i % 2 && F.npc_name) || F.hero_name || "HERO").toUpperCase();
+  c.fillStyle = "#101848"; c.fillRect(bx + 10 * S, by - 12 * S, (name.length * 6 + 10) * S, 16 * S);
+  c.strokeRect(bx + 10 * S, by - 12 * S, (name.length * 6 + 10) * S, 16 * S);
+  K.text(c, name, bx + 15 * S, by - 4 * S, { font: `700 ${9 * S}px ${FONT}`, align: "left", fill: "#9fe8ff" });
+  const k = K.wordAt(b, t), size = 15 * S;
+  c.font = `700 ${size}px ${FONT}`; c.textBaseline = "top";
+  let x = bx + 12 * S, y = by + 14 * S;
+  b.words.forEach((w, i) => {
+    if (i > k) return;
+    const s = w.w.toUpperCase(), ww = c.measureText(s + " ").width;
+    if (x + ww > bx + bw - 12 * S) { x = bx + 12 * S; y += size * 1.3; }
+    if (y > by + bh - size * 1.4) return;
+    const part = i === k ? s.slice(0, Math.ceil(s.length * K.seg(t, w.start, w.start + 0.12))) : s;
+    c.fillStyle = i === k ? K.YELLOW : "#ffffff"; c.fillText(part, x, y); x += ww;
+  });
+  if (Math.floor(t * 3) % 2 && k === b.words.length - 1) { c.fillStyle = "#fff"; c.fillRect(bx + bw - 22 * S, by + bh - 16 * S, 6 * S, 5 * S); }
+  if (b.choice && B.p > 0.35) {
+    const cx = W - 110 * S, cy = by - 70 * S, sel = B.p > 0.75 ? 1 % b.choice.length : 0;
+    c.fillStyle = "#101848"; c.fillRect(cx, cy, 100 * S, (b.choice.length * 16 + 10) * S); c.strokeRect(cx + 2 * S, cy + 2 * S, 96 * S, (b.choice.length * 16 + 6) * S);
+    b.choice.forEach((o, i) => K.text(c, (i === sel && Math.floor(t * 4) % 2 ? "▶ " : "  ") + o.toUpperCase(), cx + 10 * S, cy + (13 + i * 16) * S, { font: `700 ${10 * S}px ${FONT}`, align: "left", fill: i === sel ? K.YELLOW : "#fff" }));
+  }
+  K.endCard(c, t, { font: `700 ${16 * S}px ${FONT}` });
+};
+</script>
+</body></html>

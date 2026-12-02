@@ -1,0 +1,57 @@
+{
+ "id": "wyr",
+ "name": "Would you rather",
+ "description": "Two options on red and blue, then the vote percentages fill in. Example numbers.",
+ "aspect": "9:16",
+ "kind": "text",
+ "voice": true,
+ "end_card": true,
+ "fields": {
+  "theme": {
+   "type": "select",
+   "default": "dark",
+   "help": "Colour theme",
+   "options": [
+    "dark",
+    "light"
+   ]
+  },
+  "captions": {
+   "type": "bool",
+   "default": true,
+   "help": "Word captions from the voice"
+  },
+  "music": {
+   "type": "select",
+   "default": "qkthr",
+   "help": "Music bed (low, ducked)",
+   "options": [
+    "qkthr",
+    "none"
+   ]
+  },
+  "cta": {
+   "type": "text",
+   "default": "Follow for part 2",
+   "help": "End card call to action"
+  }
+ },
+ "example": {
+  "title": "Would you rather",
+  "hook": "WOULD YOU *RATHER*...",
+  "hook_style": "test",
+  "fields": {},
+  "beats": [
+   {
+    "text": "Never use social media again | Never watch a movie again | 58",
+    "say": "Would you rather never use social media again, or never watch a movie again?",
+    "visual": ""
+   },
+   {
+    "text": "Always be 10 minutes late | Always be 20 minutes early | 41",
+    "say": "Always ten minutes late, or always twenty minutes early?",
+    "visual": ""
+   }
+  ]
+ }
+}

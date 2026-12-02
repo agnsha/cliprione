@@ -1,0 +1,62 @@
+{
+ "id": "stats",
+ "name": "Stats",
+ "description": "One big number per beat counting up with a bar and a label. Example numbers only.",
+ "aspect": "9:16",
+ "kind": "text",
+ "voice": true,
+ "end_card": true,
+ "fields": {
+  "theme": {
+   "type": "select",
+   "default": "dark",
+   "help": "Colour theme",
+   "options": [
+    "dark",
+    "light"
+   ]
+  },
+  "captions": {
+   "type": "bool",
+   "default": true,
+   "help": "Word captions from the voice"
+  },
+  "music": {
+   "type": "select",
+   "default": "qkthr",
+   "help": "Music bed (low, ducked)",
+   "options": [
+    "qkthr",
+    "none"
+   ]
+  },
+  "cta": {
+   "type": "text",
+   "default": "Follow for part 2",
+   "help": "End card call to action"
+  }
+ },
+ "example": {
+  "title": "Your phone time in numbers",
+  "hook": "YOUR PHONE TIME IN *NUMBERS*",
+  "hook_style": "number",
+  "fields": {},
+  "beats": [
+   {
+    "text": "4.5 h | a day on the phone (example)",
+    "say": "The average person spends about four and a half hours a day on their phone.",
+    "visual": ""
+   },
+   {
+    "text": "68 % | of that is social apps (example)",
+    "say": "Around sixty eight percent of it goes to social apps.",
+    "visual": ""
+   },
+   {
+    "text": "27 days | a year, in total (example)",
+    "say": "That adds up to about twenty seven days a year.",
+    "visual": ""
+   }
+  ]
+ }
+}

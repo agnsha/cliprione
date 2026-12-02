@@ -1,0 +1,60 @@
+{
+ "id": "duo",
+ "name": "Ask the AI duo",
+ "description": "A person asks, a friendly AI character answers, and each answer pins a part card on the board above them with a running total.",
+ "aspect": "9:16",
+ "kind": "drawn",
+ "voice": true,
+ "fields": {
+  "person_color": {
+   "type": "color",
+   "default": "#ef7d2d",
+   "help": "Shirt colour of the person asking."
+  }
+ },
+ "help_visual": "Tags: who:person|ai (otherwise a line ending in ? is the person), label:<Card_name>, prop:<icon>. A number in the line goes on the card and the total.",
+ "example": {
+  "title": "Building a gaming PC for $800",
+  "hook": "I asked an AI to build me a gaming PC for 800 dollars.",
+  "hook_style": "test",
+  "fields": {},
+  "beats": [
+   {
+    "text": "Can you build me a gaming PC for $800?",
+    "say": "Can you build me a gaming PC for $800?",
+    "visual": "who:person prop:laptop"
+   },
+   {
+    "text": "Start with a graphics card for $300.",
+    "say": "Start with a graphics card for $300.",
+    "visual": "label:Graphics_card prop:bolt"
+   },
+   {
+    "text": "What about the processor?",
+    "say": "What about the processor?",
+    "visual": "who:person"
+   },
+   {
+    "text": "A six-core chip for $180.",
+    "say": "A six-core chip for $180.",
+    "visual": "label:Processor prop:key"
+   },
+   {
+    "text": "Memory and storage, $120.",
+    "say": "Memory and storage, $120.",
+    "visual": "label:Memory prop:book"
+   },
+   {
+    "text": "Case, power and board for $200.",
+    "say": "Case, power and board for $200.",
+    "visual": "label:Case_and_board prop:gift"
+   },
+   {
+    "text": "That's exactly 800?",
+    "say": "That's exactly 800?",
+    "visual": "who:person mood:shock"
+   }
+  ],
+  "note": "Example. Prices are made up for the demo."
+ }
+}

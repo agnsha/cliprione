@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <!-- Cliprione mark: graphite tile with two caption-yellow bars, as in the sidebar -->
+  <rect x="32" y="32" width="960" height="960" rx="232" fill="#16181d"/>
+  <rect x="33.5" y="33.5" width="957" height="957" rx="230.5" fill="none" stroke="#ffffff" stroke-opacity=".08" stroke-width="3"/>
+  <rect x="300" y="212" width="140" height="600" rx="22" fill="#ffd84d"/>
+  <rect x="584" y="212" width="140" height="600" rx="22" fill="#ffd84d"/>
+</svg>

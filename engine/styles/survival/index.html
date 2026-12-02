@@ -1,0 +1,95 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Survival story</title></head>
+<body>
+<script src="../_shared/kit.js"></script>
+<script>
+// A survival story: a lone survivor in silhouette layers, light that moves from dawn to night line by line,
+// a DAY counter and hunger / water / energy bars, a camp that grows (fire, shelter, raft) as the days pass.
+let R, F;
+const SKY = { dawn: ["#f6a76b", "#fde2b0"], day: ["#7cc6f5", "#d8f0ff"], dusk: ["#e2674a", "#f7b267"], night: ["#0f1a33", "#2b3a63"] };
+const BUILD = { fire: "fire", shelter: "shelter", house: "shelter", water: "water", tree: "tree", hammer: "shelter", sword: "spear", rocket: "flare", bolt: "flare" };
+
+window.setup = (reel) => {
+  const info = K.init(reel, { chunk: 4 });
+  R = K.R; F = R.fields;
+  let day = Number(F.start_day) || 1, stats = [0.8, 0.8, 0.8], camp = [];
+  R.beats.forEach((b, i) => {
+    const m = b.text.match(/day\s+(\d+)/i);
+    if (b.tags.day) day = Number(b.tags.day); else if (m) day = Number(m[1]);
+    b.day = day;
+    b.time = b.tags.time || ["dawn", "day", "dusk", "night"][i % 4];
+    const good = b.tags.mood === "happy", bad = b.tags.mood === "sad" || b.tags.mood === "shock";
+    stats = stats.map((s, j) => K.clamp(s + (good ? 0.15 : bad ? -0.2 : -0.07) * (1 + j * 0.2), 0.05, 1));
+    b.stats = stats;
+    for (const p of b.tags.props) if (BUILD[p] && !camp.includes(BUILD[p])) camp.push(BUILD[p]);
+    b.camp = [...camp];
+  });
+  return info;
+};
+
+function land(b, t, pan) {
+  const W = R.w, H = R.h, sky = SKY[b.time], night = b.time === "night";
+  K.P.look = "flat"; K.P.lw = 0;
+  K.rect(0, 0, W, H, { fill: K.grad(0, 0, 0, H * 0.6, sky), stroke: false });
+  if (night) for (let i = 0; i < 50; i++) K.circ(K.hash(i) * W, K.hash(i + 7) * H * 0.5, 3, { fill: "white", stroke: false, alpha: 0.5 + 0.5 * K.wave(t, 0.4, K.hash(i)) });
+  K.circ(W * 0.7, H * (b.time === "day" ? 0.15 : 0.32), W * 0.09, { fill: night ? "#e8ecf5" : "#fff1c1", stroke: false });
+  const scene = b.tags.place || F.place || "island";
+  const cols = night ? ["#1d2a45", "#16203a", "#0d1428"] : b.time === "dusk" ? ["#a24a3c", "#6e2f2e", "#3a1d22"] : ["#7aa6a0", "#4f7a64", "#2f4a3a"];
+  for (let l = 0; l < 3; l++) {
+    const base = H * (0.5 + l * 0.08), pts = [[-20, H + 20]];
+    for (let i = 0; i <= 30; i++) { const x = (i / 30) * (W + 40) - 20; pts.push([x, base - H * 0.05 * (1 + Math.sin((x + pan * (0.3 + l * 0.3)) * 0.005 + l * 1.7)) - (l === 0 && scene === "snow" ? 60 : 0)]); }
+    pts.push([W + 20, H + 20]);
+    K.poly(pts, { fill: scene === "snow" && l === 2 ? "#dfe6ee" : cols[l], stroke: false });
+  }
+  if (scene === "island") {
+    K.rect(-20, H * 0.82, W + 40, H, { fill: night ? "#1b3a5a" : "#3ea3e0", stroke: false });
+    K.ell(W / 2, H * 0.84, W * 0.62, H * 0.06, { fill: night ? "#5a5240" : "#f1d79c", stroke: false });
+  }
+  if (b.tags.props.includes("water") || /rain|storm/i.test(b.text)) K.particles(80, t, 0.6, (i, k, r) => K.line([[r(1) * W - k * 60, k * H], [r(1) * W - k * 60 - 14, k * H + 50]], { stroke: "#cfe3f2", lw: 3, alpha: 0.6 }), 3);
+}
+
+function camp(b, t) {
+  const W = R.w, H = R.h, gy = H * 0.84;
+  K.P.look = "flat"; K.P.lw = 5; K.P.ink = "#1a1a1f";
+  b.camp.forEach((c, i) => {
+    const x = W * [0.2, 0.8, 0.12, 0.88, 0.5][i % 5], fresh = b.tags.props.some((p) => BUILD[p] === c);
+    const k = fresh ? K.ease.back(K.seg(t - b.start, 0.2, 0.8)) : 1;
+    K.with(() => {
+      if (c === "fire") { K.rect(-60, -10, 120, 20, { fill: "wood2", r: 8 }); K.prop("fire", 0, -60, 110, t); }
+      else if (c === "shelter") { K.poly([[-150, 0], [0, -190], [150, 0]], { fill: "#8a6a44" }); K.poly([[-40, 0], [0, -80], [40, 0]], { fill: "#2b1d12" }); }
+      else if (c === "spear") K.line([[0, 0], [30, -260]], { lw: 8, stroke: "wood2" });
+      else K.prop(c === "flare" ? "rocket" : c, 0, -70, 140, t);
+    }, x, gy, 0, k);
+  });
+}
+
+window.seek = (t) => {
+  const c = K.ctx, W = R.w, H = R.h, B = K.beatAt(t), b = B.b;
+  c.setTransform(1, 0, 0, 1, 0, 0);
+  const cam = K.camera(t, { push: 0.08, kick: 0.04 });
+  c.save(); K.applyCam(cam, 0.5, 0.7);
+  land(b, t, B.i * 300 + t * 15);
+  camp(b, t);
+  const tags = b.tags, run = tags.action === "run";
+  const pose = K.pose(tags.mood === "sad" ? "sad" : K.beatPose(tags, B.i), t, { talk: 0.6, walk: tags.action === "walk" || run, run });
+  K.P.lw = 6;
+  K.figure(W * 0.5, H * 0.86, H * 0.34, { kind: "bean", hair: true, pose, mood: tags.mood || "think", blink: K.blink(t), colors: { shirt: "#a8643a", skin: "#d39a6f", hair: "#3a2516", legs: "#1a1a1f" }, dir: B.i % 2 ? -1 : 1 });
+  const prop = tags.props.find((p) => K.hasProp(p) && !BUILD[p] && p !== "clock");
+  if (prop) K.with(() => K.prop(prop, 0, 0, W * 0.22, t), W * 0.75, H * 0.5, 0, K.ease.back(K.seg(B.lt, 0.1, 0.5)));
+  c.restore();
+  if (b.time === "night") { c.fillStyle = "rgba(10,20,50,.28)"; c.fillRect(0, 0, W, H); }
+  // HUD
+  const pop = 1 + 0.25 * (1 - K.ease.out(K.seg(B.lt, 0, 0.4))) * (B.prev && B.prev.day !== b.day ? 1 : 0);
+  K.with(() => K.text(c, `DAY ${b.day}`, 0, 0, { size: W * 0.1, font: K.font(W * 0.1, "Impact, 'Arial Black', sans-serif", 400), fill: "#fff", stroke: "#111", lw: 14 }), W / 2, H * 0.08, 0, pop);
+  ["HUNGER", "WATER", "ENERGY"].forEach((n, i) => {
+    const prev = B.prev ? B.prev.stats[i] : b.stats[i], v = K.lerp(prev, b.stats[i], K.ease.io(K.seg(B.lt, 0, 0.8)));
+    const x = W * 0.08, y = H * 0.14 + i * 54;
+    K.text(c, n, x, y, { size: 30, font: K.font(30, "Consolas, monospace", 700), align: "left", fill: "#fff", stroke: "#111", lw: 6 });
+    c.fillStyle = "rgba(0,0,0,.5)"; c.fillRect(x + 160, y - 14, W * 0.4, 28);
+    c.fillStyle = v < 0.3 ? "#e8473c" : ["#ffb347", "#5fb0ea", "#4cc38a"][i]; c.fillRect(x + 160, y - 14, W * 0.4 * v, 28);
+  });
+  K.caption(c, t, { y: H * 0.68, size: W * 0.08 });
+  K.endCard(c, t);
+};
+</script>
+</body></html>

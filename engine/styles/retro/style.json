@@ -1,0 +1,57 @@
+{
+ "id": "retro",
+ "name": "Retro quest",
+ "description": "A PS2-era fantasy quest in third person: a low-poly hero walks a foggy valley toward a castle, the chase camera swings, QUEST UPDATED and item pop-ups follow the story, with health and magic bars and a compass.",
+ "aspect": "9:16",
+ "kind": "drawn",
+ "voice": true,
+ "fields": {
+  "tunic": {
+   "type": "color",
+   "default": "#2f6a8a",
+   "help": "The hero's tunic."
+  }
+ },
+ "help_visual": "Tags: quest:<Objective_text> (QUEST UPDATED pop-up), item:<Item_name> (OBTAINED pop-up; a number in the line also makes one), action:fight (sword swing)|point (stops), mood:sad|happy (health down/up).",
+ "example": {
+  "title": "I played the hardest quest of 2004",
+  "hook": "This quest took players three years to finish.",
+  "hook_style": "gap",
+  "fields": {
+   "tunic": "#2f6a8a"
+  },
+  "beats": [
+   {
+    "text": "This quest took players three years to finish.",
+    "say": "This quest took players three years to finish.",
+    "visual": "quest:Reach_the_castle"
+   },
+   {
+    "text": "First you need a key no one could find.",
+    "say": "First you need a key no one could find.",
+    "visual": "quest:Find_the_iron_key"
+   },
+   {
+    "text": "It was hidden under a tree at the start.",
+    "say": "It was hidden under a tree at the start.",
+    "visual": "item:Iron_Key"
+   },
+   {
+    "text": "Then the castle guard took half your health.",
+    "say": "Then the castle guard took half your health.",
+    "visual": "action:fight mood:sad"
+   },
+   {
+    "text": "The reward? 500 gold.",
+    "say": "The reward? 500 gold.",
+    "visual": "mood:happy"
+   },
+   {
+    "text": "Would you have kept going?",
+    "say": "Would you have kept going?",
+    "visual": "action:point"
+   }
+  ],
+  "note": "Example story, made up."
+ }
+}

@@ -1,0 +1,65 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Space what-if</title></head>
+<body>
+<script src="../_shared/kit.js"></script>
+<script>
+// Flat what-if space scenes: one big subject per line (a planet, the sun, a black hole, a rocket, an astronaut),
+// the camera zooming across scale, a distance or size readout, and drifting debris.
+let R, F;
+const SUBJ = { planet: "planet", rocket: "rocket", fire: "sun", bolt: "sun", star: "star", skull: "hole", bomb: "asteroid" };
+
+window.setup = (reel) => {
+  const info = K.init(reel, { chunk: 4 });
+  R = K.R; F = R.fields;
+  R.beats.forEach((b, i) => {
+    const s = b.tags.subject || (/black hole/i.test(b.text) ? "hole" : /sun/i.test(b.text) ? "sun" : /moon/i.test(b.text) ? "moon" : /astronaut|human|you\b/i.test(b.text) ? "astronaut" : /asteroid|meteor/i.test(b.text) ? "asteroid" : null);
+    b.subject = s || SUBJ[b.tags.props.find((p) => SUBJ[p])] || ["planet", "astronaut", "sun", "moon"][i % 4];
+  });
+  return info;
+};
+
+function subject(name, x, y, s, t) {
+  const c = K.ctx;
+  if (name === "sun") {
+    c.save(); c.globalAlpha = 0.25; K.circ(x, y, s * 0.75, { fill: "#ffb347", stroke: false }); c.restore();
+    K.circ(x, y, s * 0.5, { fill: "#ffc531", stroke: false });
+    for (let i = 0; i < 5; i++) K.circ(x + Math.cos(i * 2 + t * 0.2) * s * 0.25, y + Math.sin(i * 2.7) * s * 0.25, s * 0.06, { fill: "#ff9d1f", stroke: false });
+  } else if (name === "hole") {
+    for (let i = 5; i > 0; i--) K.ell(x, y, s * (0.3 + i * 0.12), s * (0.08 + i * 0.03), { fill: ["#ffcf6a", "#ff9d3a", "#e0603a", "#a83a3a", "#5a2440"][i - 1], stroke: false, alpha: 0.8 });
+    K.circ(x, y, s * 0.3, { fill: "#000", stroke: false });
+  } else if (name === "moon") {
+    K.circ(x, y, s * 0.45, { fill: "#c9ccd6", stroke: false });
+    for (let i = 0; i < 6; i++) K.circ(x + (K.hash(i) - 0.5) * s * 0.6, y + (K.hash(i + 4) - 0.5) * s * 0.6, s * 0.06 * (1 + K.hash(i + 2)), { fill: "#a7abb8", stroke: false });
+  } else if (name === "asteroid") {
+    const pts = K.ellPts(x, y, s * 0.4, s * 0.32, 0, K.TAU, 14).map((p, i) => [p[0] + (K.hash(i) - 0.5) * s * 0.12, p[1] + (K.hash(i + 9) - 0.5) * s * 0.12]);
+    K.with(() => K.poly(pts.map((p) => [p[0] - x, p[1] - y]), { fill: "#8a7f76", stroke: false }), x, y, t * 0.3);
+  } else if (name === "astronaut") {
+    const pose = K.pose("wave", t, { talk: 0.5 });
+    K.with(() => K.figure(0, s * 0.45, s, { kind: "bean", hat: "helmet", pose, colors: { shirt: "#eef1f5", skin: "#e2b28c" }, mood: "happy", lw: 6 }), x, y, K.wave(t, 0.15) * 0.3);
+  } else if (name === "rocket") K.with(() => K.prop("rocket", 0, 0, s, t), x, y, 0.5);
+  else K.prop(name === "star" ? "star" : "planet", x, y, s, t, { color: "#3ea3e0", land: "#58b85a" });
+}
+
+window.seek = (t) => {
+  const c = K.ctx, W = R.w, H = R.h, B = K.beatAt(t), b = B.b;
+  c.setTransform(1, 0, 0, 1, 0, 0);
+  K.P.look = "flat"; K.P.lw = 0;
+  K.place("space", { t, pan: t * 40 + B.i * 500 });
+  // zoom across scale: each line starts wide and pushes in, alternating out
+  const z = B.i % 2 ? K.lerp(1.5, 0.95, K.ease.io(B.p)) : K.lerp(0.8, 1.15, K.ease.io(B.p));
+  c.save(); c.translate(W / 2, H * 0.42); c.scale(z, z); c.rotate(K.wave(t, 0.05) * 0.05); c.translate(-W / 2, -H * 0.42);
+  subject(b.subject, W / 2, H * 0.42, W * 0.7, t);
+  K.particles(14, t, 6, (i, k, r) => K.circ(((r(1) * W + k * W * 0.6) % W), r(2) * H, 4 + r(3) * 8, { fill: "#6b7898", stroke: false, alpha: 0.7 }), B.i);
+  c.restore();
+  if (b.tags.num) {
+    const n = b.tags.num, k = K.ease.out(K.seg(B.lt, 0, 0.9));
+    K.text(c, K.fmtNum(n.year ? n.value : n.value * k, n) + (b.tags.unit ? " " + b.tags.unit.replace(/_/g, " ") : ""), W / 2, H * 0.12, { size: W * 0.09, font: K.font(W * 0.09, "'Arial Black', sans-serif"), fill: "#ffd84d", stroke: "#0b1230", lw: 14 });
+  }
+  K.P.lw = 4;
+  K.line([[W * 0.1, H * 0.94], [W * 0.3, H * 0.94]], { stroke: "#ffffff", lw: 4 });
+  K.text(c, F.scale_label || "SCALE", W * 0.32, H * 0.94, { size: 28, font: K.font(28, "Consolas, monospace", 700), align: "left", fill: "#c8d2ea" });
+  K.caption(c, t, { y: H * 0.75, size: W * 0.08, stroke: "#0b1230" });
+  K.endCard(c, t);
+};
+</script>
+</body></html>

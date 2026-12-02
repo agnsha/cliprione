@@ -1,0 +1,23 @@
+{
+ "id": "ink", "name": "Ink story", "aspect": "9:16", "kind": "drawn", "voice": true,
+ "description": "A narrated true story in inked caricature cels: big heads, brush outlines, cross-hatching, warm grain, a camera that never stops gliding and a typewriter place-and-year stamp.",
+ "fields": {
+  "stamp": {"type": "text", "default": "Ohio, 1971", "help": "Place and year typed in the corner. A beat can change it with date:<text> (use _ for spaces)."}
+ },
+ "help_visual": "Tags: date:<Place,_Year>, who:hero|other|both, place:<name>, prop:<name>, mood:happy|sad|shock|angry|think, action:walk|run|point.",
+ "example": {
+  "title": "The man who mailed himself",
+  "hook": "In 1965 a homesick man mailed himself home in a crate.",
+  "hook_style": "gap",
+  "fields": {"stamp": "Melbourne, 1965"},
+  "beats": [
+   {"text": "He was broke, homesick, and 10,000 miles from home.", "say": "He was broke, homesick, and ten thousand miles from home.", "visual": "mood:sad place:city"},
+   {"text": "A plane ticket cost more than he made in a year.", "say": "A plane ticket cost more than he made in a year.", "visual": "prop:ticket mood:think place:airport"},
+   {"text": "So he climbed into a wooden crate.", "say": "So he climbed into a wooden crate.", "visual": "prop:gift mood:shock place:home"},
+   {"text": "Five days later, a worker heard a cough.", "say": "Five days later, a worker heard a cough.", "visual": "date:Los_Angeles,_1965 who:other mood:shock place:airport"},
+   {"text": "He made it home, and the airline never charged him.", "say": "He made it home, and the airline never charged him.", "visual": "mood:happy place:street prop:letter"},
+   {"text": "Would you have climbed in?", "say": "Would you have climbed in?", "visual": "mood:think prop:question"}
+  ],
+  "note": "Example, loosely based on a real 1965 story; check the details before posting."
+ }
+}

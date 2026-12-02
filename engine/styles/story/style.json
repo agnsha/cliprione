@@ -1,0 +1,72 @@
+{
+ "id": "story",
+ "name": "Story",
+ "description": "A narrated story: one big slammed headline per beat over a warm drifting background, word captions.",
+ "aspect": "9:16",
+ "kind": "text",
+ "voice": true,
+ "end_card": true,
+ "fields": {
+  "theme": {
+   "type": "select",
+   "default": "dark",
+   "help": "Colour theme",
+   "options": [
+    "dark",
+    "light"
+   ]
+  },
+  "captions": {
+   "type": "bool",
+   "default": true,
+   "help": "Word captions from the voice"
+  },
+  "music": {
+   "type": "select",
+   "default": "qkthr",
+   "help": "Music bed (low, ducked)",
+   "options": [
+    "qkthr",
+    "none"
+   ]
+  },
+  "cta": {
+   "type": "text",
+   "default": "Follow for part 2",
+   "help": "End card call to action"
+  }
+ },
+ "example": {
+  "title": "I found $4,000 in a used couch",
+  "hook": "I FOUND *$4,000* IN A USED COUCH",
+  "hook_style": "outcome",
+  "fields": {},
+  "beats": [
+   {
+    "text": "$40 couch",
+    "say": "I bought a used couch off a local listing for forty dollars.",
+    "visual": ""
+   },
+   {
+    "text": "It *rattled*",
+    "say": "On the drive home, the cushion kept rattling.",
+    "visual": ""
+   },
+   {
+    "text": "An envelope",
+    "say": "Inside the lining was an envelope full of cash.",
+    "visual": ""
+   },
+   {
+    "text": "I called her",
+    "say": "So I called the seller and gave every dollar back.",
+    "visual": ""
+   },
+   {
+    "text": "She paid me *back*",
+    "say": "She sent me a thank you note and a hundred bucks.",
+    "visual": ""
+   }
+  ]
+ }
+}
