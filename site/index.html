@@ -34,7 +34,7 @@
   --font-display: "Host Grotesk", system-ui, sans-serif;
   --font-text: "Host Grotesk", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
-  --display-weight: 500;
+  --display-weight: 460;
   --display-tracking: -0.035em;
   --display-tracking-xl: -0.04em;
 }
@@ -63,7 +63,7 @@
   .hero__art > .ly-piece--note { left: var(--s-6); bottom: var(--s-6); width: 300px; }
   .d-card { background: #fff; color: #1c1b19; border-radius: 12px; padding: 14px 16px; font: 400 14px/1.4 var(--font-text);
     box-shadow: 0 0 0 1px rgb(0 0 0 / .07), 0 18px 44px -20px rgb(0 0 0 / .45); display: grid; gap: 8px; }
-  .d-card h5 { margin: 0; font: 500 14px/1.3 var(--font-mono); }
+  .d-card .d-card__t { margin: 0; font: 500 14px/1.3 var(--font-mono); }
   .d-card__row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
   .d-line { display: flex; align-items: center; gap: 8px; font-size: 13px; }
   .d-line i { width: 16px; height: 16px; border-radius: 50%; background: #e7f4ec; color: #17673f; font: 600 10px/16px var(--font-text); text-align: center; font-style: normal; flex: none; }
@@ -143,6 +143,45 @@
   #free .src-run { margin-top: var(--s-3); width: 100%; max-width: none; }
   #faq .needs { margin-block: var(--s-2); }
   #faq .needs .rows__name { display: flex; align-items: center; gap: var(--s-3); }
+
+  /* ---- finish layer: elegance pass (2026-12-02) ---- */
+  :root { --ease-out: cubic-bezier(0.23, 1, 0.32, 1); --ease-io: cubic-bezier(0.77, 0, 0.175, 1); }
+  html { scrollbar-color: color-mix(in oklab, var(--p-ink) 28%, transparent) transparent; scrollbar-width: thin; }
+  body { caret-color: var(--p-ink); accent-color: var(--p-ink); font-feature-settings: "ss01", "cv11"; }
+  ::selection { background: var(--p-accent); color: var(--p-accent-ink); }
+  .ground-inverse ::selection { background: var(--p-accent); color: var(--p-accent-ink); }
+  h1, h2 { font-kerning: normal; }
+  .t-stat, .d-line b, .ui-win__age, .ui-meta { font-variant-numeric: tabular-nums; }
+  /* a paper grain under the content, never over the screenshots */
+  body { position: relative; isolation: isolate; }
+  body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: .5; mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .11 0 0 0 0 .1 0 0 0 0 .09 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+  /* the nav floats: a frosted bar so the page reads through it */
+  .nav { background: color-mix(in oklab, var(--p-bg) 93%, transparent); -webkit-backdrop-filter: saturate(1.6) blur(18px); backdrop-filter: saturate(1.6) blur(18px);
+    border-bottom-color: color-mix(in oklab, var(--p-ink) 8%, transparent); }
+  .nav .nav__link { letter-spacing: -0.005em; }
+  /* the signature: the hero's key words sit in a caption box, the way Cliprione's own captions do, drawn once on load */
+  .cap { background: linear-gradient(var(--p-accent), var(--p-accent)) no-repeat 0 58% / 100% 72%;
+    -webkit-box-decoration-break: clone; box-decoration-break: clone; padding-inline: 0 .08em; border-radius: .08em; }
+  @media (prefers-reduced-motion: no-preference) {
+    .m-enter .cap { background-size: 0% 72%; }
+    .m-enter.m-enter-done .cap { background-size: 100% 72%; transition: background-size 900ms var(--ease-out) 120ms; }
+  }
+  /* depth: layered, offset shadows on every screen of the app */
+  .hero__art .shot { box-shadow: 0 0 0 1px rgb(28 27 25 / .08), 0 1px 2px rgb(28 27 25 / .06), 0 12px 24px -14px rgb(28 27 25 / .22), 0 44px 90px -44px rgb(28 27 25 / .5); }
+  .d-card { box-shadow: 0 0 0 1px rgb(28 27 25 / .06), 0 2px 4px rgb(28 27 25 / .05), 0 22px 48px -22px rgb(28 27 25 / .42); }
+  .app.ui { box-shadow: 0 0 0 1px rgb(28 27 25 / .04), 0 2px 4px rgb(28 27 25 / .04), 0 30px 70px -40px rgb(28 27 25 / .35); }
+  #autopilot .shot-frame { box-shadow: 0 0 0 1px rgb(255 255 255 / .08), 0 40px 100px -50px rgb(0 0 0 / .8); }
+  .reel-card .reel { box-shadow: inset 0 0 0 1px rgb(28 27 25 / .06), 0 18px 40px -28px rgb(28 27 25 / .45); }
+  .reel-card .t-card { letter-spacing: -0.01em; }
+  /* chapters: a hairline rule, the open one in ink */
+  main > [data-moment="pinned-chapters"] .mo-pc__step { border-left-width: 1px; }
+  main > [data-moment="pinned-chapters"].is-live .mo-pc__step.is-on { border-left-color: var(--ink); }
+  .hero__proof { text-wrap: balance; }
+  /* hairlines a touch quieter */
+  .rows > li, .faq__item, #free .figs > div { border-color: color-mix(in oklab, var(--p-ink) 11%, transparent); }
+  /* links: an underline that sits off the descenders */
+  a.link, .footer__col a { text-underline-offset: .22em; text-decoration-thickness: 1px; }
 </style>
 </head>
 <body>
@@ -197,7 +236,7 @@
   <section class="hero hero--collage" data-enter aria-labelledby="hero-h">
     <div class="wrap"><div class="hero-text grid hero__grid">
       <div class="hero__text span-5">
-        <h1 id="hero-h">Reel maker for stream clippers, on Windows</h1>
+        <h1 id="hero-h">Reel maker for <span class="cap">stream clippers,</span> on Windows</h1>
         <p class="hero__lead">Paste a Twitch, Kick or YouTube link and Cliprione renders a 9:16 reel: the webcam over the gameplay, word-by-word captions, a hook and the streamer credited.</p>
         <div class="btn-row"><a class="btn btn--primary" href="https://github.com/agnsha/cliprione/releases">Download for Windows<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="btn btn--secondary" href="https://github.com/agnsha/cliprione">Read the source</a></div>
         <p class="hero__proof">Free under the MIT licence. Windows 10 or 11.</p>
@@ -205,7 +244,7 @@
       <div class="hero__art span-6 start-7" data-fx="grain-gradient" data-fx-seed="7" role="img" aria-label="The Cliprione Studio page with the Clip a stream form, and a check_reel result that passes">
         <div class="ly-piece ly-piece--main shot" aria-hidden="true"><img src="img/studio.webp" alt="" width="1360" height="860" fetchpriority="high" data-source="client" data-subject="Cliprione Studio screen"></div>
         <div class="ly-piece ly-piece--note d-card" aria-hidden="true" data-ly-steps="700">
-          <div class="d-card__row"><h5>rooftop-chase.mp4</h5><span class="d-chip" data-step data-step-at="4">Pass</span></div>
+          <div class="d-card__row"><p class="d-card__t">rooftop-chase.mp4</p><span class="d-chip" data-step data-step-at="4">Pass</span></div>
           <div class="d-line" data-step><i>✓</i><span>Voice at <b>0.0 s</b></span></div>
           <div class="d-line" data-step><i>✓</i><span>Longest silence <b>0.6 s</b></span></div>
           <div class="d-line" data-step><i>✓</i><span>Loudness <b>-14.2 LUFS</b></span></div>
@@ -217,7 +256,7 @@
   <section class="section" id="check" aria-labelledby="check-h">
     <div class="wrap">
       <div class="grid grid--top">
-        <h2 id="check-h" class="span-5">A reel checker on every render</h2>
+        <h2 id="check-h" class="span-5">A reel checker <span class="muted">on every render</span></h2>
         <p class="span-6 start-7">check_reel measures length, voice at 0.0 s, silence over 1 s, loudness near -14 LUFS and movement on frame 0. Each check gets pass, warn or fail with the fix. <a class="link" href="#how">See how a reel is made</a></p>
       </div>
       <div class="ui app fill" role="img" aria-label="The Library: a list of rendered reels with their check results, and the open reel's check_reel report with its contact sheet" data-ui-pause-host>
@@ -295,7 +334,7 @@
   <section class="section" id="how" style="--h: 2; --hm: 2" data-moment="pinned-chapters" aria-labelledby="how-h">
     <div class="wrap mo-pc__grid">
       <div class="mo-pc__text">
-        <h2 id="how-h">From a stream link to a posted reel</h2>
+        <h2 id="how-h">From a stream link <span class="muted">to a posted reel</span></h2>
         <ol class="mo-pc__steps">
           <li class="mo-pc__step">
             <h3>Paste a stream link</h3>
@@ -339,7 +378,7 @@
     <div class="wrap">
       <div class="grid grid--top">
         <div class="span-5 stack-5">
-          <h2 id="post-h">Cliprione posts to seven platforms</h2>
+          <h2 id="post-h">Cliprione posts <span class="muted">to seven platforms</span></h2>
           <p class="t-lead">Instagram, YouTube Shorts, TikTok, X, Facebook, Threads and Pinterest, each from Cliprione's own browser profile. Your everyday Chrome is never touched.</p>
           <ul class="rows">
             <li><span class="rows__name">Daily limits per account, set by you</span></li>
@@ -358,7 +397,7 @@
   <section class="section ground-inverse" id="autopilot" style="--hm: 2" aria-labelledby="autopilot-h">
     <div class="wrap">
       <div class="grid grid--top">
-        <h2 id="autopilot-h" class="span-5">Autopilot runs through your AI app</h2>
+        <h2 id="autopilot-h" class="span-5">Autopilot runs <span class="muted">through your AI app</span></h2>
         <div class="span-6 start-7 stack-4">
           <p>Pick the runs per day. Your AI app plans each run from your brief, today's trends and the results so far, then makes, checks and posts over 110+ MCP tools.</p>
           <div class="ic-chip-row">
@@ -442,7 +481,7 @@
   <div class="wrap">
     <div class="closing__cta close--type">
       <div class="section-head">
-        <h2 id="close-h">Make your first reel tonight</h2>
+        <h2 id="close-h">Make your first reel <span class="muted">tonight</span></h2>
         <p>Free, MIT licence. Windows 10 or 11.</p>
       </div>
       <a class="btn btn--primary btn--xl btn--wide" href="https://github.com/agnsha/cliprione/releases">Download for Windows<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
