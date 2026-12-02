@@ -30,7 +30,7 @@ Windows 10 or 11. You need:
 Then either grab the installer from Releases, or run from source:
 
 ```powershell
-git clone https://github.com/<you>/cliprione
+git clone https://github.com/agnsha/cliprione
 cd cliprione
 npm install
 npm start
