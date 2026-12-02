@@ -1,5 +1,5 @@
 """Dev harness: run the engine on a private data folder and look at pages without the Electron window.
-    python tools/dev.py shot <page-id> <out.png> [--dark] [--data DIR] [--w 1360 --h 860] [--wait 2.5] [--js CODE]
+    python tools/dev.py shot <page-id>[,<page-id>...] <out.png, may hold {page}> [--dark] [--data DIR] [--w 1360 --h 860] [--wait 2.5] [--js CODE]
     python tools/dev.py call <METHOD> <path> [json-body] [--data DIR]
 Several of these can run at once: each picks free ports, and --data keeps their data apart."""
 import json, os, socket, subprocess, sys, tempfile, threading, time, urllib.request
@@ -70,13 +70,19 @@ def main():
             errors = []
             pg.on("console", lambda m: m.type == "error" and errors.append(m.text))
             pg.on("pageerror", lambda e: errors.append(str(e)))
-            pg.goto(f"http://127.0.0.1:{ui_port}/index.html?port={port}&token={token}#/{page}")
-            pg.wait_for_timeout(float(opt("--wait", 2.5)) * 1000)
-            if opt("--js"):
-                print("js:", pg.evaluate(opt("--js")))
-                pg.wait_for_timeout(1200)
-            pg.screenshot(path=out, full_page="--full" in sys.argv)
-            print("saved", out, "| data", data)
+            # several pages: shot a,b,c "out_{page}.png" reuses one engine and one browser
+            for i, pid in enumerate(page.split(",")):
+                url = f"http://127.0.0.1:{ui_port}/index.html?port={port}&token={token}#/{pid}"
+                pg.goto(url) if i == 0 else pg.evaluate(f"location.hash = '#/{pid}'")
+                pg.wait_for_timeout(float(opt("--wait", 2.5)) * 1000)
+                if opt("--js"):
+                    print("js:", pg.evaluate(opt("--js")))
+                    pg.wait_for_timeout(1200)
+                bad = pg.evaluate("document.querySelector('.page .notice.bad')?.textContent || ''")
+                if bad:
+                    errors.append(f"{pid}: {bad[:200]}")
+                pg.screenshot(path=out.replace("{page}", pid), full_page="--full" in sys.argv)
+                print("saved", out.replace("{page}", pid), "| data", data)
             for e in errors:
                 print("console error:", e)
             b.close()

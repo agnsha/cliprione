@@ -673,7 +673,7 @@ button.mk-card,a.mk-card{cursor:pointer}a.mk-card{text-decoration:none}
         reels.length ? h("div", { class: "row" }, seg([["all", `All ${reels.length}`], ["draft", `Drafts ${n("draft")}`], ["needs_hook", `Needs a hook ${n("needs_hook")}`], ["rendered", `Rendered ${n("rendered")}`], ["posted", `Posted ${n("posted")}`]], status, (v) => ((status = v), draw()), "Status"),
           h("select", { class: "select", style: { width: "180px" }, "aria-label": "Style", on: { change: (e) => ((style = e.target.value), draw()) } }, h("option", { value: "" }, "All styles"),
             [...new Set(reels.map((r) => r.style))].map((s) => h("option", { value: s, selected: s === style }, name(s))))) : null,
-        !reels.length ? empty("library", "No reels yet", "Start one in Studio from a format or a style.", h("button", { class: "btn primary", on: { click: () => C.go("studio") } }, C.icon("add"), "Open Studio"))
+        !reels.length ? empty("library", "No reels yet", "Paste a stream link in Studio and your first reel lands here.", h("button", { class: "btn primary", on: { click: () => C.go("studio") } }, C.icon("add"), "Open Studio"))
           : !shown.length ? empty("search", "Nothing matches", "Change the filters or the search.") : h("div", { class: "mk-grid" }, shown.map(tile))));
     }
     function sheet(r) {

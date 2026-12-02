@@ -170,7 +170,8 @@
           section("Versions", h("p", { class: "tc muted" }, [`Cliprione ${v.cliprione || "dev"}`, electron && `Electron ${electron}`, `Python ${v.python}`, `Windows ${v.windows}`].filter(Boolean).join(" · ")),
             null, `What's new in 1.0: Cliprione rebuilt as one app with workspaces, autopilot, styles and growth tools. Data folder: ${v.data}`)));
       };
-      C.clear(ctx.root, h("div", { class: "skeleton", style: { height: "300px" } }));
+      C.clear(ctx.root, h("div", { class: "stack" }, h("p", { class: "muted", "aria-live": "polite" }, "Checking ffmpeg, yt-dlp, Chrome, Python libraries, voices and AI apps. This takes about 10 seconds the first time."),
+        h("div", { class: "skeleton", style: { height: "300px" } })));
       await load().catch((e) => fail(ctx.root, e));
     } });
 
