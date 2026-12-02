@@ -180,6 +180,25 @@
   .hero__proof { text-wrap: balance; }
   /* hairlines a touch quieter */
   .rows > li, .faq__item, #free .figs > div { border-color: color-mix(in oklab, var(--p-ink) 11%, transparent); }
+  /* drop shadows: text lifts off the paper, windows and cards float */
+  h1, h2, .t-stat { text-shadow: 0 1px 0 rgb(255 255 255 / .55), 0 2px 3px rgb(28 27 25 / .10), 0 12px 32px rgb(28 27 25 / .14); }
+  h3, .t-card, .hero__lead, .t-lead, .nav__logo { text-shadow: 0 1px 2px rgb(28 27 25 / .10), 0 6px 18px rgb(28 27 25 / .08); }
+  .ground-inverse h1, .ground-inverse h2, .ground-inverse h3, .ground-inverse .t-card, .ground-inverse .t-stat, .ground-inverse .nav__logo { text-shadow: 0 2px 4px rgb(0 0 0 / .45), 0 14px 36px rgb(0 0 0 / .5); }
+  .cap { text-shadow: none; box-shadow: 0 2px 3px rgb(28 27 25 / .10), 0 12px 26px -10px rgb(150 110 0 / .45); }
+  .ui { --u-shadow: 0 0 0 1px rgb(28 27 25 / .06), 0 2px 4px rgb(28 27 25 / .06), 0 16px 32px -16px rgb(28 27 25 / .28), 0 48px 96px -48px rgb(28 27 25 / .45); }
+  .hero__art .shot { box-shadow: 0 0 0 1px rgb(28 27 25 / .08), 0 2px 4px rgb(28 27 25 / .08), 0 18px 36px -16px rgb(28 27 25 / .32), 0 60px 120px -50px rgb(28 27 25 / .6); }
+  .d-card { box-shadow: 0 0 0 1px rgb(28 27 25 / .06), 0 4px 8px rgb(28 27 25 / .08), 0 28px 56px -20px rgb(28 27 25 / .55); transform: translateY(-4px); }
+  .app.ui { box-shadow: var(--u-shadow); }
+  main > [data-moment="pinned-chapters"] .mo-pc__visuals, main > [data-moment="pinned-chapters"] .mo-pc__visual { box-shadow: 0 0 0 1px rgb(28 27 25 / .07), 0 4px 8px rgb(28 27 25 / .06), 0 30px 64px -30px rgb(28 27 25 / .5); }
+  #autopilot .shot-frame { box-shadow: 0 0 0 1px rgb(255 255 255 / .08), 0 6px 14px rgb(0 0 0 / .35), 0 50px 110px -40px rgb(0 0 0 / .9); }
+  .reel-card .reel { box-shadow: inset 0 0 0 1px rgb(28 27 25 / .06), 0 4px 8px rgb(28 27 25 / .08), 0 26px 50px -26px rgb(28 27 25 / .6); }
+  .dg-node { filter: drop-shadow(0 2px 2px rgb(28 27 25 / .08)) drop-shadow(0 10px 14px rgb(28 27 25 / .12)); }
+  .ic-chip { box-shadow: 0 2px 4px rgb(0 0 0 / .3), 0 10px 22px -10px rgb(0 0 0 / .6); }
+  .nav { box-shadow: 0 1px 2px rgb(28 27 25 / .04), 0 10px 30px -18px rgb(28 27 25 / .3); }
+  .btn--primary { box-shadow: 0 1px 2px rgb(28 27 25 / .18), 0 10px 22px -10px rgb(28 27 25 / .55); }
+  .ground-inverse .btn--primary { box-shadow: 0 2px 4px rgb(0 0 0 / .35), 0 16px 36px -12px rgb(255 216 77 / .35); }
+  .btn--secondary { box-shadow: 0 1px 2px rgb(28 27 25 / .06), 0 8px 18px -12px rgb(28 27 25 / .3); }
+  .actionbar { filter: drop-shadow(0 -6px 18px rgb(28 27 25 / .12)); }
   /* links: an underline that sits off the descenders */
   a.link, .footer__col a { text-underline-offset: .22em; text-decoration-thickness: 1px; }
 </style>
