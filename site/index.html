@@ -1,537 +1,1334 @@
 <!doctype html>
-<!-- REPO: https://github.com/agnsha/cliprione. Download links go to its Releases page. -->
-<html lang="en" data-type="software" data-radius="soft" data-ground="sage" data-buttons="solid" data-motion>
+<!-- Cliprione landing page. Repo: https://github.com/agnsha/cliprione. Every download link goes to its Releases page.
+     Colours are Cliprione's own: graphite, caption yellow #ffd84d, paper #f5f4f0, sage. Layout ideas adapted from medal.tv
+     (wide uppercase display type, pinned chapters, numbered widgets); no Medal branding, art or text is used.
+     Everything on the page is a real Cliprione feature. -->
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Cliprione: a free reel maker for stream clippers on Windows</title>
-<meta name="description" content="Paste a Twitch, Kick or YouTube link and get a captioned 9:16 reel, checked and ready to post to seven platforms. Free and open source.">
+<title>Cliprione: turn stream clips into captioned reels, free on Windows</title>
+<meta name="description" content="Paste a Twitch, Kick or YouTube link. Cliprione stacks the webcam over the gameplay, writes word-by-word captions and a hook, checks the render and posts to seven platforms. Free and open source.">
+<link rel="canonical" href="https://cliprione.pages.dev/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Cliprione: a free reel maker for stream clippers on Windows">
-<meta property="og:description" content="Paste a stream link, get a captioned 9:16 reel and post it to seven platforms. MIT licence.">
-<meta property="og:image" content="https://cliprione.pages.dev/share.jpg">
 <meta property="og:url" content="https://cliprione.pages.dev/">
+<meta property="og:title" content="Cliprione: paste a link, post the reel">
+<meta property="og:description" content="Webcam over gameplay, word-by-word captions, a hook, a checked render and posting to seven platforms. Free, MIT licence, Windows.">
+<meta property="og:image" content="https://cliprione.pages.dev/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#f5f4f0">
-<link rel="canonical" href="https://cliprione.pages.dev/">
-<meta name="site-kind" content="software">
-<meta name="page-type" content="software">
+<meta name="theme-color" content="#09090B">
+<meta name="color-scheme" content="dark">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400..700&family=JetBrains+Mono:wght@400..500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/system.css">
-<link rel="stylesheet" href="assets/ui/cards.css">
-<link rel="stylesheet" href="assets/motion/motion.css">
-<link rel="stylesheet" href="assets/backgrounds/backgrounds.css">
-<link rel="stylesheet" href="assets/layout/layout.css">
-<link rel="stylesheet" href="assets/icons/icon.css">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112..125,700..900&family=Host+Grotesk:wght@400..700&family=JetBrains+Mono:wght@400..600&display=swap" rel="stylesheet">
 <style>
 :root {
-  --p-bg: #f5f4f0; --p-surface: #ecebe5; --p-ink: #1c1b19; --p-muted: #57544d;
-  --p-accent: #ffd84d; --p-accent-ink: #111111; --p-action: #1c1b19; --p-action-ink: #f5f4f0;
-  --p-inv-bg: #1c1b19; --p-inv-surface: #282725; --p-inv-ink: #f5f4f0; --p-inv-muted: #9a9996;
-  --p-inv-accent: #ffd84d; --p-inv-accent-ink: #111111; --p-inv-action: #ffd84d; --p-inv-action-ink: #111111;
-  --font-display: "Host Grotesk", system-ui, sans-serif;
-  --font-text: "Host Grotesk", system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
-  --display-weight: 460;
-  --display-tracking: -0.035em;
-  --display-tracking-xl: -0.04em;
+  --bg: #09090B; --bg-2: #0F1117; --card: #18181B; --card-glass: rgb(24 24 27 / .62);
+  --line: rgb(255 255 255 / .08); --line-2: rgb(255 255 255 / .14);
+  --ink: #f5f4f0; --muted: #a8a7a1; --dim: #8b8a84;
+  --accent: #ffd84d; --accent-ink: #111111; --accent-soft: rgb(255 216 77 / .14);
+  --sage: #9fb89b; --ok: #74d39c; --warn: #ffb547;
+  --display: "Archivo", "Host Grotesk", system-ui, sans-serif;
+  --font: "Host Grotesk", system-ui, sans-serif; --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+  --r: 16px; --r-lg: 24px;
+  --wrap: 1280px; --gutter: clamp(20px, 4vw, 48px);
+  --ease: cubic-bezier(0.23, 1, 0.32, 1); --ease-io: cubic-bezier(0.77, 0, 0.175, 1);
+  --shadow: 0 1px 0 rgb(255 255 255 / .04) inset, 0 2px 4px rgb(0 0 0 / .3), 0 24px 60px -24px rgb(0 0 0 / .7);
 }
-</style>
-<link rel="stylesheet" href="assets/ui/base.css">
-<link rel="stylesheet" href="assets/ui/window/fragment.css">
-<link rel="stylesheet" href="assets/ui/checklist/fragment.css">
-<link rel="stylesheet" href="assets/ui/code/fragment.css">
-<link rel="stylesheet" href="assets/diagrams/diagram.css">
-<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
-<script src="assets/backgrounds/backgrounds.js"></script>
-<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
-<link rel="modulepreload" href="assets/moments/moments.js">
-<link rel="modulepreload" href="assets/moments/lib.js">
-<link rel="modulepreload" href="assets/moments/pinned-chapters/moment.js">
-<link rel="modulepreload" href="assets/moments/counter-rolls/moment.js">
-<!-- page CSS: only what sits inside a visual -->
-<style>
-  /* the logo: the app's own mark (build/icon.svg) */
-  .nav__logo .logo-mark { width: 28px; height: 28px; flex: none; }
-  /* hero: the real Studio screenshot as the main window, cut by the frame's right and bottom edges */
-  .hero__art .shot { display: block; border-radius: 12px; overflow: hidden; background: #f5f4f0;
-    box-shadow: 0 0 0 1px rgb(28 27 25 / .10), 0 30px 70px -34px rgb(28 27 25 / .55); }
-  .hero__art .shot > img { display: block; width: 100%; height: auto; max-width: none; }
-  .hero__art > .ly-piece--main { width: calc(100% + 360px); }
-  .hero__art > .ly-piece--note { left: var(--s-6); bottom: var(--s-6); width: 300px; }
-  .d-card { background: #fff; color: #1c1b19; border-radius: 12px; padding: 14px 16px; font: 400 14px/1.4 var(--font-text);
-    box-shadow: 0 0 0 1px rgb(0 0 0 / .07), 0 18px 44px -20px rgb(0 0 0 / .45); display: grid; gap: 8px; }
-  .d-card .d-card__t { margin: 0; font: 500 14px/1.3 var(--font-mono); }
-  .d-card__row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-  .d-line { display: flex; align-items: center; gap: 8px; font-size: 13px; }
-  .d-line i { width: 16px; height: 16px; border-radius: 50%; background: #e7f4ec; color: #17673f; font: 600 10px/16px var(--font-text); text-align: center; font-style: normal; flex: none; }
-  .d-line b { font-weight: 500; font-family: var(--font-mono); }
-  .d-chip { display: inline-flex; align-items: center; gap: 5px; height: 22px; padding: 0 8px; border-radius: 99px; font-size: 13px; font-weight: 500; background: #ffd84d; color: #111; white-space: nowrap; }
-  @media (max-width: 1023px) { .hero__art > .ly-piece--main { width: calc(100% + 200px); } }
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { overflow-x: clip; -webkit-text-size-adjust: 100%; scroll-padding-top: 80px; scrollbar-color: rgb(255 255 255 / .18) transparent; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 17px/1.55 var(--font); -webkit-font-smoothing: antialiased; overflow-x: clip; caret-color: var(--accent); }
+img, svg, video { display: block; max-width: 100%; }
+a { color: inherit; }
+button { font: inherit; color: inherit; }
+::selection { background: var(--accent); color: var(--accent-ink); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+h1, h2, h3 { margin: 0; font-weight: 600; text-wrap: balance; }
+p { margin: 0; text-wrap: pretty; }
+.wrap { width: min(100% - 2 * var(--gutter), var(--wrap)); margin-inline: auto; }
+.mono { font-family: var(--mono); }
+.muted { color: var(--muted); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip { position: absolute; left: 12px; top: -60px; z-index: 100; background: var(--accent); color: var(--accent-ink); padding: 10px 14px; border-radius: 10px; font-weight: 600; text-decoration: none; }
+.skip:focus { top: 12px; }
+body::before { content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: .07; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+main, footer, .nav { position: relative; z-index: 1; }
 
-  /* app-frame (sections-library.md, app-frame) */
-  .app.ui { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); margin-top: var(--s-7); background: var(--u-bg); border: 1px solid var(--u-border); border-radius: var(--u-r); box-shadow: var(--u-shadow); }
-  .app > .app__pane { position: relative; min-width: 0; min-height: 0; overflow: hidden; }
-  .app > .app__pane + .app__pane { border-left: 1px solid var(--u-line); }
-  .app > .app__pane > .ui-panel { width: 100%; border: 0; border-radius: 0; box-shadow: none; }
-  .app > .app__pane::after { content: ""; position: absolute; inset: auto 0 0 0; height: 64px; background: linear-gradient(transparent, var(--u-bg)); pointer-events: none; }
-  @media (min-width: 1024px) and (max-width: 1279px) { .app.ui { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); } }
-  @media (max-width: 1023px) {
-    .app.ui { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
-    .app > .app__pane--list { max-height: 252px; }
-    .app > .app__pane--list::after { display: none; }
-    .app .ui-win__side { display: none; }
-    .app .ui-win__body { grid-template-columns: minmax(0, 1fr); }
-    .app > .app__pane + .app__pane { border-left: 0; border-top: 1px solid var(--u-line); }
-  }
-  @media (max-width: 639px) {
-    .app.ui { grid-template-rows: minmax(0, 1fr); }
-    .app > .app__pane--list { display: none; }
-    .app > .app__pane + .app__pane { border-top: 0; }
-  }
-  /* the open item: the check report beside the reel's contact sheet */
-  .report { display: grid; grid-template-columns: minmax(0, 1fr) 216px; gap: 20px; padding: 20px; align-items: start; }
-  .report .ui-checks { border: 0; box-shadow: none; padding: 0; width: 100%; max-width: none; }
-  .report__sheet { display: grid; gap: 8px; }
-  .report__sheet p { margin: 0; font: 500 12px/1.4 var(--font-text); color: var(--u-muted, #57544d); }
-  .report__sheet ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
-  .report__sheet img { display: block; width: 100%; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 6px; }
-  @media (max-width: 639px) { .report { grid-template-columns: minmax(0, 1fr); } .report__sheet { display: none; } }
+/* the display voice: wide, heavy, uppercase */
+.display { font-family: var(--display); font-stretch: 125%; font-weight: 800; text-transform: uppercase; line-height: .92; letter-spacing: -0.012em;
+  text-shadow: 0 2px 3px rgb(0 0 0 / .4); }
+.display em { font-style: normal; color: var(--accent); }
+.display .dim { color: var(--muted); }
+.h2 { font-size: clamp(32px, 4.4vw, 64px); }
+.lbl { font: 500 12.5px/1.2 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--dim); }
+.lbl i { font-style: normal; color: var(--accent); margin-inline: .5em; }
+.lede { font-size: clamp(17px, 1.3vw, 19px); color: var(--muted); max-width: 58ch; }
 
-  /* styles: six reel previews, 9:16 */
-  .reel-card { display: grid; gap: var(--s-3); text-decoration: none; color: inherit; }
-  .reel-card .reel { display: block; overflow: hidden; border-radius: var(--r-md); aspect-ratio: 9 / 16; background: #1c1b19; }
-  .reel-card .reel img { display: block; width: 100%; height: 100%; object-fit: cover; }
-  .reel-card .t-card { font-size: var(--t-body); font-weight: 500; }
-  @media (max-width: 1023px) { #styles .reels > .reel-card { grid-column: span 4; } #styles .reel-card .reel { aspect-ratio: 4 / 5; } #styles .reel-card .reel img { object-position: 50% 30%; } }
-  @media (max-width: 639px) { main > #how[data-moment]:not(.is-live) { min-height: 200svh; } #how:not(.is-live) .mo-pc__visual > img { aspect-ratio: 8 / 7; max-height: none; } }
-  @media (max-width: 1023px) { #faq .faq__item:nth-child(n+5) { display: none; } .app .ui-win__row:nth-child(n+5) { display: none; } .footer__legal { flex-direction: column; align-items: flex-start; } }
-  @media (min-width: 1024px) and (max-height: 820px) { #faq .faq__item:nth-child(n+5) { display: none; } }
-  @media (max-width: 639px) { #faq .faq__item:nth-child(n+3) { display: none; } #faq .needs > li { padding-block: var(--s-3); } }
-  @media (max-width: 639px) { #styles .reels > .reel-card { grid-column: span 1; } #styles .reels { grid-template-columns: repeat(2, minmax(0, 1fr)); } #styles .reels > .reel-card:nth-child(n+5) { display: none; } }
+/* ---------- buttons ---------- */
+.btn { --h: 48px; display: inline-flex; align-items: center; justify-content: center; gap: 9px; height: var(--h); padding: 0 22px; border-radius: 999px; border: 1px solid transparent;
+  font: 600 15.5px/1 var(--font); letter-spacing: -0.01em; text-decoration: none; white-space: nowrap; cursor: pointer;
+  transition: transform 160ms var(--ease), background-color 200ms ease, border-color 200ms ease, box-shadow 200ms ease; }
+.btn:active { transform: scale(0.97); }
+.btn svg, .btn img { width: 16px; height: 16px; flex: none; }
+.btn--primary { background: var(--accent); color: var(--accent-ink); box-shadow: 0 1px 0 rgb(255 255 255 / .5) inset, 0 2px 4px rgb(0 0 0 / .35), 0 14px 34px -12px rgb(255 216 77 / .55); }
+.btn--ghost { background: rgb(255 255 255 / .04); border-color: var(--line-2); color: var(--ink); }
+.btn--lg { --h: 56px; padding: 0 28px; font-size: 17px; }
+@media (hover: hover) and (pointer: fine) {
+  .btn--primary:hover { background: #ffe27a; box-shadow: 0 1px 0 rgb(255 255 255 / .5) inset, 0 2px 4px rgb(0 0 0 / .35), 0 18px 44px -12px rgb(255 216 77 / .7); }
+  .btn--ghost:hover { background: rgb(255 255 255 / .08); border-color: rgb(255 255 255 / .22); }
+  .btn:hover .arrow { transform: translateX(3px); }
+}
+.arrow { transition: transform 200ms var(--ease); }
+.link { color: var(--ink); text-decoration: underline; text-decoration-color: rgb(255 255 255 / .3); text-underline-offset: .25em; text-decoration-thickness: 1px; transition: text-decoration-color 200ms ease; }
+.link:hover { text-decoration-color: var(--accent); }
 
-  /* posting: the diagram fills the split frame */
-  #post .frame .dg { position: absolute; inset: 0; }
-  @media (max-width: 1023px) { #post .frame--split { --ratio: 60%; } }
-  @media (max-width: 639px) { #post .frame--split { --ratio: 90%; } #post .rows { display: none; } }
+/* ---------- nav ---------- */
+.nav { position: sticky; top: 0; z-index: 60; border-bottom: 1px solid transparent; transition: background-color 240ms ease, border-color 240ms ease, box-shadow 240ms ease; }
+.nav.is-scrolled { background: rgb(9 9 11 / .74); -webkit-backdrop-filter: saturate(1.5) blur(18px); backdrop-filter: saturate(1.5) blur(18px); border-bottom-color: var(--line); box-shadow: 0 12px 30px -20px rgb(0 0 0 / .8); }
+.nav__bar { height: 72px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 24px; }
+.logo { display: inline-flex; align-items: center; gap: 10px; font: 800 19px/1 var(--display); font-stretch: 125%; text-transform: uppercase; letter-spacing: -0.01em; text-decoration: none; justify-self: start; }
+.logo img { width: 30px; height: 30px; }
+.nav__links { display: flex; gap: 4px; }
+.nav__links a { padding: 8px 13px; border-radius: 999px; color: var(--muted); font-size: 15px; font-weight: 500; text-decoration: none; transition: color 160ms ease, background-color 160ms ease; }
+.nav__links a:hover { color: var(--ink); background: rgb(255 255 255 / .06); }
+.nav__end { display: flex; align-items: center; gap: 8px; justify-self: end; }
+.nav__gh { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 12px; border-radius: 999px; font-size: 15px; font-weight: 500; text-decoration: none; }
+.nav__gh:hover { background: rgb(255 255 255 / .06); }
+.nav__gh img { width: 18px; height: 18px; filter: invert(1); }
+.nav .btn { --h: 40px; padding: 0 18px; font-size: 14.5px; }
+.nav__menu-btn { display: none; width: 42px; height: 42px; border-radius: 999px; border: 1px solid var(--line-2); background: rgb(255 255 255 / .04); cursor: pointer; place-items: center; }
+.nav__menu-btn svg { width: 18px; height: 18px; }
+.nav__sheet { display: none; }
+@media (max-width: 960px) {
+  .nav__bar { grid-template-columns: 1fr auto; }
+  .nav__links, .nav__gh { display: none; }
+  .nav__menu-btn { display: grid; }
+  .nav.is-open { background: rgb(9 9 11 / .96); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); border-bottom-color: var(--line); }
+  .nav.is-open .nav__sheet { display: grid; gap: 2px; padding: 8px 0 20px; }
+  .nav__sheet a { padding: 14px 4px; border-bottom: 1px solid var(--line); font: 800 22px/1.1 var(--display); font-stretch: 125%; text-transform: uppercase; text-decoration: none; }
+}
+@media (max-width: 420px) { .nav .btn { padding: 0 13px; font-size: 13.5px; } .logo { font-size: 16px; } .logo img { width: 26px; height: 26px; } }
 
-  /* autopilot: the real Autopilot screen cut by the frame's bottom */
-  #autopilot .shot-frame { position: relative; overflow: hidden; border-radius: var(--r-lg); height: 400px; margin-top: var(--s-7); background: #f5f4f0; }
-  #autopilot .shot-frame img { display: block; width: 100%; height: auto; max-width: none; }
-  #autopilot .names { margin-top: var(--s-6); }
-  #autopilot .names p { margin: 0; }
-  #autopilot .names .t-card { font-weight: 500; }
-  @media (min-width: 1024px) and (max-width: 1279px) { #autopilot .shot-frame { height: 240px; } }
-  @media (max-width: 1023px) { #autopilot .shot-frame { height: 300px; } #autopilot .names > div { grid-column: 1 / -1; } }
-  @media (max-width: 639px) { #autopilot .shot-frame { height: 400px; } #autopilot .names > div { grid-column: 1 / -1; } }
+.section { padding-block: clamp(80px, 11vw, 150px); }
+.head { display: grid; gap: 18px; max-width: 1100px; margin-bottom: clamp(40px, 5vw, 64px); }
+.head--center { margin-inline: auto; text-align: center; justify-items: center; }
+.chip { display: inline-flex; align-items: center; gap: 8px; height: 34px; padding: 0 13px; border-radius: 999px; border: 1px solid var(--line-2); background: rgb(255 255 255 / .04); font-size: 14px; font-weight: 500; white-space: nowrap; }
+.chip--on { background: var(--accent-soft); border-color: rgb(255 216 77 / .4); color: var(--accent); }
+.chip--ok { color: var(--ok); border-color: rgb(116 211 156 / .35); background: rgb(116 211 156 / .08); font-family: var(--mono); font-size: 13px; }
+.chip--ok svg { width: 14px; height: 14px; }
+.tile { width: 38px; height: 38px; border-radius: 11px; display: grid; place-items: center; flex: none; background: #f5f4f0; box-shadow: 0 1px 0 #fff inset, 0 2px 4px rgb(0 0 0 / .4), 0 10px 20px -10px rgb(0 0 0 / .8); }
+.tile img { width: 21px; height: 21px; }
+.tiles { display: flex; flex-wrap: wrap; gap: 8px; }
 
-  /* the check report reads as results, not a to-do list */
-  .report .ui-check.is-done .ui-check__label { color: var(--u-ink); }
-  .report .ui-check.is-done .ui-check__label::after { display: none; }
-  .mo-pc__visual img { object-position: 0 0; }
-  .issue-chip { text-decoration: none; color: inherit; }
-  @media (max-width: 639px) { #styles .reel-card .reel { aspect-ratio: 4 / 5; } #styles .reel-card .reel img { object-position: 50% 30%; } #styles .reels { row-gap: var(--s-5); } }
-  @media (max-width: 359px) { .closing__cta .btn--xl { padding-inline: 16px; font-size: 17px; } }
-  /* open source: four figures beside the requirements */
-  #free .figs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-6) var(--gutter); }
-  #free .figs > div { border-top: 1px solid var(--line); padding-top: var(--s-4); display: grid; gap: var(--s-2); }
-  #free .figs p { margin: 0; }
-  #free .src-run .ui-code__pre, #free .src-run .ui-code__ln { white-space: pre-wrap; overflow-wrap: anywhere; }
-  @media (max-width: 639px) { #free .src-run .ui-code__ln[data-n="5"], #free .src-run .ui-code__tabs { display: none; } }
-  #free .src-run { margin-top: var(--s-3); width: 100%; max-width: none; }
-  #faq .needs { margin-block: var(--s-2); }
-  #faq .needs .rows__name { display: flex; align-items: center; gap: var(--s-3); }
+/* ---------- hero ---------- */
+.hero { position: relative; padding-block: clamp(56px, 8vw, 104px) clamp(64px, 8vw, 110px); isolation: isolate; text-align: center; }
+.hero::before { content: ""; position: absolute; inset: -140px 0 auto; height: 1100px; z-index: -1; pointer-events: none;
+  background: radial-gradient(40% 36% at 50% 12%, rgb(255 216 77 / .16), transparent 70%), radial-gradient(30% 30% at 12% 40%, rgb(159 184 155 / .12), transparent 70%), radial-gradient(30% 30% at 90% 60%, rgb(255 216 77 / .08), transparent 70%); }
+.hero h1 { font-size: clamp(42px, 7.6vw, 104px); max-width: 15ch; margin-inline: auto; }
+.hero__sub { margin: 26px auto 0; font-size: clamp(17px, 1.4vw, 20px); color: var(--muted); max-width: 58ch; }
+.paste { margin: 36px auto 0; display: flex; align-items: center; gap: 8px; padding: 7px; border-radius: 999px; background: rgb(24 24 27 / .82); border: 1px solid var(--line-2); text-align: left;
+  box-shadow: 0 1px 0 rgb(255 255 255 / .05) inset, 0 24px 60px -24px rgb(0 0 0 / .9); transition: border-color 200ms ease, box-shadow 240ms ease; max-width: 660px; }
+.paste:focus-within { border-color: rgb(255 216 77 / .55); box-shadow: 0 1px 0 rgb(255 255 255 / .05) inset, 0 24px 60px -24px rgb(0 0 0 / .9), 0 0 0 5px rgb(255 216 77 / .12); }
+.paste.is-error { border-color: rgb(255 120 100 / .7); }
+.paste__icon { width: 42px; height: 42px; border-radius: 999px; display: grid; place-items: center; flex: none; background: rgb(255 255 255 / .05); transition: background-color 200ms ease; }
+.paste__icon img, .paste__icon svg { width: 20px; height: 20px; }
+.paste__icon svg { color: var(--dim); }
+.paste__icon.has-brand { background: #f5f4f0; }
+.paste input { flex: 1; min-width: 0; height: 46px; border: 0; background: none; outline: none; color: var(--ink); font: 500 16px/1 var(--font); }
+.paste input::placeholder { color: var(--dim); }
+.paste .btn { --h: 50px; }
+.paste__msg { min-height: 24px; margin-top: 12px; font-size: 14.5px; color: var(--dim); }
+.paste__msg.is-error { color: #ff9a88; }
+.paste__msg.is-ok { color: var(--ink); }
+.paste__msg a { color: var(--accent); font-weight: 600; }
+.hero__row { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px 22px; margin-top: 10px; font-size: 14.5px; color: var(--muted); }
+.hero__row > span { display: inline-flex; align-items: center; gap: 8px; }
+.hero__row > span + span { padding-left: 22px; border-left: 1px solid var(--line-2); }
+.hero__row img { width: 18px; height: 18px; }
+.hero__row svg { width: 15px; height: 15px; color: var(--ok); }
+.hero__alt { margin-top: 14px; font-size: 15px; }
 
-  /* ---- finish layer: elegance pass (2026-12-02) ---- */
-  :root { --ease-out: cubic-bezier(0.23, 1, 0.32, 1); --ease-io: cubic-bezier(0.77, 0, 0.175, 1); }
-  html { scrollbar-color: color-mix(in oklab, var(--p-ink) 28%, transparent) transparent; scrollbar-width: thin; }
-  body { caret-color: var(--p-ink); accent-color: var(--p-ink); font-feature-settings: "ss01", "cv11"; }
-  ::selection { background: var(--p-accent); color: var(--p-accent-ink); }
-  .ground-inverse ::selection { background: var(--p-accent); color: var(--p-accent-ink); }
-  h1, h2 { font-kerning: normal; }
-  .t-stat, .d-line b, .ui-win__age, .ui-meta { font-variant-numeric: tabular-nums; }
-  /* a paper grain under the content, never over the screenshots */
-  body { position: relative; isolation: isolate; }
-  body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: .5; mix-blend-mode: multiply;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .11 0 0 0 0 .1 0 0 0 0 .09 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
-  /* the nav floats: a frosted bar so the page reads through it */
-  .nav { background: color-mix(in oklab, var(--p-bg) 93%, transparent); -webkit-backdrop-filter: saturate(1.6) blur(18px); backdrop-filter: saturate(1.6) blur(18px);
-    border-bottom-color: color-mix(in oklab, var(--p-ink) 8%, transparent); }
-  .nav .nav__link { letter-spacing: -0.005em; }
-  /* the signature: the hero's key words sit in a caption box, the way Cliprione's own captions do, drawn once on load */
-  .cap { background: linear-gradient(var(--p-accent), var(--p-accent)) no-repeat 0 58% / 100% 72%;
-    -webkit-box-decoration-break: clone; box-decoration-break: clone; padding-inline: 0 .08em; border-radius: .08em; }
-  @media (prefers-reduced-motion: no-preference) {
-    .m-enter .cap { background-size: 0% 72%; }
-    .m-enter.m-enter-done .cap { background-size: 100% 72%; transition: background-size 900ms var(--ease-out) 120ms; }
-  }
-  /* depth: layered, offset shadows on every screen of the app */
-  .hero__art .shot { box-shadow: 0 0 0 1px rgb(28 27 25 / .08), 0 1px 2px rgb(28 27 25 / .06), 0 12px 24px -14px rgb(28 27 25 / .22), 0 44px 90px -44px rgb(28 27 25 / .5); }
-  .d-card { box-shadow: 0 0 0 1px rgb(28 27 25 / .06), 0 2px 4px rgb(28 27 25 / .05), 0 22px 48px -22px rgb(28 27 25 / .42); }
-  .app.ui { box-shadow: 0 0 0 1px rgb(28 27 25 / .04), 0 2px 4px rgb(28 27 25 / .04), 0 30px 70px -40px rgb(28 27 25 / .35); }
-  #autopilot .shot-frame { box-shadow: 0 0 0 1px rgb(255 255 255 / .08), 0 40px 100px -50px rgb(0 0 0 / .8); }
-  .reel-card .reel { box-shadow: inset 0 0 0 1px rgb(28 27 25 / .06), 0 18px 40px -28px rgb(28 27 25 / .45); }
-  .reel-card .t-card { letter-spacing: -0.01em; }
-  /* chapters: a hairline rule, the open one in ink */
-  main > [data-moment="pinned-chapters"] .mo-pc__step { border-left-width: 1px; }
-  main > [data-moment="pinned-chapters"].is-live .mo-pc__step.is-on { border-left-color: var(--ink); }
-  .hero__proof { text-wrap: balance; }
-  /* hairlines a touch quieter */
-  .rows > li, .faq__item, #free .figs > div { border-color: color-mix(in oklab, var(--p-ink) 11%, transparent); }
-  /* drop shadows: text lifts off the paper, windows and cards float */
-  h1, h2, .t-stat { text-shadow: 0 1px 0 rgb(255 255 255 / .55), 0 2px 3px rgb(28 27 25 / .10), 0 12px 32px rgb(28 27 25 / .14); }
-  h3, .t-card, .hero__lead, .t-lead, .nav__logo { text-shadow: 0 1px 2px rgb(28 27 25 / .10), 0 6px 18px rgb(28 27 25 / .08); }
-  .ground-inverse h1, .ground-inverse h2, .ground-inverse h3, .ground-inverse .t-card, .ground-inverse .t-stat, .ground-inverse .nav__logo { text-shadow: 0 2px 4px rgb(0 0 0 / .45), 0 14px 36px rgb(0 0 0 / .5); }
-  .cap { text-shadow: none; box-shadow: 0 2px 3px rgb(28 27 25 / .10), 0 12px 26px -10px rgb(150 110 0 / .45); }
-  .ui { --u-shadow: 0 0 0 1px rgb(28 27 25 / .06), 0 2px 4px rgb(28 27 25 / .06), 0 16px 32px -16px rgb(28 27 25 / .28), 0 48px 96px -48px rgb(28 27 25 / .45); }
-  .hero__art .shot { box-shadow: 0 0 0 1px rgb(28 27 25 / .08), 0 2px 4px rgb(28 27 25 / .08), 0 18px 36px -16px rgb(28 27 25 / .32), 0 60px 120px -50px rgb(28 27 25 / .6); }
-  .d-card { box-shadow: 0 0 0 1px rgb(28 27 25 / .06), 0 4px 8px rgb(28 27 25 / .08), 0 28px 56px -20px rgb(28 27 25 / .55); transform: translateY(-4px); }
-  .app.ui { box-shadow: var(--u-shadow); }
-  main > [data-moment="pinned-chapters"] .mo-pc__visuals, main > [data-moment="pinned-chapters"] .mo-pc__visual { box-shadow: 0 0 0 1px rgb(28 27 25 / .07), 0 4px 8px rgb(28 27 25 / .06), 0 30px 64px -30px rgb(28 27 25 / .5); }
-  #autopilot .shot-frame { box-shadow: 0 0 0 1px rgb(255 255 255 / .08), 0 6px 14px rgb(0 0 0 / .35), 0 50px 110px -40px rgb(0 0 0 / .9); }
-  .reel-card .reel { box-shadow: inset 0 0 0 1px rgb(28 27 25 / .06), 0 4px 8px rgb(28 27 25 / .08), 0 26px 50px -26px rgb(28 27 25 / .6); }
-  .dg-node { filter: drop-shadow(0 2px 2px rgb(28 27 25 / .08)) drop-shadow(0 10px 14px rgb(28 27 25 / .12)); }
-  .ic-chip { box-shadow: 0 2px 4px rgb(0 0 0 / .3), 0 10px 22px -10px rgb(0 0 0 / .6); }
-  .nav { box-shadow: 0 1px 2px rgb(28 27 25 / .04), 0 10px 30px -18px rgb(28 27 25 / .3); }
-  .btn--primary { box-shadow: 0 1px 2px rgb(28 27 25 / .18), 0 10px 22px -10px rgb(28 27 25 / .55); }
-  .ground-inverse .btn--primary { box-shadow: 0 2px 4px rgb(0 0 0 / .35), 0 16px 36px -12px rgb(255 216 77 / .35); }
-  .btn--secondary { box-shadow: 0 1px 2px rgb(28 27 25 / .06), 0 8px 18px -12px rgb(28 27 25 / .3); }
-  .actionbar { filter: drop-shadow(0 -6px 18px rgb(28 27 25 / .12)); }
-  /* links: an underline that sits off the descenders */
-  a.link, .footer__col a { text-underline-offset: .22em; text-decoration-thickness: 1px; }
+/* the preview: one long 16:9 stream, three 9:16 reels */
+.demo { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(20px, 3vw, 44px); align-items: center; margin-top: clamp(56px, 7vw, 88px); text-align: left; }
+.demo__col { display: grid; gap: 12px; }
+.src { position: relative; border-radius: 20px; overflow: hidden; border: 1px solid var(--line-2); background: #0d1013;
+  box-shadow: 0 2px 6px rgb(0 0 0 / .4), 0 50px 100px -40px rgb(0 0 0 / .95); }
+.src__bar { display: flex; align-items: center; gap: 10px; padding: 11px 14px; font: 500 12.5px/1 var(--mono); color: var(--muted); border-bottom: 1px solid var(--line); background: rgb(24 24 27 / .9); }
+.src__bar img { width: 16px; height: 16px; }
+.src__url { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.src__live { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; padding: 4px 8px; border-radius: 6px; background: rgb(255 80 70 / .16); color: #ff8b80; font-weight: 600; letter-spacing: .04em; flex: none; }
+.src__live i { width: 6px; height: 6px; border-radius: 50%; background: #ff5f55; }
+.src__view { position: relative; aspect-ratio: 16 / 9; }
+.src__view > svg { width: 100%; height: 100%; }
+.scan { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, transparent, rgb(255 216 77 / .22), transparent); width: 18%; transform: translateX(-120%); }
+.demo.is-running .scan { animation: scan 1.6s var(--ease-io) both; }
+@keyframes scan { to { transform: translateX(640%); } }
+.tl { position: relative; height: 40px; margin: 0 14px; }
+.tl__track { position: absolute; left: 0; right: 0; top: 18px; height: 4px; border-radius: 4px; background: rgb(255 255 255 / .1); overflow: hidden; }
+.tl__track::after { content: ""; position: absolute; inset: 0; background: rgb(255 255 255 / .28); transform-origin: left; }
+.demo.is-running .tl__track::after { animation: play 1.6s var(--ease-io) both; }
+@keyframes play { from { transform: scaleX(0); } }
+.tl__mark { position: absolute; top: 9px; height: 22px; min-width: 22px; margin-left: -11px; padding: 0 6px; border-radius: 6px; display: grid; place-items: center; background: var(--accent); color: var(--accent-ink); font: 700 11px/1 var(--mono);
+  box-shadow: 0 0 0 3px rgb(255 216 77 / .18), 0 0 18px rgb(255 216 77 / .6); }
+.demo.is-running .tl__mark { animation: pop 420ms var(--ease) both; }
+.demo.is-running .tl__mark:nth-of-type(2) { animation-delay: 450ms; } .demo.is-running .tl__mark:nth-of-type(3) { animation-delay: 900ms; } .demo.is-running .tl__mark:nth-of-type(4) { animation-delay: 1250ms; }
+@keyframes pop { from { opacity: 0; transform: scale(.6); } }
+.demo__cap { display: flex; justify-content: space-between; gap: 12px; }
+.clips { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(10px, 1.4vw, 16px); }
+.clipcol { display: grid; gap: 10px; }
+.clipcol .lbl { text-align: center; }
+.clip { position: relative; aspect-ratio: 9 / 16; border-radius: 16px; overflow: hidden; background: #0d1013; border: 1px solid var(--line-2);
+  box-shadow: 0 2px 6px rgb(0 0 0 / .45), 0 30px 60px -26px rgb(0 0 0 / .95); }
+.clipcol:nth-child(2) { transform: translateY(-18px); }
+.demo.is-running .clipcol { animation: rise 600ms var(--ease) both; animation-delay: calc(700ms + var(--i) * 260ms); }
+.demo.is-running .clipcol:nth-child(2) { animation-name: rise-mid; }
+@keyframes rise { from { opacity: 0; transform: translateY(18px) scale(.96); filter: blur(4px); } }
+@keyframes rise-mid { from { opacity: 0; transform: translateY(0) scale(.96); filter: blur(4px); } to { transform: translateY(-18px); } }
+.clip__cam { position: absolute; inset: 0 0 auto; height: 40%; border-bottom: 2px solid #0d1013; }
+.clip__game { position: absolute; inset: 40% 0 0; }
+.clip__cam svg, .clip__game svg { width: 100%; height: 100%; }
+.clip__hook { position: absolute; left: 8%; right: 8%; top: 33%; text-align: center; }
+.clip__hook span { display: inline; background: #fff; color: #111; padding: 2px 6px; border-radius: 4px; font: 800 clamp(9px, .8vw, 12px)/1.5 var(--font); letter-spacing: -0.01em; text-transform: uppercase; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.cap { position: absolute; left: 6%; right: 6%; bottom: 22%; text-align: center; font: 800 clamp(11px, 1.05vw, 16px)/1.15 var(--font); text-transform: uppercase; letter-spacing: -0.01em; color: #fff;
+  text-shadow: 0 2px 0 #000, 0 0 3px #000, 0 4px 10px rgb(0 0 0 / .7); }
+.cap b { font-weight: inherit; transition: color 120ms ease, transform 160ms var(--ease); display: inline-block; }
+.cap b.on { color: var(--accent); transform: scale(1.08); }
+.clip__badge { position: absolute; top: 8px; right: 8px; display: inline-flex; align-items: center; gap: 4px; padding: 4px 7px; border-radius: 8px; font: 600 clamp(9.5px, .78vw, 11.5px)/1 var(--mono);
+  background: rgb(9 9 11 / .72); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); border: 1px solid rgb(255 255 255 / .12); color: var(--ok); box-shadow: 0 4px 12px rgb(0 0 0 / .4); }
+.clip__badge svg { width: 11px; height: 11px; }
+.clip__badge.is-warn { color: var(--warn); }
+.clip__credit { position: absolute; left: 0; right: 0; bottom: 7%; text-align: center; font: 600 clamp(8px, .66vw, 10px)/1 var(--mono); color: rgb(255 255 255 / .85); text-shadow: 0 1px 3px #000; }
+@media (max-width: 1080px) { .demo { grid-template-columns: minmax(0, 1fr); max-width: 680px; margin-inline: auto; } }
+@media (max-width: 560px) {
+  .paste { flex-wrap: wrap; border-radius: 22px; }
+  .paste input { flex-basis: calc(100% - 56px); }
+  .paste .btn { width: 100%; }
+  .hero__row > span + span { padding-left: 0; border-left: 0; }
+  .clip { border-radius: 11px; }
+  .clip__badge { top: 5px; right: 5px; padding: 3px 5px; }
+  .demo .clip__hook, .demo .clip__credit { display: none; }
+  .demo .cap { bottom: 30%; font-size: 11px; }
+  .clipcol:nth-child(2) { transform: none; }
+  .demo.is-running .clipcol:nth-child(2) { animation-name: rise; }
+}
+
+/* ---------- proof strip ---------- */
+.proof { border-block: 1px solid var(--line); background: linear-gradient(180deg, rgb(255 255 255 / .015), transparent); }
+.proof__row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 22px 40px; padding-block: 28px; }
+.proof__people { display: flex; align-items: center; gap: 14px; }
+.proof__people .faces { display: flex; }
+.proof__people .faces span { width: 34px; height: 34px; border-radius: 50%; border: 2px solid var(--bg); margin-left: -10px; background: #2a2a2e; }
+.proof__people .faces span:first-child { margin-left: 0; }
+.proof__group { display: flex; align-items: center; gap: 14px; }
+.gh-stars { display: inline-flex; align-items: center; gap: 10px; height: 42px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--line-2); background: rgb(255 255 255 / .03); text-decoration: none; font-size: 15px; font-weight: 500; }
+.gh-stars img { width: 18px; height: 18px; filter: invert(1); }
+.gh-stars b { font-family: var(--mono); font-weight: 600; color: var(--accent); }
+@media (max-width: 760px) { .proof__group { flex-direction: column; align-items: flex-start; gap: 10px; } }
+
+/* ---------- chapters (how it works): pinned on wide screens, stacked elsewhere ---------- */
+.chapters { position: relative; padding-block: clamp(60px, 8vw, 110px); }
+.chapters.is-pinned { padding-block: 0; }
+.chapters.is-pinned .chapters__track { height: 440vh; }
+.chapters.is-pinned .chapters__pin { position: sticky; top: 0; height: 100vh; min-height: 640px; padding-top: 72px; display: grid; grid-template-rows: minmax(0, 1fr) auto; }
+.ch-list { display: grid; gap: clamp(80px, 10vw, 120px); }
+.chapters.is-pinned .ch-list { gap: 0; align-items: center; }
+.ch { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(28px, 5vw, 72px); align-items: center; }
+.chapters.is-pinned .ch { grid-area: 1 / 1; opacity: 0; visibility: hidden; transition: opacity 280ms ease, visibility 0s 280ms; }
+.chapters.is-pinned .ch.is-on { opacity: 1; visibility: visible; transition: opacity 380ms ease 80ms, visibility 0s; }
+.ch__copy { display: grid; gap: 22px; align-content: center; }
+.ch__word { font-size: clamp(52px, 7.4vw, 96px); }
+.chapters.is-pinned .ch__word { clip-path: inset(0 0 100% 0); transform: translateY(24px); transition: clip-path 520ms var(--ease), transform 620ms var(--ease); }
+.chapters.is-pinned .ch.is-on .ch__word { clip-path: inset(-30% -10% -40% -10%); transform: none; }
+.ch__sub { font: 500 clamp(13px, 1vw, 15px)/1.5 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); max-width: 40ch; }
+.ch__sub b { color: var(--accent); font-weight: 600; }
+.ch__p { color: var(--muted); max-width: 44ch; font-size: 16.5px; }
+.widget { position: relative; border-radius: var(--r-lg); overflow: hidden; background: linear-gradient(180deg, rgb(255 255 255 / .04), rgb(255 255 255 / .01)), #111114; border: 1px solid var(--line-2);
+  box-shadow: 0 1px 0 rgb(255 255 255 / .05) inset, 0 4px 10px rgb(0 0 0 / .4), 0 60px 120px -50px rgb(0 0 0 / .95); }
+.chapters.is-pinned .widget { transform: perspective(1400px) rotateX(10deg) translateY(30px) scale(.97); transition: transform 800ms var(--ease); }
+.chapters.is-pinned .ch.is-on .widget { transform: none; }
+.widget::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(60% 60% at 80% 0%, rgb(255 216 77 / .09), transparent 70%); }
+.widget__bar { position: relative; display: flex; align-items: center; gap: 4px; padding: 14px 18px; border-bottom: 1px solid var(--line); }
+.widget__bar .lbl:last-child { margin-left: auto; color: var(--ink); }
+.widget__bar .n { font: 700 12.5px/1 var(--mono); color: var(--accent); margin-right: 8px; }
+.widget__body { position: relative; padding: clamp(20px, 3vw, 36px); min-height: 360px; display: grid; place-items: center; }
+.mini-in { width: min(100%, 470px); display: grid; gap: 14px; }
+.mini-field { display: flex; align-items: center; gap: 10px; padding: 13px 16px; border-radius: 999px; background: #0a0a0c; border: 1px solid var(--line-2); font: 500 14px/1.2 var(--mono); overflow: hidden; }
+.mini-field img { width: 18px; height: 18px; flex: none; }
+.mini-field span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.log { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; font-size: 15px; }
+.log li { display: flex; align-items: center; gap: 10px; }
+.log svg { width: 18px; height: 18px; flex: none; color: var(--ok); }
+.spin { width: 16px; height: 16px; margin: 1px; border-radius: 50%; border: 2px solid rgb(255 216 77 / .25); border-top-color: var(--accent); animation: spin 800ms linear infinite; flex: none; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.ch.is-on .log li { animation: rise 420ms var(--ease) both; animation-delay: calc(200ms + var(--i) * 140ms); }
+.bar { height: 6px; border-radius: 6px; background: rgb(255 255 255 / .08); overflow: hidden; }
+.bar i { display: block; height: 100%; width: 72%; border-radius: inherit; background: linear-gradient(90deg, var(--sage), var(--accent)); transform-origin: left; }
+.ch.is-on .bar i { animation: fill 1.8s var(--ease) both; }
+@keyframes fill { from { transform: scaleX(.05); } }
+.reframe { display: grid; grid-template-columns: minmax(0, 1.6fr) auto minmax(0, .62fr); align-items: center; gap: clamp(14px, 2.4vw, 28px); width: 100%; }
+.reframe__src { position: relative; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; border: 1px solid var(--line-2); box-shadow: 0 20px 40px -24px #000; }
+.reframe__src svg { width: 100%; height: 100%; }
+.reframe__box { position: absolute; left: 3.75%; top: 55.5%; width: 25%; height: 33.3%; border: 2px dashed var(--accent); border-radius: 6px; box-shadow: 0 0 0 999px rgb(0 0 0 / .35), 0 0 22px rgb(255 216 77 / .45); }
+.ch.is-on .reframe__box { animation: find 1.2s var(--ease) 200ms both; }
+@keyframes find { 0% { opacity: 0; transform: scale(1.5); } 60% { opacity: 1; } 100% { transform: none; } }
+.reframe__arrow { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--accent); color: var(--accent-ink); box-shadow: 0 10px 30px -8px rgb(255 216 77 / .6); }
+.reframe__arrow svg { width: 18px; height: 18px; }
+.reframe__note { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.capdemo { display: grid; grid-template-columns: minmax(0, 210px) minmax(0, 1fr); gap: clamp(20px, 3vw, 40px); align-items: center; width: 100%; }
+.capdemo .cap { font-size: clamp(14px, 1.4vw, 19px); }
+.capdemo .clip__hook span { font-size: clamp(10px, .95vw, 13px); }
+.capdemo__side { display: grid; gap: 14px; }
+.capdemo__side p { color: var(--muted); font-size: 15.5px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.checks { width: min(100%, 520px); display: grid; gap: 16px; }
+.checks__head { display: flex; align-items: center; justify-content: space-between; font: 500 14px/1 var(--mono); color: var(--muted); }
+.checks__head b { color: var(--ok); font-weight: 600; }
+.checks ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.checks li { display: flex; align-items: center; gap: 12px; padding: 10px 14px; border-radius: 10px; background: rgb(255 255 255 / .03); font-size: 15px; }
+.checks li svg { width: 18px; height: 18px; color: var(--ok); flex: none; }
+.checks li span { margin-left: auto; font: 500 13.5px/1 var(--mono); color: var(--muted); }
+.ch.is-on .checks li { animation: rise 380ms var(--ease) both; animation-delay: calc(200ms + var(--i) * 100ms); }
+.post-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.post-row .tile, .ai-row .tile, .vs__out .tile { width: 34px; height: 34px; border-radius: 10px; }
+.post-row .tile img, .ai-row .tile img, .vs__out .tile img { width: 19px; height: 19px; }
+.post-row p { margin-left: 6px; font-size: 14px; color: var(--muted); }
+.hud { display: none; }
+.chapters.is-pinned .hud { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 28px; padding-block: 22px 28px; }
+.hud__count { font: 600 13px/1 var(--mono); letter-spacing: .08em; color: var(--muted); }
+.hud__count b { color: var(--accent); }
+.hud__steps { display: flex; justify-content: center; gap: 6px; }
+.hud__steps button { height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line); background: rgb(255 255 255 / .02); color: var(--dim); font: 600 12.5px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; cursor: pointer;
+  transition: color 200ms ease, border-color 200ms ease, background-color 200ms ease; }
+.hud__steps button:hover { color: var(--ink); border-color: var(--line-2); }
+.hud__steps button[aria-current="step"] { color: var(--accent-ink); background: var(--accent); border-color: var(--accent); }
+.hud__bar { width: 160px; height: 3px; border-radius: 3px; background: rgb(255 255 255 / .1); overflow: hidden; }
+.hud__bar i { display: block; height: 100%; background: var(--accent); transform-origin: left; transform: scaleX(0); }
+@media (max-width: 960px) { .ch { grid-template-columns: minmax(0, 1fr); } .widget__body { min-height: 0; } }
+@media (max-width: 560px) {
+  .capdemo { grid-template-columns: minmax(0, 1fr); justify-items: center; }
+  .capdemo .clip { width: 190px; }
+  .reframe { grid-template-columns: minmax(0, 1fr); justify-items: center; }
+  .reframe__arrow { transform: rotate(90deg); }
+  .reframe .clip { width: 140px; }
+  .reframe__src { width: 100%; }
+}
+
+/* ---------- marquee band ---------- */
+.band { position: relative; overflow: hidden; padding-block: clamp(40px, 6vw, 80px); border-block: 1px solid var(--line); background: linear-gradient(180deg, transparent, rgb(255 216 77 / .03), transparent); }
+.band__row { display: flex; width: max-content; animation: marquee 38s linear infinite; }
+.band__row span { font-family: var(--display); font-stretch: 125%; font-weight: 900; text-transform: uppercase; font-size: clamp(56px, 9vw, 132px); line-height: 1; letter-spacing: -0.01em; white-space: nowrap; padding-right: .4em; }
+.band__row span i { font-style: normal; color: var(--accent); }
+.band__row--out { animation-direction: reverse; animation-duration: 46s; margin-top: 4px; }
+.band__row--out span { color: transparent; -webkit-text-stroke: 1.5px rgb(255 255 255 / .28); }
+@keyframes marquee { to { transform: translateX(-50%); } }
+.ruler { width: min(100% - 2 * var(--gutter), 980px); margin: clamp(36px, 5vw, 56px) auto 0; }
+.ruler__ticks { position: relative; height: 26px; display: flex; justify-content: space-between; font: 500 11px/1 var(--mono); color: var(--dim); }
+.ruler__track { position: relative; height: 54px; border-radius: 14px; border: 1px solid var(--line-2); background: repeating-linear-gradient(90deg, rgb(255 255 255 / .06) 0 1px, transparent 1px 16px), #0d0d10; }
+.seg { position: absolute; top: 8px; bottom: 8px; border-radius: 8px; display: flex; align-items: center; padding: 0 10px; font: 600 11.5px/1 var(--mono); letter-spacing: .04em; text-transform: uppercase; white-space: nowrap; overflow: hidden; }
+.seg--hook { left: 0.5%; width: 12%; background: #fff; color: #111; }
+.seg--cap { left: 13.5%; width: 74%; background: rgb(255 216 77 / .18); border: 1px solid rgb(255 216 77 / .5); color: var(--accent); }
+.seg--credit { left: 88.5%; width: 11%; background: rgb(159 184 155 / .2); border: 1px solid rgb(159 184 155 / .5); color: var(--sage); }
+.ruler__head { position: absolute; top: -6px; bottom: -6px; width: 2px; background: var(--accent); box-shadow: 0 0 12px var(--accent); left: 0; animation: head 8s linear infinite; }
+@keyframes head { to { left: 100%; } }
+@media (max-width: 560px) { .seg { padding: 0 6px; font-size: 10px; } .seg--hook { width: 15%; } .seg--cap { left: 16.5%; width: 63%; } .seg--credit { left: 80.5%; width: 19%; } }
+.ruler__legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 20px; margin-top: 16px; }
+
+/* ---------- bento ---------- */
+.bento { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px; }
+.cell { position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 12px; padding: clamp(22px, 2.4vw, 30px); border-radius: var(--r-lg); background: linear-gradient(180deg, rgb(255 255 255 / .035), rgb(255 255 255 / .01)), var(--card);
+  border: 1px solid var(--line); box-shadow: var(--shadow); transition: border-color 240ms ease, transform 240ms var(--ease); }
+@media (hover: hover) and (pointer: fine) { .cell:hover { border-color: var(--line-2); transform: translateY(-2px); } }
+.cell h3 { font-family: var(--display); font-stretch: 125%; font-weight: 800; text-transform: uppercase; font-size: clamp(18px, 1.5vw, 22px); line-height: 1.05; letter-spacing: -0.005em; text-shadow: 0 2px 8px rgb(0 0 0 / .4); }
+.cell p { font-size: 15.5px; color: var(--muted); }
+.cell__art { margin-top: auto; padding-top: 14px; }
+.c-styles { grid-column: span 4; grid-row: span 2; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 250px); gap: clamp(20px, 3vw, 36px); align-items: center; }
+.c-styles::after { content: ""; position: absolute; right: -10%; top: -20%; width: 60%; height: 90%; pointer-events: none; background: radial-gradient(closest-side, rgb(255 216 77 / .12), transparent); }
+.c-styles__copy { display: grid; gap: 14px; align-content: start; }
+.c-styles h3 { font-size: clamp(24px, 2.4vw, 34px); }
+.pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+.pill { height: 38px; padding: 0 15px; border-radius: 999px; border: 1px solid var(--line-2); background: rgb(255 255 255 / .03); color: var(--muted); font-size: 14.5px; font-weight: 500; cursor: pointer;
+  transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease, transform 160ms var(--ease); }
+.pill:hover { color: var(--ink); border-color: rgb(255 255 255 / .24); }
+.pill:active { transform: scale(0.96); }
+.pill[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); box-shadow: 0 8px 22px -10px rgb(255 216 77 / .7); }
+.style-desc { min-height: 48px; font-size: 15.5px; color: var(--muted); }
+.style-desc b { color: var(--ink); font-weight: 600; }
+.phone { position: relative; width: 100%; max-width: 250px; justify-self: center; aspect-ratio: 9 / 16; border-radius: 28px; padding: 7px; background: linear-gradient(160deg, #2a2a2e, #141416); border: 1px solid rgb(255 255 255 / .1);
+  box-shadow: 0 1px 0 rgb(255 255 255 / .08) inset, 0 4px 10px rgb(0 0 0 / .5), 0 40px 80px -30px rgb(0 0 0 / .95); }
+.phone video { width: 100%; height: 100%; object-fit: cover; border-radius: 22px; background: #000; transition: opacity 220ms ease, filter 220ms ease; }
+.phone.is-swap video { opacity: .3; filter: blur(6px); }
+.c-reframe, .c-caps, .c-post, .c-auto, .c-find { grid-column: span 2; }
+.mini-reframe { display: grid; grid-template-columns: 1.6fr auto .55fr; align-items: center; gap: 10px; }
+.mini-reframe .reframe__src { border-radius: 8px; }
+.mini-reframe .clip { border-radius: 9px; }
+.mini-reframe svg.to { width: 18px; height: 18px; color: var(--accent); }
+.mini-cap { position: relative; height: 110px; border-radius: 14px; overflow: hidden; background: linear-gradient(180deg, #1d2329, #0f1215); border: 1px solid var(--line); display: grid; place-items: center; }
+.mini-cap .cap { position: static; font-size: 22px; }
+.icons-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
+.icons-grid .tile { width: 100%; height: auto; aspect-ratio: 1; border-radius: 10px; }
+.icons-grid .tile img { width: 52%; height: 52%; }
+.runs { display: flex; flex-wrap: wrap; gap: 8px; }
+.run { display: inline-flex; align-items: center; gap: 8px; padding: 9px 12px; border-radius: 999px; background: #0d0d10; border: 1px solid var(--line-2); font: 500 13.5px/1 var(--mono); }
+.run i { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 10px var(--ok); }
+.run--next i { background: var(--accent); box-shadow: 0 0 10px var(--accent); }
+.ai-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.find-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.find-list li { display: flex; justify-content: space-between; gap: 10px; padding: 10px 12px; border-radius: 10px; background: #0d0d10; border: 1px solid var(--line); font-size: 14px; }
+.find-list b { font: 600 12px/1.4 var(--mono); color: var(--accent); text-transform: uppercase; letter-spacing: .04em; }
+@media (max-width: 1080px) { .c-styles { grid-column: span 6; grid-row: auto; } .c-reframe, .c-caps, .c-post, .c-auto { grid-column: span 3; } .c-find { grid-column: span 6; } }
+@media (max-width: 760px) { .bento > * { grid-column: span 6 !important; } .c-styles { grid-template-columns: minmax(0, 1fr); } .phone { max-width: 230px; } }
+
+/* ---------- library ---------- */
+.lib-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 24px 40px; margin-bottom: 36px; }
+.lib-head .head { margin: 0; }
+.filters { display: flex; flex-wrap: wrap; gap: 8px; }
+.lib { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+.card { display: grid; gap: 12px; align-content: start; animation: rise 380ms var(--ease) both; }
+.card__thumb { position: relative; aspect-ratio: 4 / 5; border-radius: 18px; overflow: hidden; border: 1px solid var(--line-2); background: #0d1013; box-shadow: 0 2px 6px rgb(0 0 0 / .4), 0 30px 60px -30px rgb(0 0 0 / .9); }
+.card__thumb > img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; transition: transform 500ms var(--ease); }
+.card__thumb .clip { position: absolute; inset: 0; aspect-ratio: auto; border: 0; border-radius: 0; box-shadow: none; transition: transform 500ms var(--ease); }
+@media (hover: hover) and (pointer: fine) { .card:hover .card__thumb > img, .card:hover .card__thumb .clip { transform: scale(1.03); } }
+.card__len { position: absolute; left: 10px; bottom: 10px; padding: 5px 8px; border-radius: 8px; background: rgb(9 9 11 / .75); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); font: 600 12px/1 var(--mono); }
+.st { position: absolute; left: 10px; top: 10px; display: inline-flex; align-items: center; gap: 6px; padding: 5px 9px; border-radius: 999px; font: 600 11.5px/1 var(--mono); background: rgb(9 9 11 / .78); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); border: 1px solid rgb(255 255 255 / .1); }
+.st i { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.st--posted { color: var(--ok); } .st--queued { color: var(--accent); } .st--passed { color: var(--sage); } .st--fix { color: var(--warn); }
+.card__t { font-weight: 600; font-size: 16.5px; letter-spacing: -0.015em; }
+.card__m { font-size: 14px; color: var(--muted); margin-top: -8px; }
+@media (max-width: 960px) { .lib { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .lib { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } .card__thumb { border-radius: 14px; } }
+
+/* ---------- compare ---------- */
+.vs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.vs__side { padding: clamp(24px, 3vw, 36px); border-radius: var(--r-lg); border: 1px solid var(--line); background: rgb(24 24 27 / .45); display: flex; flex-direction: column; gap: 22px; }
+.vs__side--good { background: linear-gradient(180deg, rgb(255 216 77 / .08), rgb(255 216 77 / .02)), var(--card); border-color: rgb(255 216 77 / .3); box-shadow: 0 0 0 1px rgb(255 216 77 / .08), 0 40px 80px -40px rgb(255 216 77 / .35), var(--shadow); }
+.vs__top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.vs__top h3 { font-family: var(--display); font-stretch: 125%; font-weight: 800; text-transform: uppercase; font-size: 24px; }
+.tag { display: inline-flex; align-items: center; height: 28px; padding: 0 11px; border-radius: 999px; font: 600 12.5px/1 var(--mono); background: rgb(255 255 255 / .06); color: var(--muted); white-space: nowrap; }
+.vs__side--good .tag { background: var(--accent); color: var(--accent-ink); }
+.scrub { position: relative; height: 54px; border-radius: 14px; background: repeating-linear-gradient(90deg, rgb(255 255 255 / .07) 0 2px, transparent 2px 9px), #0d0d10; border: 1px solid var(--line); overflow: hidden; }
+.scrub i { position: absolute; top: 0; bottom: 0; width: 2px; background: #ff8b80; box-shadow: 0 0 8px #ff8b80; }
+.scrub em { position: absolute; top: 8px; bottom: 8px; border-radius: 6px; background: rgb(255 139 128 / .22); border: 1px solid rgb(255 139 128 / .5); }
+.oneclick { height: 54px; border-radius: 999px; border: 1px solid rgb(255 216 77 / .35); background: #0d0d10; display: flex; align-items: center; gap: 10px; padding: 0 8px 0 16px; font: 500 14px/1 var(--mono); overflow: hidden; }
+.oneclick img { width: 18px; height: 18px; flex: none; }
+.oneclick span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--muted); }
+.oneclick b { margin-left: auto; flex: none; height: 38px; padding: 0 14px; display: inline-flex; align-items: center; border-radius: 999px; background: var(--accent); color: var(--accent-ink); font: 600 13px/1 var(--font); }
+.todo { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; counter-reset: s; }
+.todo li { display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 10px; align-items: start; font-size: 15.5px; counter-increment: s; }
+.todo li::before { content: counter(s, decimal-leading-zero); width: 26px; height: 24px; border-radius: 7px; display: grid; place-items: center; font: 600 11px/1 var(--mono); background: rgb(255 255 255 / .06); color: var(--muted); }
+.vs__side--good .todo li::before { background: var(--accent); color: var(--accent-ink); }
+.vs__side:not(.vs__side--good) .todo li { color: var(--muted); }
+.vs__out { margin-top: auto; padding-top: 22px; border-top: 1px solid rgb(255 216 77 / .18); display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.vs__to { font-size: 14px; color: var(--muted); margin-left: auto; }
+@media (max-width: 860px) { .vs { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---------- benefits + figures ---------- */
+.why { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--line); }
+.why > div { padding: 28px 28px 0 0; display: grid; gap: 14px; align-content: start; }
+.why > div + div { padding-left: 28px; border-left: 1px solid var(--line); }
+.why h3 { font-family: var(--display); font-stretch: 125%; font-weight: 800; text-transform: uppercase; font-size: clamp(20px, 1.8vw, 26px); line-height: 1.02; }
+.why p { color: var(--muted); font-size: 15.5px; }
+.figs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: clamp(56px, 7vw, 90px); }
+.fig { padding: 26px; border-radius: var(--r-lg); border: 1px solid var(--line); background: rgb(24 24 27 / .5); display: grid; gap: 8px; }
+.fig b { font-family: var(--display); font-stretch: 125%; font-weight: 900; font-size: clamp(44px, 5vw, 72px); line-height: .95; letter-spacing: -0.02em; text-shadow: 0 4px 30px rgb(255 216 77 / .18); }
+.fig b em { font-style: normal; color: var(--accent); }
+@media (max-width: 960px) { .why, .figs { grid-template-columns: repeat(2, minmax(0, 1fr)); } .why > div:nth-child(3) { padding-left: 0; border-left: 0; } .why > div { padding-bottom: 28px; } }
+@media (max-width: 560px) { .why { grid-template-columns: minmax(0, 1fr); } .why > div, .why > div + div { padding: 24px 0; border-left: 0; border-bottom: 1px solid var(--line); } }
+
+/* ---------- pricing ---------- */
+.toggle { position: relative; display: inline-flex; align-items: center; gap: 4px; padding: 4px; border-radius: 999px; border: 1px solid var(--line-2); background: rgb(24 24 27 / .7); margin-top: 8px; }
+.toggle button { position: relative; z-index: 1; height: 40px; padding: 0 18px; border: 0; border-radius: 999px; background: none; color: var(--muted); font-size: 15px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; transition: color 200ms ease; }
+.toggle button[aria-pressed="true"] { color: var(--accent-ink); }
+.toggle__thumb { position: absolute; z-index: 0; top: 4px; bottom: 4px; left: 0; border-radius: 999px; background: var(--accent); box-shadow: 0 6px 18px -8px rgb(255 216 77 / .7); transition: transform 320ms var(--ease), width 320ms var(--ease); }
+.save { display: inline-flex; align-items: center; height: 22px; padding: 0 8px; border-radius: 999px; font: 600 11.5px/1 var(--mono); background: rgb(116 211 156 / .16); color: var(--ok); }
+.toggle button[aria-pressed="true"] .save { background: rgb(17 17 17 / .14); color: var(--accent-ink); }
+.plans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: stretch; }
+.plan { position: relative; display: flex; flex-direction: column; gap: 18px; padding: clamp(24px, 2.6vw, 32px); border-radius: var(--r-lg); border: 1px solid var(--line); background: rgb(24 24 27 / .5); box-shadow: var(--shadow); }
+.plan--top { background: linear-gradient(180deg, rgb(255 216 77 / .1), rgb(255 216 77 / .02) 40%), var(--card); border-color: rgb(255 216 77 / .45); box-shadow: 0 0 0 1px rgb(255 216 77 / .1), 0 50px 100px -50px rgb(255 216 77 / .45), var(--shadow); }
+.plan__badge { position: absolute; top: -13px; left: 50%; transform: translateX(-50%); height: 26px; padding: 0 12px; display: inline-flex; align-items: center; border-radius: 999px; background: var(--accent); color: var(--accent-ink); font: 600 12px/1 var(--mono); text-transform: uppercase; letter-spacing: .06em; white-space: nowrap; box-shadow: 0 8px 20px -8px rgb(255 216 77 / .8); }
+.plan h3 { font-family: var(--display); font-stretch: 125%; font-weight: 800; text-transform: uppercase; font-size: 21px; }
+.plan__for { font-size: 15px; color: var(--muted); margin-top: -10px; }
+.price { display: flex; align-items: baseline; gap: 8px; }
+.price b { font: 900 60px/1 var(--display); font-stretch: 125%; letter-spacing: -0.02em; text-shadow: 0 4px 20px rgb(0 0 0 / .5); }
+.price span { color: var(--muted); font-size: 15px; }
+.price--text b { font: 800 24px/1.1 var(--display); font-stretch: 112%; text-transform: uppercase; letter-spacing: 0; }
+.price__note { min-height: 22px; font-size: 14px; color: var(--ok); margin-top: -8px; }
+.plan ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 11px; font-size: 15.5px; }
+.plan li { display: grid; grid-template-columns: 18px minmax(0, 1fr); gap: 10px; align-items: start; }
+.plan li svg { width: 18px; height: 18px; margin-top: 3px; color: var(--ok); }
+.plan .btn { margin-top: auto; width: 100%; }
+.plans__foot { margin-top: 26px; text-align: center; font-size: 15px; color: var(--muted); }
+@media (max-width: 960px) { .plans { grid-template-columns: minmax(0, 1fr); max-width: 520px; margin-inline: auto; } .plan--top { order: -1; } }
+
+/* ---------- faq ---------- */
+.faq { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: clamp(32px, 5vw, 80px); align-items: start; }
+.faq .head { margin: 0; position: sticky; top: 110px; }
+.tabs { display: inline-flex; gap: 4px; padding: 4px; border-radius: 999px; border: 1px solid var(--line-2); background: rgb(24 24 27 / .7); justify-self: start; }
+.tabs button { height: 38px; padding: 0 16px; border: 0; border-radius: 999px; background: none; color: var(--muted); font: 600 12.5px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; cursor: pointer; transition: color 200ms ease, background-color 200ms ease; }
+.tabs button[aria-selected="true"] { background: var(--accent); color: var(--accent-ink); }
+.qa { border-bottom: 1px solid var(--line); interpolate-size: allow-keywords; }
+.qa:first-child { border-top: 1px solid var(--line); }
+.qa summary { list-style: none; display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; align-items: center; gap: 16px; padding: 22px 2px; cursor: pointer; font-size: 18.5px; font-weight: 600; letter-spacing: -0.015em; }
+.qa summary::-webkit-details-marker { display: none; }
+.qa__n { font: 600 13px/1 var(--mono); color: var(--dim); }
+.qa[open] .qa__n { color: var(--accent); }
+.qa__ic { position: relative; width: 32px; height: 32px; flex: none; border-radius: 999px; border: 1px solid var(--line-2); transition: background-color 200ms ease, border-color 200ms ease, transform 300ms var(--ease); }
+.qa__ic::before, .qa__ic::after { content: ""; position: absolute; left: 50%; top: 50%; width: 12px; height: 1.6px; margin: -.8px 0 0 -6px; border-radius: 2px; background: currentColor; transition: transform 300ms var(--ease); }
+.qa__ic::after { transform: rotate(90deg); }
+.qa[open] .qa__ic { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); transform: rotate(180deg); }
+.qa[open] .qa__ic::after { transform: rotate(0deg); }
+.qa::details-content { block-size: 0; overflow: hidden; transition: block-size 320ms var(--ease), content-visibility 320ms allow-discrete; }
+.qa[open]::details-content { block-size: auto; }
+.qa p { padding: 0 48px 24px 58px; color: var(--muted); font-size: 16.5px; max-width: 66ch; }
+@media (max-width: 860px) { .faq { grid-template-columns: minmax(0, 1fr); } .faq .head { position: static; } }
+@media (max-width: 560px) { .qa summary { grid-template-columns: 30px minmax(0, 1fr) auto; gap: 10px; font-size: 17px; } .qa p { padding: 0 0 22px 40px; } }
+
+/* ---------- final cta + footer ---------- */
+.final { position: relative; overflow: hidden; border-radius: 32px; padding: clamp(56px, 8vw, 110px) clamp(24px, 5vw, 72px); text-align: center; border: 1px solid rgb(255 216 77 / .25);
+  background: radial-gradient(60% 90% at 50% 0%, rgb(255 216 77 / .22), transparent 70%), radial-gradient(40% 60% at 0% 100%, rgb(159 184 155 / .16), transparent 70%), linear-gradient(180deg, #17171a, #0e0e10);
+  box-shadow: 0 1px 0 rgb(255 255 255 / .06) inset, 0 50px 120px -60px rgb(255 216 77 / .4), var(--shadow); display: grid; gap: 22px; justify-items: center; }
+.final h2 { font-size: clamp(36px, 6vw, 88px); max-width: 16ch; }
+.final p { color: var(--muted); font-size: 18px; }
+.final .row { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 8px; }
+.footer { padding-block: 80px 40px; }
+.footer__big { font-family: var(--display); font-stretch: 125%; font-weight: 900; text-transform: uppercase; font-size: clamp(40px, 11.6vw, 186px); line-height: .86; overflow: hidden; letter-spacing: -0.02em; color: transparent; -webkit-text-stroke: 1.5px rgb(255 255 255 / .12); text-align: center; margin-bottom: 64px; user-select: none; white-space: nowrap; }
+.footer__grid { display: grid; grid-template-columns: minmax(0, 2fr) repeat(2, minmax(0, 1fr)); gap: 40px; padding-bottom: 48px; border-bottom: 1px solid var(--line); }
+.footer__grid p { margin-top: 14px; color: var(--muted); max-width: 34ch; }
+.footer h3 { margin-bottom: 14px; }
+.footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.footer ul a { text-decoration: none; color: var(--ink); font-size: 15.5px; }
+.footer ul a:hover { color: var(--accent); }
+.legal { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 24px; padding-top: 26px; font-size: 14px; color: var(--dim); }
+@media (max-width: 700px) { .footer__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .footer__grid > :first-child { grid-column: 1 / -1; } }
+
+/* ---------- toast ---------- */
+.toast { position: fixed; left: 50%; bottom: 24px; z-index: 80; display: flex; align-items: center; gap: 14px; max-width: calc(100% - 32px); padding: 10px 10px 10px 18px; border-radius: 999px;
+  background: rgb(24 24 27 / .92); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); border: 1px solid var(--line-2); box-shadow: 0 30px 60px -20px #000;
+  transform: translate(-50%, 140%); opacity: 0; transition: transform 380ms var(--ease), opacity 240ms ease; font-size: 15px; }
+.toast.is-on { transform: translate(-50%, 0); opacity: 1; }
+.toast svg { width: 20px; height: 20px; color: var(--ok); flex: none; }
+.toast .btn { --h: 38px; padding: 0 16px; font-size: 14px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 1ms !important; animation-delay: 0ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; }
+  .band__row, .ruler__head { animation: none; }
+}
 </style>
 </head>
 <body>
-<!-- type: software
-     deal: hero collage, nav nav-cards, close close-type, footer footer-dark, rhythm dark-band, buttons solid,
-           mark: the client's own logo (build/icon.svg) in place of the dealt arc, ground sage,
-           palette: the app's own colours via start.mjs brand (paper #f5f4f0, graphite #1c1b19, caption yellow #ffd84d),
-           type host (Host Grotesk + JetBrains Mono), effect grain-gradient in the hero frame
-     moments: pinned-chapters in #how (three steps, one screen changing beside them), counter-rolls in #free (four figures) -->
-<header class="nav">
-  <div class="wrap nav__bar">
-    <a class="skip-link" href="#top">Skip to content</a>
-    <a class="nav__logo" href="#top"><img class="logo-mark" src="favicon.svg" alt="" width="28" height="28">Cliprione</a>
-    <nav class="nav__links" aria-label="Main">
-      <div class="nav__item">
-        <a class="nav__link" href="#check">Product <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-        <div class="nav__menu">
-          <div class="wrap grid">
-            <a class="menu-card span-4" href="#how">
-              <div class="panel"><img class="frame__img" src="img/studio-800.webp" width="800" height="506" alt="The Studio page with the Clip a stream form" loading="lazy" data-source="client" data-subject="Cliprione Studio screen"></div>
-              <span class="t-card">Studio</span>
-              <span class="t-small muted">Clip a stream or write a reel from a format</span>
-            </a>
-            <a class="menu-card span-4" href="#styles">
-              <div class="panel"><img class="frame__img" src="img/styles-dark-800.webp" width="800" height="506" alt="The Styles page in dark mode with reel previews" loading="lazy" data-source="client" data-subject="Cliprione Styles screen"></div>
-              <span class="t-card">Styles</span>
-              <span class="t-small muted">44 reel looks, each with a live preview</span>
-            </a>
-            <a class="menu-card span-4" href="#autopilot">
-              <div class="panel"><img class="frame__img" src="img/autopilot-800.webp" width="800" height="506" alt="The Autopilot page with three run times" loading="lazy" data-source="client" data-subject="Cliprione Autopilot screen"></div>
-              <span class="t-card">Autopilot</span>
-              <span class="t-small muted">Your AI app makes and posts on a schedule</span>
-            </a>
-          </div>
-        </div>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- shared art: a stream's gameplay (rooftops at dusk) and the streamer's webcam. Drawn, so no streamer's footage is used. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#18262e"/><stop offset=".55" stop-color="#5d5a4a"/><stop offset=".8" stop-color="#d9853f"/><stop offset="1" stop-color="#f2b25a"/></linearGradient>
+    <radialGradient id="sun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffe9a6"/><stop offset=".4" stop-color="#ffd84d" stop-opacity=".9"/><stop offset="1" stop-color="#ffd84d" stop-opacity="0"/></radialGradient>
+    <linearGradient id="room" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#26302c"/><stop offset="1" stop-color="#111614"/></linearGradient>
+    <radialGradient id="lamp" cx=".82" cy=".2" r=".7"><stop offset="0" stop-color="#9fb89b" stop-opacity=".55"/><stop offset="1" stop-color="#9fb89b" stop-opacity="0"/></radialGradient>
+  </defs>
+  <symbol id="game" viewBox="0 0 160 90">
+    <rect width="160" height="90" fill="url(#sky)"/>
+    <circle cx="112" cy="58" r="26" fill="url(#sun)"/>
+    <g fill="#2c343a" opacity=".85"><rect x="0" y="40" width="14" height="50"/><rect x="16" y="32" width="10" height="58"/><rect x="28" y="44" width="16" height="46"/><rect x="92" y="36" width="12" height="54"/><rect x="132" y="30" width="14" height="60"/><rect x="148" y="42" width="12" height="48"/></g>
+    <g fill="#ffd84d" opacity=".5"><rect x="3" y="46" width="2" height="2"/><rect x="8" y="54" width="2" height="2"/><rect x="19" y="38" width="2" height="2"/><rect x="31" y="50" width="2" height="2"/><rect x="95" y="44" width="2" height="2"/><rect x="136" y="40" width="2" height="2"/><rect x="141" y="52" width="2" height="2"/></g>
+    <polygon points="0,66 58,66 62,62 70,62 70,90 0,90" fill="#0f1418"/>
+    <polygon points="92,70 160,70 160,90 92,90" fill="#0f1418"/>
+    <rect x="10" y="58" width="8" height="8" fill="#161d22"/><rect x="120" y="62" width="10" height="8" fill="#161d22"/>
+    <g transform="translate(78 47) rotate(-18)">
+      <ellipse cx="0" cy="0" rx="2.6" ry="2.6" fill="#f2d2b0"/>
+      <path d="M-3 3 L3 3 L4 11 L-3 11 Z" fill="#ff6b3d"/>
+      <path d="M-3 10 L-8 15 M3 10 L8 13 M-3 5 L-8 1 M3 5 L8 2" stroke="#1d2328" stroke-width="2" stroke-linecap="round"/>
+    </g>
+    <path d="M60 66 Q78 38 96 70" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width=".6" stroke-dasharray="1.5 2"/>
+    <g><rect x="4" y="4" width="34" height="3" rx="1.5" fill="#000" opacity=".5"/><rect x="4" y="4" width="24" height="3" rx="1.5" fill="#74d39c"/><rect x="4" y="9" width="20" height="2" rx="1" fill="#000" opacity=".5"/><rect x="4" y="9" width="9" height="2" rx="1" fill="#ffd84d"/></g>
+  </symbol>
+  <symbol id="cam" viewBox="0 0 48 36">
+    <rect width="48" height="36" fill="url(#room)"/>
+    <rect width="48" height="36" fill="url(#lamp)"/>
+    <rect x="30" y="4" width="14" height="9" rx="1" fill="#1a201d" stroke="#3b4540" stroke-width=".5"/>
+    <path d="M10 36 C10 27 16 24 24 24 C32 24 38 27 38 36 Z" fill="#2f3634"/>
+    <circle cx="24" cy="15.5" r="6.8" fill="#c99b78"/>
+    <path d="M17.2 14.5 C17.4 9 20.5 7.4 24 7.4 C27.6 7.4 30.6 9.2 30.8 14.3 C29 11.6 26.8 10.6 24 10.6 C21.2 10.6 19 11.6 17.2 14.5 Z" fill="#2a211c"/>
+    <path d="M16 16 C16 8 32 8 32 16" fill="none" stroke="#111" stroke-width="1.6"/>
+    <rect x="14.4" y="14" width="3" height="6" rx="1.4" fill="#111"/><rect x="30.6" y="14" width="3" height="6" rx="1.4" fill="#111"/>
+    <path d="M17 19 Q19 23 22 22.6" fill="none" stroke="#111" stroke-width=".9"/>
+    <path d="M21.6 18.4 Q24 20.2 26.4 18.4" fill="none" stroke="#7a4a3a" stroke-width=".8" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="ck" viewBox="0 0 18 18"><path d="m4 9.5 3 3 7-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <div class="nav__bar">
+      <a class="logo" href="#main"><img src="favicon.svg" alt="" width="30" height="30">Cliprione</a>
+      <nav class="nav__links" aria-label="Main">
+        <a href="#features">Features</a>
+        <a href="#how">How it works</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <div class="nav__end">
+        <!-- Cliprione has no accounts, so GitHub stands where a Login link would go -->
+        <a class="nav__gh" href="https://github.com/agnsha/cliprione"><img src="assets/icons/github.svg" alt="" width="18" height="18">GitHub</a>
+        <a class="btn btn--primary" href="https://github.com/agnsha/cliprione/releases">Start clipping free</a>
+        <button class="nav__menu-btn" type="button" aria-expanded="false" aria-controls="nav-sheet" aria-label="Open menu"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
       </div>
-      <div class="nav__item"><a class="nav__link" href="#styles">Styles</a></div>
-      <div class="nav__item"><a class="nav__link" href="#post">Platforms</a></div>
-      <div class="nav__item"><a class="nav__link" href="#autopilot">Autopilot</a></div>
-      <div class="nav__item"><a class="nav__link" href="#faq">Questions</a></div>
-    </nav>
-    <div class="nav__actions">
-      <a class="btn btn--primary" href="https://github.com/agnsha/cliprione/releases">Download for Windows</a>
     </div>
-    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
-      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-    </button>
+    <nav class="nav__sheet" id="nav-sheet" aria-label="Menu">
+      <a href="#features">Features</a><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="https://github.com/agnsha/cliprione">GitHub</a>
+    </nav>
   </div>
 </header>
 
-<main id="top">
-  <section class="hero hero--collage" data-enter aria-labelledby="hero-h">
-    <div class="wrap"><div class="hero-text grid hero__grid">
-      <div class="hero__text span-5">
-        <h1 id="hero-h">Reel maker for <span class="cap">stream clippers,</span> on Windows</h1>
-        <p class="hero__lead">Paste a Twitch, Kick or YouTube link and Cliprione renders a 9:16 reel: the webcam over the gameplay, word-by-word captions, a hook and the streamer credited.</p>
-        <div class="btn-row"><a class="btn btn--primary" href="https://github.com/agnsha/cliprione/releases">Download for Windows<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="btn btn--secondary" href="https://github.com/agnsha/cliprione">Read the source</a></div>
-        <p class="hero__proof">Free under the MIT licence. Windows 10 or 11.</p>
+<main id="main">
+  <!-- ============ HERO ============ -->
+  <section class="hero" aria-labelledby="hero-h">
+    <div class="wrap">
+      <h1 class="display" id="hero-h">Paste a link. <em>Post the reel.</em></h1>
+      <p class="hero__sub">Cliprione grabs the moment from Twitch, Kick or YouTube, stacks the webcam over the gameplay, writes word-by-word captions and a hook, checks the render and posts it to seven platforms.</p>
+
+      <form class="paste" id="paste" novalidate>
+        <span class="paste__icon" id="paste-icon" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M8.5 11.5a3.5 3.5 0 0 0 5 0l2.5-2.5a3.5 3.5 0 0 0-5-5L10 5"/><path d="M11.5 8.5a3.5 3.5 0 0 0-5 0L4 11a3.5 3.5 0 0 0 5 5l1-1"/></svg></span>
+        <label class="sr-only" for="paste-in">Stream link</label>
+        <input id="paste-in" type="url" inputmode="url" autocomplete="off" spellcheck="false" placeholder="Paste a Twitch, Kick or YouTube link…" aria-describedby="paste-msg">
+        <button class="btn btn--primary" type="submit">Get free clips<svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg></button>
+      </form>
+      <p class="paste__msg" id="paste-msg" aria-live="polite">Cliprione runs on your PC. Try a link here to see what it makes.</p>
+      <div class="hero__row">
+        <span><img src="assets/icons/windows.svg" alt="" width="18" height="18">Windows 10 or 11</span>
+        <span><svg viewBox="0 0 18 18" aria-hidden="true"><use href="#ck"/></svg>Free and open source</span>
+        <span><svg viewBox="0 0 18 18" aria-hidden="true"><use href="#ck"/></svg>No account, no credit card</span>
       </div>
-      <div class="hero__art span-6 start-7" data-fx="grain-gradient" data-fx-seed="7" role="img" aria-label="The Cliprione Studio page with the Clip a stream form, and a check_reel result that passes">
-        <div class="ly-piece ly-piece--main shot" aria-hidden="true"><img src="img/studio.webp" alt="" width="1360" height="860" fetchpriority="high" data-source="client" data-subject="Cliprione Studio screen"></div>
-        <div class="ly-piece ly-piece--note d-card" aria-hidden="true" data-ly-steps="700">
-          <div class="d-card__row"><p class="d-card__t">rooftop-chase.mp4</p><span class="d-chip" data-step data-step-at="4">Pass</span></div>
-          <div class="d-line" data-step><i>✓</i><span>Voice at <b>0.0 s</b></span></div>
-          <div class="d-line" data-step><i>✓</i><span>Longest silence <b>0.6 s</b></span></div>
-          <div class="d-line" data-step><i>✓</i><span>Loudness <b>-14.2 LUFS</b></span></div>
+      <p class="hero__alt"><a class="link" href="#features">No stream? Write a reel from one of 44 styles</a></p>
+
+      <div class="demo" id="demo" role="img" aria-label="Example: one 16:9 stream with three moments marked on its timeline becomes three 9:16 reels, each with the webcam on top, the gameplay below, a hook, word-by-word captions and a check_reel result.">
+        <div class="demo__col">
+          <div class="demo__cap"><span class="lbl">Source<i>///</i>16:9</span><span class="lbl">3 moments found</span></div>
+          <div class="src">
+            <div class="src__bar"><img id="src-icon" src="assets/icons/twitch.svg" alt="" width="16" height="16"><span class="src__url" id="src-url">twitch.tv/rooftop_rae</span><span class="src__live"><i></i>LIVE</span></div>
+            <div class="src__view">
+              <svg viewBox="0 0 160 90" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#game" width="160" height="90"/><svg x="6" y="50" width="40" height="30" viewBox="0 0 48 36"><use href="#cam" width="48" height="36"/></svg><rect x="6" y="50" width="40" height="30" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width=".5"/></svg>
+              <span class="scan"></span>
+            </div>
+            <div class="tl" aria-hidden="true"><span class="tl__track"></span><span class="tl__mark" style="left:20%">01</span><span class="tl__mark" style="left:49%">02</span><span class="tl__mark" style="left:80%">03</span></div>
+          </div>
+        </div>
+        <div class="clips" aria-hidden="true">
+          <div class="clipcol" style="--i:0">
+            <span class="lbl">01<i>///</i>0:31</span>
+            <div class="clip">
+              <div class="clip__cam"><svg viewBox="2 2 44 31" preserveAspectRatio="xMidYMid slice"><use href="#cam" width="48" height="36"/></svg></div>
+              <div class="clip__game"><svg viewBox="52 0 52 90" preserveAspectRatio="xMidYMid slice"><use href="#game" width="160" height="90"/></svg></div>
+              <p class="clip__hook"><span>He jumped the gap?!</span></p>
+              <p class="cap" data-words="no way he makes that jump"></p>
+              <span class="clip__badge"><svg viewBox="0 0 18 18"><use href="#ck"/></svg>6/6</span>
+              <span class="clip__credit">@rooftop_rae on Twitch</span>
+            </div>
+          </div>
+          <div class="clipcol" style="--i:1">
+            <span class="lbl">02<i>///</i>0:28</span>
+            <div class="clip">
+              <div class="clip__cam"><svg viewBox="4 1 40 28.4" preserveAspectRatio="xMidYMid slice"><use href="#cam" width="48" height="36"/></svg></div>
+              <div class="clip__game"><svg viewBox="98 0 52 90" preserveAspectRatio="xMidYMid slice"><use href="#game" width="160" height="90"/></svg></div>
+              <p class="clip__hook"><span>Last-second clutch</span></p>
+              <p class="cap" data-words="three seconds left and she"></p>
+              <span class="clip__badge"><svg viewBox="0 0 18 18"><use href="#ck"/></svg>6/6</span>
+              <span class="clip__credit">@rooftop_rae on Twitch</span>
+            </div>
+          </div>
+          <div class="clipcol" style="--i:2">
+            <span class="lbl">03<i>///</i>0:42</span>
+            <div class="clip">
+              <div class="clip__cam"><svg viewBox="1 3 46 32.6" preserveAspectRatio="xMidYMid slice"><use href="#cam" width="48" height="36"/></svg></div>
+              <div class="clip__game"><svg viewBox="20 0 52 90" preserveAspectRatio="xMidYMid slice"><use href="#game" width="160" height="90"/></svg></div>
+              <p class="clip__hook"><span>Chat called it</span></p>
+              <p class="cap" data-words="chat said left she went right"></p>
+              <span class="clip__badge is-warn"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M8 4v5M8 11.5v.5"/></svg>Fix silence</span>
+              <span class="clip__credit">@rooftop_rae on Twitch</span>
+            </div>
+          </div>
         </div>
       </div>
-    </div></div>
+    </div>
   </section>
 
-  <section class="section" id="check" aria-labelledby="check-h">
-    <div class="wrap">
-      <div class="grid grid--top">
-        <h2 id="check-h" class="span-5">A reel checker <span class="muted">on every render</span></h2>
-        <p class="span-6 start-7">check_reel measures length, voice at 0.0 s, silence over 1 s, loudness near -14 LUFS and movement on frame 0. Each check gets pass, warn or fail with the fix. <a class="link" href="#how">See how a reel is made</a></p>
+  <!-- ============ PROOF STRIP ============ -->
+  <section class="proof" aria-label="Where Cliprione clips from and posts to">
+    <div class="wrap proof__row">
+      <!-- PLACEHOLDER, not live: fill in your real creator count and real creator photos (with their permission),
+           then delete the `hidden` attribute. Until then this line never shows. -->
+      <div class="proof__people" hidden data-placeholder="creator-count">
+        <span class="faces" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></span>
+        <span>Trusted by <b>X+</b> creators</span>
       </div>
-      <div class="ui app fill" role="img" aria-label="The Library: a list of rendered reels with their check results, and the open reel's check_reel report with its contact sheet" data-ui-pause-host>
-        <div class="app__pane app__pane--list">
-          <div class="ui ui-panel ui-win" data-ui="window" data-open="Queued" data-work="Checking" data-done="Passed">
-            <div class="ui-win__bar">
-              <span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-              <span class="ui-win__crumb">Library <i>/</i> <b>Today</b></span>
-              <span class="ui-spacer"></span>
-              <span class="ui-win__search" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg><span class="ui-win__ph">Search</span><span class="ui-kbd">/</span></span>
+      <div class="proof__group">
+        <span class="lbl">Clips from</span>
+        <div class="tiles">
+          <span class="tile" title="Twitch"><img src="assets/icons/twitch.svg" alt="Twitch" width="21" height="21"></span>
+          <span class="tile" title="Kick"><img src="assets/icons/kick.svg" alt="Kick" width="21" height="21"></span>
+          <span class="tile" title="YouTube"><img src="assets/icons/youtube.svg" alt="YouTube" width="21" height="21"></span>
+        </div>
+      </div>
+      <div class="proof__group">
+        <span class="lbl">Posts to</span>
+        <div class="tiles">
+          <span class="tile" title="Instagram Reels"><img src="assets/icons/instagram.svg" alt="Instagram Reels" width="21" height="21"></span>
+          <span class="tile" title="YouTube Shorts"><img src="assets/icons/youtube.svg" alt="YouTube Shorts" width="21" height="21"></span>
+          <span class="tile" title="TikTok"><img src="assets/icons/tiktok.svg" alt="TikTok" width="21" height="21"></span>
+          <span class="tile" title="X"><img src="assets/icons/x.svg" alt="X" width="21" height="21"></span>
+          <span class="tile" title="Facebook"><img src="assets/icons/facebook.svg" alt="Facebook" width="21" height="21"></span>
+          <span class="tile" title="Threads"><img src="assets/icons/threads.svg" alt="Threads" width="21" height="21"></span>
+          <span class="tile" title="Pinterest"><img src="assets/icons/pinterest.svg" alt="Pinterest" width="21" height="21"></span>
+        </div>
+      </div>
+      <a class="gh-stars" href="https://github.com/agnsha/cliprione"><img src="assets/icons/github.svg" alt="" width="18" height="18"><span id="gh-stars">Open source on GitHub</span></a>
+    </div>
+  </section>
+
+  <!-- ============ HOW IT WORKS: four chapters, pinned while you scroll on wide screens ============ -->
+  <section class="chapters" id="how" aria-labelledby="how-h">
+    <h2 class="sr-only" id="how-h">How Cliprione makes a reel, in four steps</h2>
+    <div class="chapters__track">
+      <div class="chapters__pin">
+        <div class="wrap ch-list">
+          <article class="ch is-on" data-i="0">
+            <div class="ch__copy">
+              <h3 class="display ch__word">Paste</h3>
+              <p class="ch__sub">Drop a <b>Twitch, Kick or YouTube</b> link in Studio</p>
+              <p class="ch__p">Cliprione downloads just the moment, not the whole stream, and gets to work on it.</p>
             </div>
-            <div class="ui-win__body">
-              <nav class="ui-win__side" aria-hidden="true">
-                <span class="ui-win__nav is-on">Today<em>9</em></span>
-                <span class="ui-win__nav">Queued<em>3</em></span>
-                <span class="ui-win__nav">Posted<em>5</em></span>
-                <span class="ui-win__nav">Drafts</span>
-                <span class="ui-win__label">Styles</span>
-                <span class="ui-win__nav"><span class="ui-win__hash">#</span>Clip</span>
-                <span class="ui-win__nav"><span class="ui-win__hash">#</span>Story</span>
-              </nav>
-              <div class="ui-win__main">
-                <div class="ui-win__cols" aria-hidden="true"><span>Reel</span><span>Style</span><span>Check</span><span>Length</span></div>
-                <ul class="ui-win__rows">
-                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1">RC</span><span class="ui-win__who">Rooftop chase</span><span class="ui-win__sub">Stream clip · Twitch</span><span class="ui-win__st is-done" data-st>Passed</span><span class="ui-win__age">0:31</span></li>
-                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="3">CO</span><span class="ui-win__who">$40 couch</span><span class="ui-win__sub">Story · voice and captions</span><span class="ui-win__st" data-st>Queued</span><span class="ui-win__age">0:28</span></li>
-                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="4">AP</span><span class="ui-win__who">3 apps I delete</span><span class="ui-win__sub">List · five items</span><span class="ui-win__st" data-st>Queued</span><span class="ui-win__age">0:34</span></li>
-                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="2">CL</span><span class="ui-win__who">Last-second clutch</span><span class="ui-win__sub">Stream clip · Kick</span><span class="ui-win__st is-you" data-st>Fix silence</span><span class="ui-win__age">0:42</span></li>
-                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="5">CD</span><span class="ui-win__who">Cats vs dogs</span><span class="ui-win__sub">Versus · three rounds</span><span class="ui-win__st is-done" data-st>Passed</span><span class="ui-win__age">0:26</span></li>
-                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="3">SV</span><span class="ui-win__who">Saver vs spender</span><span class="ui-win__sub">Stickman · two figures</span><span class="ui-win__st is-done" data-st>Passed</span><span class="ui-win__age">0:38</span></li>
-                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1">BG</span><span class="ui-win__who">Boss fight rage</span><span class="ui-win__sub">Stream clip · YouTube</span><span class="ui-win__st" data-st>Queued</span><span class="ui-win__age">0:29</span></li>
-                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="4">MB</span><span class="ui-win__who">Myth: 8 glasses a day</span><span class="ui-win__sub">Myth busted</span><span class="ui-win__st is-done" data-st>Passed</span><span class="ui-win__age">0:24</span></li>
-                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="2">PX</span><span class="ui-win__who">The shortcut</span><span class="ui-win__sub">16-bit game · narrated</span><span class="ui-win__st is-done" data-st>Passed</span><span class="ui-win__age">0:33</span></li>
-                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="5">QZ</span><span class="ui-win__who">Guess the ending</span><span class="ui-win__sub">Quiz · four options</span><span class="ui-win__st is-done" data-st>Passed</span><span class="ui-win__age">0:30</span></li>
-                </ul>
+            <div class="widget">
+              <div class="widget__bar"><span class="n">01</span><span class="lbl">Link<i>///</i></span><span class="lbl">VOD → 0:31</span></div>
+              <div class="widget__body">
+                <div class="mini-in">
+                  <div class="mini-field"><img src="assets/icons/twitch.svg" alt="" width="18" height="18"><span>https://www.twitch.tv/rooftop_rae/clip/GapJump</span></div>
+                  <ul class="log">
+                    <li style="--i:0"><svg viewBox="0 0 18 18" aria-hidden="true"><use href="#ck"/></svg>Link read: a Twitch clip</li>
+                    <li style="--i:1"><svg viewBox="0 0 18 18" aria-hidden="true"><use href="#ck"/></svg>Moment downloaded <span class="mono muted">0:31</span></li>
+                    <li style="--i:2"><span class="spin" aria-hidden="true"></span>Finding the webcam…</li>
+                  </ul>
+                  <div class="bar"><i></i></div>
+                </div>
               </div>
             </div>
-          </div>
-        </div>
-        <div class="app__pane app__pane--open" data-ui-loop>
-          <div class="report">
-            <div class="ui ui-panel ui-checks" data-ui="checklist">
-              <div class="ui-checks__head">
-                <div class="ui-title">check_reel · couch-story.mp4</div>
-                <span class="ui-spacer"></span>
-                <div class="ui-meta" data-checks-count>6 of 6</div>
+          </article>
+          <article class="ch" data-i="1">
+            <div class="ch__copy">
+              <h3 class="display ch__word">Reframe</h3>
+              <p class="ch__sub">Webcam on top, gameplay below, <b>9:16</b></p>
+              <p class="ch__p">It finds the webcam in the frame and builds the vertical split for you.</p>
+            </div>
+            <div class="widget">
+              <div class="widget__bar"><span class="n">02</span><span class="lbl">Reframe<i>///</i></span><span class="lbl">16:9 → 9:16</span></div>
+              <div class="widget__body">
+                <div class="reframe">
+                  <div class="reframe__src"><svg viewBox="0 0 160 90" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#game" width="160" height="90"/><svg x="6" y="50" width="40" height="30" viewBox="0 0 48 36"><use href="#cam" width="48" height="36"/></svg></svg><span class="reframe__box"></span></div>
+                  <span class="reframe__arrow" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg></span>
+                  <div class="clip" aria-hidden="true">
+                    <div class="clip__cam"><svg viewBox="2 2 44 31" preserveAspectRatio="xMidYMid slice"><use href="#cam" width="48" height="36"/></svg></div>
+                    <div class="clip__game"><svg viewBox="52 0 52 90" preserveAspectRatio="xMidYMid slice"><use href="#game" width="160" height="90"/></svg></div>
+                  </div>
+                  <p class="reframe__note"><span class="chip chip--on">Webcam found</span><span class="chip">Gameplay below</span><span class="chip">9:16</span></p>
+                </div>
               </div>
-              <div class="ui-checks__bar"><i data-checks-bar style="--k:1"></i></div>
-              <ul class="ui-checks__list">
-                <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Length 28 s, inside 20 to 45 s</span></li>
-                <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Voice starts at 0.0 s</span></li>
-                <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Longest silence 0.4 s</span></li>
-                <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Loudness -14.3 LUFS</span></li>
-                <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Movement on frame 0</span></li>
-                <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">No still picture over 3 s</span></li>
-              </ul>
             </div>
-            <div class="report__sheet">
-              <p>Contact sheet</p>
-              <ul>
-                <li><img src="img/sheet-0.4.jpg" alt="" width="180" height="320" loading="lazy" data-source="client" data-subject="frame of a Cliprione story reel"></li>
-                <li><img src="img/sheet-1.2.jpg" alt="" width="180" height="320" loading="lazy" data-source="client" data-subject="frame of a Cliprione story reel"></li>
-                <li><img src="img/sheet-2.0.jpg" alt="" width="180" height="320" loading="lazy" data-source="client" data-subject="frame of a Cliprione story reel"></li>
-                <li><img src="img/sheet-2.8.jpg" alt="" width="180" height="320" loading="lazy" data-source="client" data-subject="frame of a Cliprione story reel"></li>
-                <li><img src="img/sheet-3.6.jpg" alt="" width="180" height="320" loading="lazy" data-source="client" data-subject="frame of a Cliprione story reel"></li>
-                <li><img src="img/sheet-4.4.jpg" alt="" width="180" height="320" loading="lazy" data-source="client" data-subject="frame of a Cliprione story reel"></li>
-              </ul>
+          </article>
+          <article class="ch" data-i="2">
+            <div class="ch__copy">
+              <h3 class="display ch__word">Caption</h3>
+              <p class="ch__sub">Word by word, with a <b>hook</b> on screen</p>
+              <p class="ch__p">The hook is 2 to 7 words; leave it empty and your AI app writes one. The streamer is credited on every clip.</p>
             </div>
+            <div class="widget">
+              <div class="widget__bar"><span class="n">03</span><span class="lbl">Caption<i>///</i></span><span class="lbl">Word by word</span></div>
+              <div class="widget__body">
+                <div class="capdemo">
+                  <div class="clip" aria-hidden="true">
+                    <div class="clip__cam"><svg viewBox="2 2 44 31" preserveAspectRatio="xMidYMid slice"><use href="#cam" width="48" height="36"/></svg></div>
+                    <div class="clip__game"><svg viewBox="52 0 52 90" preserveAspectRatio="xMidYMid slice"><use href="#game" width="160" height="90"/></svg></div>
+                    <p class="clip__hook"><span>He jumped the gap?!</span></p>
+                    <p class="cap" data-words="no way he makes that jump"></p>
+                    <span class="clip__credit">@rooftop_rae on Twitch</span>
+                  </div>
+                  <div class="capdemo__side">
+                    <span class="lbl">Voices for reels you write</span>
+                    <div class="chips"><span class="chip">Edge voices</span><span class="chip">Kokoro, free on your PC</span><span class="chip">ElevenLabs, your key</span></div>
+                    <p>Cliprione ships no music or sound effects. Point it at your own folders and it sorts them by kind.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+          <article class="ch" data-i="3">
+            <div class="ch__copy">
+              <h3 class="display ch__word">Post</h3>
+              <p class="ch__sub">Checked by <b>check_reel</b>, then posted</p>
+              <p class="ch__p">Six checks on every render, with the fix when one fails. Then it posts inside the daily limits you set.</p>
+            </div>
+            <div class="widget">
+              <div class="widget__bar"><span class="n">04</span><span class="lbl">Check<i>///</i></span><span class="lbl">6 of 6 pass</span></div>
+              <div class="widget__body">
+                <div class="checks">
+                  <div class="checks__head"><span>check_reel · gap-jump.mp4</span><b>Pass</b></div>
+                  <ul>
+                    <li style="--i:0"><svg viewBox="0 0 18 18" aria-hidden="true"><use href="#ck"/></svg>Length inside 20 to 45 s<span>31 s</span></li>
+                    <li style="--i:1"><svg viewBox="0 0 18 18" aria-hidden="true"><use href="#ck"/></svg>Voice starts at once<span>0.0 s</span></li>
+                    <li style="--i:2"><svg viewBox="0 0 18 18" aria-hidden="true"><use href="#ck"/></svg>No silence over 1 s<span>0.4 s</span></li>
+                    <li style="--i:3"><svg viewBox="0 0 18 18" aria-hidden="true"><use href="#ck"/></svg>Loudness near -14 LUFS<span>-14.2</span></li>
+                    <li style="--i:4"><svg viewBox="0 0 18 18" aria-hidden="true"><use href="#ck"/></svg>Movement on frame 0<span>yes</span></li>
+                    <li style="--i:5"><svg viewBox="0 0 18 18" aria-hidden="true"><use href="#ck"/></svg>No still picture over 3 s<span>1.1 s</span></li>
+                  </ul>
+                  <div class="post-row">
+                    <span class="tile"><img src="assets/icons/instagram.svg" alt="Instagram" width="19" height="19"></span>
+                    <span class="tile"><img src="assets/icons/youtube.svg" alt="YouTube Shorts" width="19" height="19"></span>
+                    <span class="tile"><img src="assets/icons/tiktok.svg" alt="TikTok" width="19" height="19"></span>
+                    <span class="tile"><img src="assets/icons/x.svg" alt="X" width="19" height="19"></span>
+                    <p>Queued, inside your daily limits</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+        <div class="wrap hud">
+          <span class="hud__count" id="hud-count"><b>01</b> / 04</span>
+          <div class="hud__steps" role="group" aria-label="Jump to a step">
+            <button type="button" data-go="0" aria-current="step">01 Paste</button>
+            <button type="button" data-go="1">02 Reframe</button>
+            <button type="button" data-go="2">03 Caption</button>
+            <button type="button" data-go="3">04 Post</button>
           </div>
+          <span class="hud__bar" aria-hidden="true"><i id="hud-bar"></i></span>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="section" id="how" style="--h: 2; --hm: 2" data-moment="pinned-chapters" aria-labelledby="how-h">
-    <div class="wrap mo-pc__grid">
-      <div class="mo-pc__text">
-        <h2 id="how-h">From a stream link <span class="muted">to a posted reel</span></h2>
-        <ol class="mo-pc__steps">
-          <li class="mo-pc__step">
-            <h3>Paste a stream link</h3>
-            <p>Twitch, Kick or YouTube. Cliprione downloads the moment, finds the webcam and writes the captions and the hook.</p>
-            <figure class="mo-pc__visual"><img src="img/studio.webp" srcset="img/studio-800.webp 800w, img/studio.webp 1360w" sizes="(min-width: 1024px) 45vw, 100vw" alt="The Studio page: a field for the stream link, a field for the hook and the Make clip reel button" width="1360" height="860" loading="lazy" data-source="client" data-subject="Cliprione Studio screen"></figure>
-          </li>
-          <li class="mo-pc__step">
-            <h3>Pick one of 44 styles</h3>
-            <p>Story, list, versus, myth-flip, chat, stickman, pixel, PS2 cutscene and more, each with a preview that plays.</p>
-            <figure class="mo-pc__visual"><img src="img/styles-dark.webp" srcset="img/styles-dark-800.webp 800w, img/styles-dark.webp 1360w" sizes="(min-width: 1024px) 45vw, 100vw" alt="The Styles page in dark mode: the style mix and a row of text-led reel previews" width="1360" height="860" loading="lazy" data-source="client" data-subject="Cliprione Styles screen"></figure>
-          </li>
-          <li class="mo-pc__step">
-            <h3>Post from Cliprione&#8217;s own browser</h3>
-            <p>Each account gets its own browser window. You sign in once, and posts stay inside the daily limits you set.</p>
-            <figure class="mo-pc__visual"><img src="img/today.webp" srcset="img/today-800.webp 800w, img/today.webp 1360w" sizes="(min-width: 1024px) 45vw, 100vw" alt="The Today page: a five-step setup card and the day's posts" width="1360" height="860" loading="lazy" data-source="client" data-subject="Cliprione Today screen"></figure>
-          </li>
-        </ol>
-        <p><a class="link" href="#styles">See the styles</a></p>
+  <!-- ============ BAND ============ -->
+  <section class="band" aria-label="What goes into a Cliprione reel">
+    <div aria-hidden="true">
+      <div class="band__row"><span>Paste <i>·</i> Reframe <i>·</i> Caption <i>·</i> Check <i>·</i> Post <i>·</i></span><span>Paste <i>·</i> Reframe <i>·</i> Caption <i>·</i> Check <i>·</i> Post <i>·</i></span></div>
+      <div class="band__row band__row--out"><span>Webcam over gameplay · Word by word · Streamer credited ·</span><span>Webcam over gameplay · Word by word · Streamer credited ·</span></div>
+    </div>
+    <div class="ruler">
+      <div class="ruler__ticks" aria-hidden="true"><span>0:00</span><span>0:05</span><span>0:10</span><span>0:15</span><span>0:20</span><span>0:25</span><span>0:31</span></div>
+      <div class="ruler__track" role="img" aria-label="A 31-second reel: the hook opens it, word-by-word captions run through it and the streamer credit closes it.">
+        <span class="seg seg--hook">Hook</span><span class="seg seg--cap">Captions, word by word</span><span class="seg seg--credit">Credit</span><span class="ruler__head"></span>
       </div>
-      <div class="mo-pc__visuals frame"></div>
+      <div class="ruler__legend"><span class="lbl">Voice at<i>///</i>0.0 s</span><span class="lbl">Silence<i>///</i>under 1 s</span><span class="lbl">Loudness<i>///</i>-14 LUFS</span></div>
     </div>
   </section>
 
-  <section class="section" id="styles" aria-labelledby="styles-h">
+  <!-- ============ FEATURES (BENTO) ============ -->
+  <section class="section" id="features" aria-labelledby="features-h">
     <div class="wrap">
-      <div class="section-head">
-        <h2 id="styles-h">44 reel styles to start from. <span class="muted">Open one to watch the reel it renders.</span></h2>
+      <div class="head">
+        <h2 class="display h2" id="features-h">Everything between <span class="dim">the stream and the post</span></h2>
+        <p class="lede">One Windows app does the download, the edit, the check and the upload. Your AI app can drive all of it.</p>
       </div>
-      <div class="grid reels">
-        <a class="reel-card span-2" href="reels/story.mp4"><span class="reel"><img src="reels/story.jpg" alt="A Story reel: a headline about a $40 couch over a warm background" width="360" height="640" loading="lazy" data-source="client" data-subject="Cliprione Story style preview"></span><span class="t-card">Story</span></a>
-        <a class="reel-card span-2" href="reels/list.mp4"><span class="reel"><img src="reels/list.jpg" alt="A List reel: item one of three apps to delete on a new phone" width="360" height="640" loading="lazy" data-source="client" data-subject="Cliprione List style preview"></span><span class="t-card">List</span></a>
-        <a class="reel-card span-2" href="reels/versus.mp4"><span class="reel"><img src="reels/versus.jpg" alt="A Versus reel: cats against dogs on a red and blue split" width="360" height="640" loading="lazy" data-source="client" data-subject="Cliprione Versus style preview"></span><span class="t-card">Versus</span></a>
-        <a class="reel-card span-2" href="reels/stickman.mp4"><span class="reel"><img src="reels/stickman.jpg" alt="A Stickman reel: a saver and a spender drawn on notebook paper" width="360" height="640" loading="lazy" data-source="client" data-subject="Cliprione Stickman style preview"></span><span class="t-card">Stickman</span></a>
-        <a class="reel-card span-2" href="reels/ps2.mp4"><span class="reel"><img src="reels/ps2.jpg" alt="A PS2 cutscene reel: low-poly characters in a foggy set" width="360" height="640" loading="lazy" data-source="client" data-subject="Cliprione PS2 cutscene style preview"></span><span class="t-card">PS2 cutscene</span></a>
-        <a class="reel-card span-2" href="reels/pixel.mp4"><span class="reel"><img src="reels/pixel.jpg" alt="A 16-bit game reel: a pixel hero and an RPG text box" width="360" height="640" loading="lazy" data-source="client" data-subject="Cliprione 16-bit game style preview"></span><span class="t-card">16-bit game</span></a>
-      </div>
-    </div>
-  </section>
+      <div class="bento">
+        <article class="cell c-styles">
+          <div class="c-styles__copy">
+            <span class="lbl">Styles<i>///</i>44</span>
+            <h3>44 reel styles, each with a preview that plays</h3>
+            <p>Stream clips are one style. For everything else, pick a structure and Cliprione lays out the beats; you or the AI fill the lines.</p>
+            <div class="pills" role="group" aria-label="Preview a style">
+              <button class="pill" type="button" aria-pressed="true" data-style="story">Story</button>
+              <button class="pill" type="button" aria-pressed="false" data-style="list">List</button>
+              <button class="pill" type="button" aria-pressed="false" data-style="versus">Versus</button>
+              <button class="pill" type="button" aria-pressed="false" data-style="stickman">Stickman</button>
+              <button class="pill" type="button" aria-pressed="false" data-style="ps2">PS2 cutscene</button>
+              <button class="pill" type="button" aria-pressed="false" data-style="pixel">16-bit game</button>
+            </div>
+            <p class="style-desc" id="style-desc" aria-live="polite"><b>Story.</b> A voiced story with a twist, captions over a warm ground.</p>
+          </div>
+          <div class="phone" id="phone"><video id="style-video" src="reels/story.mp4" poster="reels/story.jpg" muted loop playsinline preload="none" aria-label="Preview of the Story style, rendered by Cliprione" width="360" height="640"></video></div>
+        </article>
 
-  <section class="section" id="post" aria-labelledby="post-h">
-    <div class="wrap">
-      <div class="grid grid--top">
-        <div class="span-5 stack-5">
-          <h2 id="post-h">Cliprione posts <span class="muted">to seven platforms</span></h2>
-          <p class="t-lead">Instagram, YouTube Shorts, TikTok, X, Facebook, Threads and Pinterest, each from Cliprione's own browser profile. Your everyday Chrome is never touched.</p>
-          <ul class="rows">
-            <li><span class="rows__name">Daily limits per account, set by you</span></li>
-            <li><span class="rows__name">Streamers credited on every clip</span></li>
-            <li><span class="rows__name">Reposts only with credit or a paid campaign</span></li>
+        <article class="cell c-reframe">
+          <span class="lbl">Reframe<i>///</i>9:16</span>
+          <h3>Webcam on top, gameplay below</h3>
+          <p>Cliprione finds the webcam in the frame and builds the split for you.</p>
+          <div class="cell__art mini-reframe" aria-hidden="true">
+            <div class="reframe__src"><svg viewBox="0 0 160 90" preserveAspectRatio="xMidYMid slice"><use href="#game" width="160" height="90"/><svg x="6" y="50" width="40" height="30" viewBox="0 0 48 36"><use href="#cam" width="48" height="36"/></svg></svg></div>
+            <svg class="to" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+            <div class="clip"><div class="clip__cam"><svg viewBox="2 2 44 31" preserveAspectRatio="xMidYMid slice"><use href="#cam" width="48" height="36"/></svg></div><div class="clip__game"><svg viewBox="52 0 52 90" preserveAspectRatio="xMidYMid slice"><use href="#game" width="160" height="90"/></svg></div></div>
+          </div>
+        </article>
+
+        <article class="cell c-caps">
+          <span class="lbl">Captions<i>///</i>word by word</span>
+          <h3>Captions that light up</h3>
+          <p>Bold captions, one word at a time, a hook on screen and the streamer credited.</p>
+          <div class="cell__art"><div class="mini-cap" aria-hidden="true"><p class="cap" data-words="chat called it first"></p></div></div>
+        </article>
+
+        <article class="cell c-post">
+          <span class="lbl">Posting<i>///</i>7 platforms</span>
+          <h3>Posts inside your limits</h3>
+          <p>Each account gets its own browser profile, so your everyday Chrome is never touched.</p>
+          <div class="cell__art icons-grid">
+            <span class="tile"><img src="assets/icons/instagram.svg" alt="Instagram" width="24" height="24" loading="lazy"></span>
+            <span class="tile"><img src="assets/icons/youtube.svg" alt="YouTube Shorts" width="24" height="24" loading="lazy"></span>
+            <span class="tile"><img src="assets/icons/tiktok.svg" alt="TikTok" width="24" height="24" loading="lazy"></span>
+            <span class="tile"><img src="assets/icons/x.svg" alt="X" width="24" height="24" loading="lazy"></span>
+            <span class="tile"><img src="assets/icons/facebook.svg" alt="Facebook" width="24" height="24" loading="lazy"></span>
+            <span class="tile"><img src="assets/icons/threads.svg" alt="Threads" width="24" height="24" loading="lazy"></span>
+            <span class="tile"><img src="assets/icons/pinterest.svg" alt="Pinterest" width="24" height="24" loading="lazy"></span>
+          </div>
+        </article>
+
+        <article class="cell c-auto">
+          <span class="lbl">Autopilot<i>///</i>110+ tools</span>
+          <h3>Runs on a schedule</h3>
+          <p>Your AI app plans each run from your brief and the trends, then makes, checks and posts.</p>
+          <div class="cell__art">
+            <div class="runs"><span class="run"><i></i>10:00</span><span class="run run--next"><i></i>15:00 next</span><span class="run"><i></i>20:00</span></div>
+            <div class="ai-row">
+              <span class="tile" title="Claude Code"><img src="assets/icons/claude-code.svg" alt="Claude Code" width="19" height="19" loading="lazy"></span>
+              <span class="tile" title="Codex"><img src="assets/icons/openai.svg" alt="Codex" width="19" height="19" loading="lazy"></span>
+              <span class="tile" title="Cursor"><img src="assets/icons/cursor.svg" alt="Cursor" width="19" height="19" loading="lazy"></span>
+              <span class="tile" title="Gemini CLI"><img src="assets/icons/gemini.svg" alt="Gemini CLI" width="19" height="19" loading="lazy"></span>
+              <span class="tile" title="OpenCode"><img src="assets/icons/opencode-icon.svg" alt="OpenCode" width="19" height="19" loading="lazy"></span>
+              <span class="tile" title="Copilot CLI"><img src="assets/icons/github-copilot.svg" alt="Copilot CLI" width="19" height="19" loading="lazy"></span>
+            </div>
+          </div>
+        </article>
+
+        <article class="cell c-find">
+          <span class="lbl">Discover<i>///</i>daily</span>
+          <h3>Find what to clip</h3>
+          <ul class="cell__art find-list">
+            <li>Viral Shorts in your niche<b>Daily</b></li>
+            <li>Paid campaigns: Content Rewards, Whop<b>Campaigns</b></li>
+            <li>Reference videos, measured for pace<b>Reference</b></li>
           </ul>
-          <p><a class="link" href="#faq">Read the fair-use rules</a></p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ LIBRARY ============ -->
+  <section class="section" id="library" aria-labelledby="library-h" style="padding-top:0">
+    <div class="wrap">
+      <div class="lib-head">
+        <div class="head">
+          <h2 class="display h2" id="library-h">All your reels. <span class="dim">One library.</span></h2>
+          <p class="lede">Every render lands in the Library with its check result. Filter by kind or by where it stands.</p>
         </div>
-        <div class="frame frame--split span-6 start-7" data-visual>
-          <div class="dg" data-diagram><script type="application/json">{"layout": "bowtie", "alt": "Clips come in from Twitch, Kick and YouTube; Cliprione makes the reel and posts it to Instagram, YouTube Shorts, TikTok, X, Facebook, Threads and Pinterest.", "sources": [{"label": "Twitch", "icon": "twitch", "sub": "Clip"}, {"label": "Kick", "icon": "si:kick", "sub": "Clip"}, {"label": "YouTube", "icon": "youtube", "sub": "VOD"}], "core": {"label": "Cliprione", "icon": "ui:scissors"}, "targets": [{"label": "Instagram", "icon": "instagram"}, {"label": "YouTube Shorts", "icon": "youtube"}, {"label": "TikTok", "icon": "tiktok"}, {"label": "X", "icon": "x"}, {"label": "Facebook", "icon": "facebook"}, {"label": "Threads", "icon": "threads"}, {"label": "Pinterest", "icon": "pinterest"}]}</script></div>
+        <div class="filters" role="group" aria-label="Filter the library">
+          <button class="pill" type="button" aria-pressed="true" data-f="all">All</button>
+          <button class="pill" type="button" aria-pressed="false" data-f="clip">Stream clips</button>
+          <button class="pill" type="button" aria-pressed="false" data-f="written">Written</button>
+          <button class="pill" type="button" aria-pressed="false" data-f="queued">Queued</button>
+          <button class="pill" type="button" aria-pressed="false" data-f="posted">Posted</button>
+        </div>
+      </div>
+      <div class="lib" id="lib">
+        <article class="card" data-kind="clip" data-status="posted">
+          <div class="card__thumb"><div class="clip" aria-hidden="true"><div class="clip__cam"><svg viewBox="2 2 44 31" preserveAspectRatio="xMidYMid slice"><use href="#cam" width="48" height="36"/></svg></div><div class="clip__game"><svg viewBox="52 0 52 90" preserveAspectRatio="xMidYMid slice"><use href="#game" width="160" height="90"/></svg></div></div><span class="st st--posted"><i></i>Posted</span><span class="card__len">0:31</span></div>
+          <p class="card__t">Rooftop chase</p><p class="card__m">Stream clip · Twitch · Just now</p>
+        </article>
+        <article class="card" data-kind="written" data-status="queued">
+          <div class="card__thumb"><img src="reels/story.jpg" alt="" width="360" height="640" loading="lazy"><span class="st st--queued"><i></i>Queued</span><span class="card__len">0:28</span></div>
+          <p class="card__t">$40 couch</p><p class="card__m">Story · 1 hour ago</p>
+        </article>
+        <article class="card" data-kind="clip" data-status="fix">
+          <div class="card__thumb"><div class="clip" aria-hidden="true"><div class="clip__cam"><svg viewBox="4 1 40 28.4" preserveAspectRatio="xMidYMid slice"><use href="#cam" width="48" height="36"/></svg></div><div class="clip__game"><svg viewBox="98 0 52 90" preserveAspectRatio="xMidYMid slice"><use href="#game" width="160" height="90"/></svg></div></div><span class="st st--fix"><i></i>Fix silence</span><span class="card__len">0:42</span></div>
+          <p class="card__t">Last-second clutch</p><p class="card__m">Stream clip · Kick · 2 hours ago</p>
+        </article>
+        <article class="card" data-kind="written" data-status="posted">
+          <div class="card__thumb"><img src="reels/versus.jpg" alt="" width="360" height="640" loading="lazy"><span class="st st--posted"><i></i>Posted</span><span class="card__len">0:26</span></div>
+          <p class="card__t">Cats vs dogs</p><p class="card__m">Versus · Yesterday</p>
+        </article>
+        <article class="card" data-kind="written" data-status="queued">
+          <div class="card__thumb"><img src="reels/list.jpg" alt="" width="360" height="640" loading="lazy"><span class="st st--queued"><i></i>Queued</span><span class="card__len">0:34</span></div>
+          <p class="card__t">3 apps I delete</p><p class="card__m">List · Yesterday</p>
+        </article>
+        <article class="card" data-kind="clip" data-status="passed">
+          <div class="card__thumb"><div class="clip" aria-hidden="true"><div class="clip__cam"><svg viewBox="1 3 46 32.6" preserveAspectRatio="xMidYMid slice"><use href="#cam" width="48" height="36"/></svg></div><div class="clip__game"><svg viewBox="20 0 52 90" preserveAspectRatio="xMidYMid slice"><use href="#game" width="160" height="90"/></svg></div></div><span class="st st--passed"><i></i>Passed</span><span class="card__len">0:29</span></div>
+          <p class="card__t">Chat called it</p><p class="card__m">Stream clip · YouTube · 2 days ago</p>
+        </article>
+        <article class="card" data-kind="written" data-status="posted">
+          <div class="card__thumb"><img src="reels/stickman.jpg" alt="" width="360" height="640" loading="lazy"><span class="st st--posted"><i></i>Posted</span><span class="card__len">0:38</span></div>
+          <p class="card__t">Saver vs spender</p><p class="card__m">Stickman · 3 days ago</p>
+        </article>
+        <article class="card" data-kind="written" data-status="posted">
+          <div class="card__thumb"><img src="reels/ps2.jpg" alt="" width="360" height="640" loading="lazy"><span class="st st--posted"><i></i>Posted</span><span class="card__len">0:33</span></div>
+          <p class="card__t">The last job</p><p class="card__m">PS2 cutscene · Last week</p>
+        </article>
+      </div>
+      <p class="sr-only" id="lib-count" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <!-- ============ BEFORE / AFTER ============ -->
+  <section class="section" id="compare" aria-labelledby="compare-h" style="padding-top:0">
+    <div class="wrap">
+      <div class="head head--center">
+        <h2 class="display h2" id="compare-h">Same reel. <span class="dim">Far fewer steps.</span></h2>
+        <p class="lede">The usual clipping routine against the Cliprione one.</p>
+      </div>
+      <div class="vs">
+        <div class="vs__side">
+          <div class="vs__top"><h3>By hand</h3><span class="tag">4 apps, 7 steps</span></div>
+          <div class="scrub" aria-hidden="true"><em style="left:6%;width:9%"></em><em style="left:31%;width:6%"></em><em style="left:58%;width:12%"></em><i style="left:64%"></i></div>
+          <ol class="todo">
+            <li>Scrub a long VOD to find the moment</li>
+            <li>Download it and trim it in an editor</li>
+            <li>Crop the webcam and stack it over the gameplay</li>
+            <li>Type the captions, line by line</li>
+            <li>Write a hook and set it on screen</li>
+            <li>Export 9:16 and check the sound</li>
+            <li>Upload it to each app, one by one</li>
+          </ol>
+        </div>
+        <div class="vs__side vs__side--good">
+          <div class="vs__top"><h3>With Cliprione</h3><span class="tag">1 app, 3 steps</span></div>
+          <div class="oneclick" aria-hidden="true"><img src="assets/icons/twitch.svg" alt="" width="18" height="18"><span>twitch.tv/rooftop_rae/clip/GapJump</span><b>Make clip reel</b></div>
+          <ol class="todo">
+            <li>Paste the stream link</li>
+            <li>Pick a style, or keep the clip layout</li>
+            <li>Approve the checked reel, and it posts inside your limits</li>
+          </ol>
+          <div class="vs__out">
+            <span class="chip chip--ok"><svg viewBox="0 0 18 18" aria-hidden="true"><use href="#ck"/></svg>check_reel 6/6</span>
+            <span class="vs__to">Posted to</span>
+            <span class="tiles"><span class="tile"><img src="assets/icons/instagram.svg" alt="Instagram" width="19" height="19" loading="lazy"></span><span class="tile"><img src="assets/icons/youtube.svg" alt="YouTube Shorts" width="19" height="19" loading="lazy"></span><span class="tile"><img src="assets/icons/tiktok.svg" alt="TikTok" width="19" height="19" loading="lazy"></span><span class="tile"><img src="assets/icons/x.svg" alt="X" width="19" height="19" loading="lazy"></span></span>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="section ground-inverse" id="autopilot" style="--hm: 2" aria-labelledby="autopilot-h">
+  <!-- ============ WHY + FIGURES ============ -->
+  <section class="section" id="why" aria-labelledby="why-h" style="padding-top:0">
     <div class="wrap">
-      <div class="grid grid--top">
-        <h2 id="autopilot-h" class="span-5">Autopilot runs <span class="muted">through your AI app</span></h2>
-        <div class="span-6 start-7 stack-4">
-          <p>Pick the runs per day. Your AI app plans each run from your brief, today's trends and the results so far, then makes, checks and posts over 110+ MCP tools.</p>
-          <div class="ic-chip-row">
-            <span class="ic-chip"><img width="20" height="20" loading="lazy" class="ic" data-icon="claude-code" src="assets/icons/claude-code.svg" alt="">Claude Code</span>
-            <span class="ic-chip"><img width="20" height="20" loading="lazy" class="ic" data-icon="openai" src="assets/icons/openai.svg" alt="">Codex</span>
-            <span class="ic-chip"><img width="20" height="20" loading="lazy" class="ic" data-icon="cursor" src="assets/icons/cursor.svg" alt="">Cursor</span>
-            <span class="ic-chip"><img width="20" height="20" loading="lazy" class="ic" data-icon="gemini" src="assets/icons/gemini.svg" alt="">Gemini CLI</span>
-            <span class="ic-chip"><img width="20" height="20" loading="lazy" class="ic" data-icon="logos:opencode-icon" src="assets/icons/opencode-icon.svg" alt="">OpenCode</span>
-            <span class="ic-chip"><img width="20" height="20" loading="lazy" class="ic" data-icon="github-copilot" src="assets/icons/github-copilot.svg" alt="">Copilot CLI</span>
-          </div>
-        </div>
+      <div class="head">
+        <h2 class="display h2" id="why-h">Made to run <span class="dim">every day</span></h2>
       </div>
-      <div class="shot-frame frame"><img src="img/autopilot.webp" srcset="img/autopilot-800.webp 800w, img/autopilot.webp 1360w" sizes="(min-width: 1440px) 1344px, 100vw" alt="The Autopilot page: three run times a day, the AI app that runs them and today's timeline" width="1360" height="860" loading="lazy" data-source="client" data-subject="Cliprione Autopilot screen"></div>
-      <div class="grid names">
-        <div class="span-3"><p class="t-card">Plans each run</p><p class="muted">From your brief and the trends</p></div>
-        <div class="span-3"><p class="t-card">Makes and checks</p><p class="muted">Every reel through check_reel</p></div>
-        <div class="span-3"><p class="t-card">Posts and engages</p><p class="muted">Inside the limits you set</p></div>
-        <div class="span-3"><p class="t-card">Learns from ratings</p><p class="muted">And each post's 24-hour numbers</p></div>
+      <div class="why">
+        <div><h3>Runs on<br>your PC</h3><p>The engine listens on 127.0.0.1 only, with a one-time token. API keys are encrypted with Windows DPAPI.</p></div>
+        <div><h3>Checked<br>before it posts</h3><p>check_reel measures length, voice, silence, loudness and movement, and tells you the fix.</p></div>
+        <div><h3>Your limits,<br>your accounts</h3><p>Daily limits per account, set by you. Each account posts from its own browser profile.</p></div>
+        <div><h3>Free and<br>open source</h3><p>MIT licence. Read every line, run it from source or grab the installer.</p></div>
+      </div>
+      <div class="figs">
+        <div class="fig"><b>44</b><span class="lbl">Reel styles</span></div>
+        <div class="fig"><b>7</b><span class="lbl">Platforms it posts to</span></div>
+        <div class="fig"><b>110<em>+</em></b><span class="lbl">MCP tools for your AI app</span></div>
+        <div class="fig"><b><em>$</em>0</b><span class="lbl">To download and use</span></div>
       </div>
     </div>
   </section>
 
-  <section class="section" id="free" aria-labelledby="free-h">
+  <!-- ============ PRICING ============ -->
+  <section class="section" id="pricing" aria-labelledby="pricing-h" style="padding-top:0">
     <div class="wrap">
-      <div class="grid grid--top">
-        <div class="span-5 stack-5">
-          <h2 id="free-h">Free and open source. <span class="muted">MIT licence, on your own PC.</span></h2>
-          <p>The engine listens on 127.0.0.1 only, with a one-time token, and API keys are encrypted with Windows DPAPI.</p>
-          <p><a class="link" href="https://github.com/agnsha/cliprione">Read the source on GitHub</a></p>
-          <div class="ui ui-panel ui-code src-run" data-ui="code" data-ui-still role="img" aria-label="The four commands that run Cliprione from source: git clone, cd, npm install and npm start">
-            <div class="ui-code__tabs">
-              <span class="ui-code__tab is-on"><i class="ui-code__lang">PS</i>PowerShell</span>
-              <span class="ui-spacer"></span>
-              <span class="ui-chip ui-chip--plain ui-code__chip">from source</span>
-            </div>
-            <pre class="ui-code__pre"><code><span class="ui-code__ln" data-n="1"><span class="f">git</span> clone https://github.com/agnsha/cliprione</span>
-<span class="ui-code__ln" data-n="2"><span class="f">cd</span> cliprione</span>
-<span class="ui-code__ln" data-n="3"><span class="f">npm</span> install</span>
-<span class="ui-code__ln is-mark" data-n="4"><span class="f">npm</span> start</span>
-<span class="ui-code__ln" data-n="5"><span class="c"># npm run dist builds the Windows installer</span></span></code></pre>
-          </div>
-        </div>
-        <div class="span-6 start-7">
-          <div class="figs" data-moment="counter-rolls">
-            <div><p class="t-stat">44</p><p class="muted">reel styles, each with a preview</p></div>
-            <div><p class="t-stat">7</p><p class="muted">platforms it posts to</p></div>
-            <div><p class="t-stat">110+</p><p class="muted">tools for your AI app over MCP</p></div>
-            <div><p class="t-stat">$0</p><p class="muted">to download and use</p></div>
-          </div>
+      <div class="head head--center">
+        <h2 class="display h2" id="pricing-h">Pricing: $0. <span class="dim">Really.</span></h2>
+        <p class="lede">Cliprione is open source under the MIT licence. You only pay for the services you choose to plug in.</p>
+        <div class="toggle" role="group" aria-label="Billing period">
+          <span class="toggle__thumb" aria-hidden="true"></span>
+          <button type="button" aria-pressed="true" data-period="month">Monthly</button>
+          <button type="button" aria-pressed="false" data-period="year">Yearly <span class="save">Save 20%</span></button>
         </div>
       </div>
-    </div>
-  </section>
-
-  <section class="section" id="faq" aria-labelledby="faq-h">
-    <div class="wrap">
-      <div class="grid grid--top">
-        <div class="span-5 stack-4">
-          <h2 id="faq-h">Questions</h2>
-          <p><a class="link" href="https://github.com/agnsha/cliprione/issues">Ask on GitHub</a></p>
-          <p>What you need to run Cliprione:</p>
-          <ul class="rows needs">
-            <li><span class="rows__name"><img width="24" height="24" loading="lazy" class="ic ic-24" data-icon="windows" src="assets/icons/windows.svg" alt="">Windows 10 or 11</span></li>
-            <li><span class="rows__name"><img width="24" height="24" loading="lazy" class="ic ic-24" data-icon="python" src="assets/icons/python.svg" alt="">Python 3.12, ffmpeg and yt-dlp</span></li>
-            <li><span class="rows__name"><img width="24" height="24" loading="lazy" class="ic ic-24" data-icon="chrome" src="assets/icons/chrome.svg" alt="">Google Chrome</span></li>
+      <div class="plans">
+        <article class="plan">
+          <h3>Your AI app</h3>
+          <p class="plan__for">For autopilot and the assistant</p>
+          <div class="price price--text"><b>The plan you already have</b></div>
+          <ul>
+            <li><svg viewBox="0 0 18 18" aria-hidden="true"><use href="#ck"/></svg>Claude Code, Codex, Cursor, Gemini CLI, OpenCode or Copilot CLI</li>
+            <li><svg viewBox="0 0 18 18" aria-hidden="true"><use href="#ck"/></svg>Connects in Settings, Connect</li>
+            <li><svg viewBox="0 0 18 18" aria-hidden="true"><use href="#ck"/></svg>Cliprione adds nothing on top</li>
           </ul>
+          <a class="btn btn--ghost" href="#features">See what autopilot does</a>
+        </article>
+        <article class="plan plan--top">
+          <span class="plan__badge">Recommended</span>
+          <h3>Cliprione</h3>
+          <p class="plan__for">Everything, for every clipper</p>
+          <div class="price"><b>$0</b><span data-per>/ month</span></div>
+          <p class="price__note" data-note>No account, no trial, no credit card.</p>
+          <ul>
+            <li><svg viewBox="0 0 18 18" aria-hidden="true"><use href="#ck"/></svg>Clip Twitch, Kick and YouTube links</li>
+            <li><svg viewBox="0 0 18 18" aria-hidden="true"><use href="#ck"/></svg>All 44 reel styles</li>
+            <li><svg viewBox="0 0 18 18" aria-hidden="true"><use href="#ck"/></svg>check_reel on every render</li>
+            <li><svg viewBox="0 0 18 18" aria-hidden="true"><use href="#ck"/></svg>Posting to 7 platforms</li>
+            <li><svg viewBox="0 0 18 18" aria-hidden="true"><use href="#ck"/></svg>Autopilot and 110+ MCP tools</li>
+          </ul>
+          <a class="btn btn--primary btn--lg" href="https://github.com/agnsha/cliprione/releases">Download for Windows</a>
+        </article>
+        <article class="plan">
+          <h3>Premium voices</h3>
+          <p class="plan__for">Only if you want them</p>
+          <div class="price price--text"><b>Your own ElevenLabs key</b></div>
+          <ul>
+            <li><svg viewBox="0 0 18 18" aria-hidden="true"><use href="#ck"/></svg>Edge voices work out of the box, free</li>
+            <li><svg viewBox="0 0 18 18" aria-hidden="true"><use href="#ck"/></svg>Kokoro runs free on your PC</li>
+            <li><svg viewBox="0 0 18 18" aria-hidden="true"><use href="#ck"/></svg>ElevenLabs bills you directly</li>
+          </ul>
+          <a class="btn btn--ghost" href="#faq">Voice questions</a>
+        </article>
+      </div>
+      <p class="plans__foot">Want to help? <a class="link" href="https://github.com/agnsha/cliprione">Star it on GitHub</a>, <a class="link" href="https://github.com/agnsha/cliprione/issues">report a bug</a> or send a pull request.</p>
+    </div>
+  </section>
+
+  <!-- ============ FAQ ============ -->
+  <section class="section" id="faq" aria-labelledby="faq-h" style="padding-top:0">
+    <div class="wrap faq">
+      <div class="head">
+        <h2 class="display h2" id="faq-h">FAQ</h2>
+        <p class="lede">Anything else? <a class="link" href="https://github.com/agnsha/cliprione/issues">Ask on GitHub</a>.</p>
+        <div class="tabs" role="tablist" aria-label="Question topics">
+          <button type="button" role="tab" id="ft1" aria-controls="fq1" aria-selected="true">General</button>
+          <button type="button" role="tab" id="ft2" aria-controls="fq2" aria-selected="false" tabindex="-1">Technical</button>
         </div>
-        <div class="faq span-6 start-7">
-          <div class="faq__item"><h3>Does Cliprione ship music or sound effects?</h3><p>No. Point it at your own folders and it sorts them by kind. Use only sounds you have the rights to.</p></div>
-          <div class="faq__item"><h3>Which videos may Cliprione repost?</h3><p>Stream clips and Creative Commons videos with credit, and campaign videos you are paid to post.</p></div>
-          <div class="faq__item"><h3>Why does the Cliprione installer trigger SmartScreen?</h3><p>It is unsigned, so SmartScreen asks once. Or run it from source.</p></div>
-          <div class="faq__item"><h3>Which voices can Cliprione use?</h3><p>Edge voices work out of the box. Kokoro runs free on your PC, and ElevenLabs takes your own key.</p></div>
-          <div class="faq__item"><h3>Can autopilot break a platform&#8217;s terms?</h3><p>It can. The limits are yours to set: keep them human. You are responsible for your accounts.</p></div>
+      </div>
+      <div>
+        <div id="fq1" role="tabpanel" aria-labelledby="ft1">
+          <details class="qa" name="faq" open><summary><span class="qa__n">01</span>Is Cliprione really free?<span class="qa__ic" aria-hidden="true"></span></summary><p>Yes. It is open source under the MIT licence, with no account, trial or credit card. Grab the installer from Releases or run it from source.</p></details>
+          <details class="qa" name="faq"><summary><span class="qa__n">02</span>Which links can I clip?<span class="qa__ic" aria-hidden="true"></span></summary><p>Twitch, Kick and YouTube. Paste the link in Studio and Cliprione downloads the moment, finds the webcam and writes the captions and the hook.</p></details>
+          <details class="qa" name="faq"><summary><span class="qa__n">03</span>Where can it post?<span class="qa__ic" aria-hidden="true"></span></summary><p>Instagram, YouTube Shorts, TikTok, X, Facebook, Threads and Pinterest. Each account gets its own browser profile, and you sign in once.</p></details>
+          <details class="qa" name="faq"><summary><span class="qa__n">04</span>Which videos may I repost?<span class="qa__ic" aria-hidden="true"></span></summary><p>Stream clips and Creative Commons videos with credit, and campaign videos you are paid to post. Don't re-upload other people's work.</p></details>
+          <details class="qa" name="faq"><summary><span class="qa__n">05</span>Can autopilot get my accounts in trouble?<span class="qa__ic" aria-hidden="true"></span></summary><p>It can if you push it: automated posting can break a platform's terms. The daily limits are yours to set, so keep them human. You are responsible for your accounts.</p></details>
+          <details class="qa" name="faq"><summary><span class="qa__n">06</span>Does it come with music or sound effects?<span class="qa__ic" aria-hidden="true"></span></summary><p>No. Point it at your own folders and it sorts them into whooshes, hits, risers and the rest. Use only sounds you have the rights to.</p></details>
+        </div>
+        <div id="fq2" role="tabpanel" aria-labelledby="ft2" hidden>
+          <details class="qa" name="faq"><summary><span class="qa__n">01</span>Does it work on Mac or Linux?<span class="qa__ic" aria-hidden="true"></span></summary><p>Not yet. Cliprione is a Windows 10 or 11 app.</p></details>
+          <details class="qa" name="faq"><summary><span class="qa__n">02</span>What do I need installed?<span class="qa__ic" aria-hidden="true"></span></summary><p>Python 3.12, ffmpeg, yt-dlp and Google Chrome. Settings, Help checks each one and tells you what to fix.</p></details>
+          <details class="qa" name="faq"><summary><span class="qa__n">03</span>Why does Windows SmartScreen warn me?<span class="qa__ic" aria-hidden="true"></span></summary><p>The installer is unsigned, so SmartScreen asks once. If you would rather not click through, run it from source.</p></details>
+          <details class="qa" name="faq"><summary><span class="qa__n">04</span>Which voices can it use?<span class="qa__ic" aria-hidden="true"></span></summary><p>Edge voices work out of the box. Kokoro runs free on your PC once you install it, and ElevenLabs works with your own key.</p></details>
+          <details class="qa" name="faq"><summary><span class="qa__n">05</span>Where do my keys and files stay?<span class="qa__ic" aria-hidden="true"></span></summary><p>On your PC. The engine listens on 127.0.0.1 only, with a one-time token, and API keys are encrypted with Windows DPAPI.</p></details>
+          <details class="qa" name="faq"><summary><span class="qa__n">06</span>How does my AI app connect?<span class="qa__ic" aria-hidden="true"></span></summary><p>Over MCP, from Settings, Connect. Claude Code, Codex, Cursor, Gemini CLI, OpenCode and Copilot CLI each get 110+ tools.</p></details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FINAL CTA ============ -->
+  <section class="section" aria-labelledby="final-h" style="padding-top:0">
+    <div class="wrap">
+      <div class="final">
+        <h2 class="display" id="final-h">Your next reel is <em>one paste away</em></h2>
+        <p>Free for Windows 10 and 11. No account needed.</p>
+        <div class="row">
+          <a class="btn btn--primary btn--lg" href="https://github.com/agnsha/cliprione/releases">Start clipping free<svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg></a>
+          <a class="btn btn--ghost btn--lg" href="https://github.com/agnsha/cliprione"><img src="assets/icons/github.svg" alt="" width="16" height="16" style="filter:invert(1)">Read the source</a>
         </div>
       </div>
     </div>
   </section>
 </main>
 
-<footer class="footer closing footer--dark ground-inverse" id="contact" aria-labelledby="close-h">
+<footer class="footer">
   <div class="wrap">
-    <div class="closing__cta close--type">
-      <div class="section-head">
-        <h2 id="close-h">Make your first reel <span class="muted">tonight</span></h2>
-        <p>Free, MIT licence. Windows 10 or 11.</p>
+    <p class="footer__big" aria-hidden="true">Cliprione</p>
+    <div class="footer__grid">
+      <div>
+        <a class="logo" href="#main"><img src="favicon.svg" alt="" width="30" height="30" loading="lazy">Cliprione</a>
+        <p>Stream clips into captioned reels, made and posted from your own PC.</p>
       </div>
-      <a class="btn btn--primary btn--xl btn--wide" href="https://github.com/agnsha/cliprione/releases">Download for Windows<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+      <div><h3 class="lbl">Product</h3><ul><li><a href="#features">Features</a></li><li><a href="#how">How it works</a></li><li><a href="#pricing">Pricing</a></li><li><a href="#faq">FAQ</a></li></ul></div>
+      <div><h3 class="lbl">Source</h3><ul><li><a href="https://github.com/agnsha/cliprione">GitHub</a></li><li><a href="https://github.com/agnsha/cliprione/releases">Releases</a></li><li><a href="https://github.com/agnsha/cliprione/issues">Issues</a></li><li><a href="https://github.com/agnsha/cliprione/blob/main/LICENSE">MIT licence</a></li></ul></div>
     </div>
-    <div class="closing__links">
-      <div class="grid">
-        <div class="span-4 stack-4">
-          <a class="nav__logo" href="#top"><img class="logo-mark" src="favicon.svg" alt="" width="28" height="28" loading="lazy">Cliprione</a>
-          <p class="footer__lede">Stream clips into captioned reels.</p>
-        </div>
-        <div class="span-2 footer__col"><h3>Product</h3><ul><li><a href="#check">Reel checks</a></li><li><a href="#how">How it works</a></li><li><a href="#styles">Styles</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>Posting</h3><ul><li><a href="#post">Platforms</a></li><li><a href="#autopilot">Autopilot</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>Source</h3><ul><li><a href="https://github.com/agnsha/cliprione">GitHub</a></li><li><a href="https://github.com/agnsha/cliprione/blob/main/LICENSE">MIT licence</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>Questions</h3><ul><li><a href="#faq">FAQ</a></li><li><a href="https://github.com/agnsha/cliprione/issues">Issues</a></li></ul></div>
-      </div>
-      <div class="footer__legal">
-        <span>&copy; 2026 Cliprione</span>
-        <span>Product names and logos are trademarks of their owners</span>
-      </div>
-    </div>
+    <div class="legal"><span>&copy; 2026 Cliprione</span><span>Product names and logos are trademarks of their owners.</span></div>
   </div>
 </footer>
 
-<nav class="actionbar" aria-label="Quick actions">
-  <a class="btn btn--primary" href="https://github.com/agnsha/cliprione/releases">Download for Windows</a>
-</nav>
+<div class="toast" id="toast" role="status" aria-live="polite">
+  <svg viewBox="0 0 18 18" aria-hidden="true"><use href="#ck"/></svg>
+  <span id="toast-text">Link copied. Paste it in Cliprione's Studio.</span>
+  <a class="btn btn--primary" href="https://github.com/agnsha/cliprione/releases">Download</a>
+</div>
 
-<script type="module" src="assets/system.js"></script>
-<script type="module" src="assets/motion/motion.js"></script>
-<script type="module" src="assets/layout/layout.js"></script>
-<script type="module" src="assets/diagrams/mount.js"></script>
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+  /* nav */
+  const nav = $('#nav');
+  const menuBtn = $('.nav__menu-btn');
+  menuBtn.addEventListener('click', () => {
+    const open = nav.classList.toggle('is-open');
+    menuBtn.setAttribute('aria-expanded', open);
+    menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  });
+  $$('#nav-sheet a').forEach(a => a.addEventListener('click', () => { nav.classList.remove('is-open'); menuBtn.setAttribute('aria-expanded', 'false'); }));
+
+  /* captions: one word lights up at a time */
+  $$('.cap[data-words]').forEach((el, n) => {
+    const words = el.dataset.words.split(' ');
+    el.innerHTML = words.map(w => `<b>${w}</b>`).join(' ');
+    const bs = $$('b', el);
+    let i = 0;
+    const tick = () => { bs.forEach((b, k) => b.classList.toggle('on', k === i)); i = (i + 1) % bs.length; };
+    tick();
+    if (!reduce) setTimeout(() => setInterval(tick, 420), n * 140);
+  });
+
+  /* hero: the stream becomes three reels; replays when a link is pasted */
+  const demo = $('#demo');
+  const run = () => { demo.classList.remove('is-running'); void demo.offsetWidth; demo.classList.add('is-running'); };
+  if (!reduce) run();
+  const form = $('#paste'), input = $('#paste-in'), msg = $('#paste-msg'), icon = $('#paste-icon');
+  const linkIcon = icon.innerHTML;
+  const kinds = [
+    { id: 'twitch', name: 'Twitch', re: /(^|\.)twitch\.tv$/i },
+    { id: 'kick', name: 'Kick', re: /(^|\.)kick\.com$/i },
+    { id: 'youtube', name: 'YouTube', re: /(^|\.)(youtube\.com|youtu\.be)$/i },
+  ];
+  const parse = v => {
+    v = v.trim(); if (!v) return null;
+    try { const u = new URL(/^https?:\/\//i.test(v) ? v : 'https://' + v); const k = kinds.find(k => k.re.test(u.hostname)); return k ? { k, u } : { bad: true }; }
+    catch { return { bad: true }; }
+  };
+  input.addEventListener('input', () => {
+    const p = parse(input.value);
+    form.classList.remove('is-error'); msg.classList.remove('is-error');
+    if (p && p.k) { icon.classList.add('has-brand'); icon.innerHTML = `<img src="assets/icons/${p.k.id}.svg" alt="" width="20" height="20">`; }
+    else { icon.classList.remove('has-brand'); icon.innerHTML = linkIcon; }
+  });
+  const toast = $('#toast'); let toastT;
+  const showToast = t => { $('#toast-text').textContent = t; toast.classList.add('is-on'); clearTimeout(toastT); toastT = setTimeout(() => toast.classList.remove('is-on'), 6000); };
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const p = parse(input.value);
+    msg.classList.remove('is-ok');
+    if (!p || p.bad) {
+      form.classList.add('is-error'); msg.classList.add('is-error');
+      msg.textContent = p ? "That isn't a Twitch, Kick or YouTube link. Try one like twitch.tv/name/clip/…" : 'Paste a Twitch, Kick or YouTube link first.';
+      input.focus(); return;
+    }
+    const { k, u } = p;
+    $('#src-icon').src = `assets/icons/${k.id}.svg`;
+    $('#src-url').textContent = (u.hostname.replace(/^www\./, '') + u.pathname).replace(/\/$/, '');
+    $$('.clip__credit', demo).forEach(c => c.textContent = `Credited on ${k.name}`);
+    run();
+    let copied = false;
+    try { await navigator.clipboard.writeText(u.href); copied = true; } catch {}
+    msg.classList.add('is-ok');
+    msg.innerHTML = `That ${k.name} link works. Cliprione makes the reel on your PC: <a href="https://github.com/agnsha/cliprione/releases">download it free</a> and paste the link in Studio.`;
+    showToast(copied ? `${k.name} link copied. Paste it in Cliprione's Studio.` : `Paste your ${k.name} link in Cliprione's Studio.`);
+  });
+
+  /* how it works: chapters pinned to the scroll on wide screens */
+  const ch = $('#how'), track = $('.chapters__track'), chs = $$('.ch'), goBtns = $$('[data-go]'), bar = $('#hud-bar'), count = $('#hud-count');
+  const wide = matchMedia('(min-width: 961px) and (min-height: 640px)');
+  let pinned = false, cur = -1;
+  const setStep = i => {
+    if (i === cur) return;
+    cur = i;
+    chs.forEach((c, k) => c.classList.toggle('is-on', k === i));
+    goBtns.forEach((b, k) => k === i ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current'));
+    count.innerHTML = `<b>0${i + 1}</b> / 04`;
+  };
+  const progress = () => {
+    const r = track.getBoundingClientRect(), span = r.height - innerHeight;
+    return span > 0 ? Math.min(1, Math.max(0, -r.top / span)) : 0;
+  };
+  const onScroll = () => {
+    nav.classList.toggle('is-scrolled', scrollY > 8);
+    if (!pinned) return;
+    const p = progress();
+    bar.style.transform = `scaleX(${p})`;
+    setStep(Math.min(3, Math.floor(p * 4)));
+  };
+  const setup = () => {
+    pinned = wide.matches && !reduce;
+    ch.classList.toggle('is-pinned', pinned);
+    cur = -1;
+    if (!pinned) chs.forEach(c => c.classList.add('is-on'));
+    else chs.forEach(c => c.classList.remove('is-on'));
+    onScroll();
+  };
+  goBtns.forEach(b => b.addEventListener('click', () => {
+    const i = +b.dataset.go, r = track.getBoundingClientRect(), top = scrollY + r.top, span = r.height - innerHeight;
+    scrollTo({ top: top + span * ((i + 0.5) / 4), behavior: reduce ? 'auto' : 'smooth' });
+  }));
+  wide.addEventListener('change', setup);
+  addEventListener('scroll', onScroll, { passive: true });
+  setup();
+
+  /* styles: pills swap the playing preview */
+  const styles = {
+    story: ['Story', 'A voiced story with a twist, captions over a warm ground.'],
+    list: ['List', 'A counted list with a surprise at the end.'],
+    versus: ['Versus', 'Two sides, a few rounds and a winner.'],
+    stickman: ['Stickman', 'Two figures drawn on notebook paper.'],
+    ps2: ['PS2 cutscene', 'Low-poly characters in a foggy set.'],
+    pixel: ['16-bit game', 'A pixel hero and an RPG text box.'],
+  };
+  const video = $('#style-video'), phone = $('#phone'), desc = $('#style-desc');
+  let visible = false;
+  $$('[data-style]').forEach(b => b.addEventListener('click', () => {
+    if (b.getAttribute('aria-pressed') === 'true') return;
+    $$('[data-style]').forEach(x => x.setAttribute('aria-pressed', x === b));
+    const id = b.dataset.style, [name, d] = styles[id];
+    phone.classList.add('is-swap');
+    setTimeout(() => {
+      video.poster = `reels/${id}.jpg`; video.src = `reels/${id}.mp4`;
+      video.setAttribute('aria-label', `Preview of the ${name} style, rendered by Cliprione`);
+      if (visible && !reduce) video.play().catch(() => {});
+      phone.classList.remove('is-swap');
+    }, 180);
+    desc.innerHTML = `<b>${name}.</b> ${d}`;
+  }));
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible && !reduce) video.play().catch(() => {}); else video.pause(); }, { threshold: .35 }).observe(video);
+  }
+
+  /* library filters */
+  const cards = $$('#lib .card'), libCount = $('#lib-count');
+  $$('[data-f]').forEach(b => b.addEventListener('click', () => {
+    $$('[data-f]').forEach(x => x.setAttribute('aria-pressed', x === b));
+    const f = b.dataset.f;
+    let n = 0;
+    cards.forEach(c => {
+      const show = f === 'all' || c.dataset.kind === f || c.dataset.status === f;
+      if (show) n++;
+      if (show && c.hidden) { c.hidden = false; c.style.animation = 'none'; void c.offsetWidth; c.style.animation = ''; }
+      else if (!show) c.hidden = true;
+    });
+    libCount.textContent = `${n} reels shown`;
+  }));
+
+  /* pricing: monthly or yearly (20% off $0 is still $0) */
+  const thumb = $('.toggle__thumb'), tbs = $$('.toggle button');
+  const place = b => { thumb.style.width = b.offsetWidth + 'px'; thumb.style.transform = `translateX(${b.offsetLeft}px)`; };
+  const setPeriod = b => {
+    tbs.forEach(x => x.setAttribute('aria-pressed', x === b)); place(b);
+    const yr = b.dataset.period === 'year';
+    $('[data-per]').textContent = yr ? '/ year' : '/ month';
+    $('[data-note]').textContent = yr ? '20% off $0 is still $0. We checked.' : 'No account, no trial, no credit card.';
+  };
+  tbs.forEach(b => b.addEventListener('click', () => setPeriod(b)));
+  const pressed = () => tbs.find(b => b.getAttribute('aria-pressed') === 'true');
+  addEventListener('resize', () => place(pressed()));
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => place(pressed()));
+  place(pressed());
+
+  /* faq topic tabs */
+  const ftabs = $$('.tabs [role=tab]');
+  const pickTab = t => ftabs.forEach(x => { const on = x === t; x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1; $('#' + x.getAttribute('aria-controls')).hidden = !on; });
+  ftabs.forEach((t, i) => {
+    t.addEventListener('click', () => pickTab(t));
+    t.addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); const n = ftabs[(i + 1) % 2]; n.focus(); pickTab(n); } });
+  });
+
+  /* real GitHub stars, when GitHub answers */
+  fetch('https://api.github.com/repos/agnsha/cliprione', { headers: { Accept: 'application/vnd.github+json' } })
+    .then(r => r.ok ? r.json() : null)
+    .then(d => { if (d && d.stargazers_count > 0) $('#gh-stars').innerHTML = `<b>${d.stargazers_count.toLocaleString()}</b> stars on GitHub`; })
+    .catch(() => {});
+})();
+</script>
 </body>
 </html>
