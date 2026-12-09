@@ -13,9 +13,9 @@
 .lv-stills{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:var(--s-3)}
 .lv-stills img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:var(--r-1);background:var(--surface-3);display:block}
 .lv-go{display:grid;gap:var(--s-3);padding:var(--s-4);background:var(--surface-2);border-radius:var(--r-2)}
-.lv-go .btn.primary{min-height:44px;font-size:15px}
+.lv-go .btn.primary{min-height:44px;font-size:16px}
 a.btn{text-decoration:none}
-.lv-ph{font:600 18px var(--display);text-wrap:balance}`;
+.lv-ph{font:600 20px var(--display);text-wrap:balance}`;
   const style = () => { C.mk.css(); document.getElementById("css-long-style") || document.head.append(h("style", { id: "css-long-style" }, CSS)); };
   const words = (s) => (s || "").split(/\s+/).filter(Boolean).length;
   const KIND = { rendered: "ok", rendering: "info", narrated: "info", failed: "bad" };

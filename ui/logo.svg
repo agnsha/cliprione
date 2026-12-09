@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <!-- Cliprione mark: graphite squircle tile (radius 22.5%), a 9:16 caption-yellow reel frame centred on both axes,
+       play triangle box centred exactly on both axes -->
+  <rect x="32" y="32" width="960" height="960" rx="216" fill="#16181d"/>
+  <rect x="33.5" y="33.5" width="957" height="957" rx="214.5" fill="none" stroke="#ffffff" stroke-opacity=".08" stroke-width="3"/>
+  <rect x="332" y="192" width="360" height="640" rx="64" fill="#ffd84d"/>
+  <path d="M408 392 L408 632 L616 512 Z" fill="#16181d" stroke="#16181d" stroke-width="24" stroke-linejoin="round"/>
+</svg>

@@ -10,16 +10,16 @@
 .ai-day .timeline .mark { width: 3px; }
 .ai-day .timeline .mark.short { background: var(--ink-3); top: 12px; bottom: 12px; }
 .ai-day .timeline .mark.done { opacity: .45; }
-.ai-day .axis { display: flex; justify-content: space-between; font: 11px var(--mono); color: var(--ink-3); }
+.ai-day .axis { display: flex; justify-content: space-between; font: 12px var(--mono); color: var(--ink-3); }
 .ai-slots { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; color: var(--ink-2); }
 .ai-slots .num { color: var(--ink); }
 .ai-apps td { vertical-align: top; }
-.ai-apps .path { font: 11.5px var(--mono); color: var(--ink-3); overflow-wrap: anywhere; max-width: 46ch; }
+.ai-apps .path { font: 12px var(--mono); color: var(--ink-3); overflow-wrap: anywhere; max-width: 46ch; }
 .ai-feed { max-height: 420px; overflow-y: auto; }
 .ai-feed li { align-items: baseline !important; font-size: 13px; }
 .ai-feed .tc { color: var(--ink-3); flex: none; width: 64px; }
 .ai-feed .who { flex: none; width: 110px; color: var(--ink-2); }
-.ai-feed .tool { font: 12.5px var(--mono); flex: none; }
+.ai-feed .tool { font: 13px var(--mono); flex: none; }
 .ai-chat { display: grid; grid-template-rows: 1fr auto; min-height: calc(100vh - 150px); gap: var(--s-3); align-content: stretch; }
 .ai-chat .chat { padding-bottom: var(--s-2); }
 .ai-chat .msg.tool b { font-weight: 600; color: var(--ink); }
@@ -27,8 +27,8 @@
 .ai-wait pre.code { max-height: 140px; }
 .ai-attach { display: flex; gap: 6px; flex-wrap: wrap; }
 .ai-attach img { width: 52px; height: 52px; object-fit: cover; border-radius: var(--r-1); border: 1px solid var(--line); }
-.ai-steps { max-height: 260px; overflow-y: auto; font: 12.5px/1.6 var(--mono); }
-.ai-kv { display: grid; grid-template-columns: 140px 1fr; gap: 4px 12px; font-size: 13.5px; }
+.ai-steps { max-height: 260px; overflow-y: auto; font: 13px/1.6 var(--mono); }
+.ai-kv { display: grid; grid-template-columns: 140px 1fr; gap: 4px 12px; font-size: 14px; }
 .ai-kv dt { color: var(--ink-2); } .ai-kv dd { margin: 0; }
 .ai-can { display: grid; gap: 6px; margin: 0; padding-left: 18px; }
 tr.click { cursor: pointer; }

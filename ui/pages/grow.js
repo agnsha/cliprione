@@ -6,7 +6,7 @@
   const css = `
   .acc-card { display: grid; gap: var(--s-3); }
   .acc-card header { display: flex; align-items: baseline; gap: var(--s-3); flex-wrap: wrap; }
-  .acc-card h3 { font: 600 17px var(--display); margin: 0; }
+  .acc-card h3 { font: 600 16px var(--display); margin: 0; }
   .acc-grid { display: grid; gap: var(--s-4); grid-template-columns: 1fr; }
   .setup-ticks { display: flex; gap: 6px; flex-wrap: wrap; }
   .tick { white-space: nowrap; font-size: 12px; color: var(--ink-3); } .tick.done { color: var(--ok); }

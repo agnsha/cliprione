@@ -6,7 +6,7 @@
   .vc-card:hover { border-color: var(--ink-3); }
   .vc-card[aria-pressed="true"] { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); background: var(--surface-2); }
   .vc-card b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .vc-card .m { grid-column: 1; color: var(--ink-2); font-size: 12.5px; }
+  .vc-card .m { grid-column: 1; color: var(--ink-2); font-size: 13px; }
   .vc-card .ic { grid-row: 1 / 3; grid-column: 2; color: var(--ink-2); }
   .vc-def { display: grid; grid-template-columns: minmax(0, 1fr) 220px auto; gap: var(--s-4); align-items: end; }
   @media (max-width: 1180px) { .vc-def { grid-template-columns: 1fr; } }`;

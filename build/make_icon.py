@@ -11,11 +11,10 @@ def draw(size):
     img = Image.new("RGBA", (s, s), (0, 0, 0, 0))
     g = ImageDraw.Draw(img)
     u = s / 1024
-    g.rounded_rectangle([32 * u, 32 * u, 992 * u, 992 * u], radius=232 * u, fill="#16181d")
-    bw = max(2 * k, round(140 * size / 1024) * k)  # bars stay at least 2 px wide at 16 px
-    for x in (300, 584):
-        x0 = round(x * size / 1024) * k
-        g.rounded_rectangle([x0, 212 * u, x0 + bw, 812 * u], radius=min(22 * u, bw / 3), fill="#ffd84d")
+    g.rounded_rectangle([32 * u, 32 * u, 992 * u, 992 * u], radius=216 * u, fill="#16181d")
+    g.rounded_rectangle([332 * u, 192 * u, 692 * u, 832 * u], radius=64 * u, fill="#ffd84d")  # 9:16 reel, centred
+    tri = [(408 * u, 392 * u), (408 * u, 632 * u), (616 * u, 512 * u)]  # box centred on 512, 512
+    g.polygon(tri, fill="#16181d")
     return img.resize((size, size), Image.LANCZOS)
 
 
