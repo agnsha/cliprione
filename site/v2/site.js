@@ -12,7 +12,7 @@ const span = (p, a, b) => smooth(clamp((p - a) / (b - a)));
 const mix = (a, b, t) => a + (b - a) * t;
 
 // ---------- video sources ----------
-const vid = (src) => { const v = document.createElement("video"); Object.assign(v, { src, muted: true, loop: true, playsInline: true, crossOrigin: "anonymous", preload: "auto" }); v.setAttribute("playsinline", ""); return v; };
+const vid = (src, preload = "auto") => { const v = document.createElement("video"); Object.assign(v, { src, muted: true, loop: true, playsInline: true, crossOrigin: "anonymous", preload }); v.setAttribute("playsinline", ""); return v; };
 const STYLES = ["story", "versus", "stickman", "ps2", "pixel", "chat", "stats", "tier", "meme", "quiz", "terminal"];
 
 // ---------- one phone: glossy body, rounded screen playing a video ----------
@@ -33,8 +33,14 @@ const scrGeo = screenGeo(0.92, 0.92 * 16 / 9, 0.09);
 function makePhone(video, bodyMat) {
   const g = new THREE.Group();
   g.add(new THREE.Mesh(bodyGeo, bodyMat));
+  const name = video.src.split("/").pop().replace(".mp4", "");
+  const mat = new THREE.MeshBasicMaterial({ color: 0x111111, toneMapped: false });
+  const poster = new THREE.TextureLoader().load(`v2/media/posters/${name}.jpg`, () => { if (!mat.map) { mat.map = poster; mat.color.set(0xffffff); mat.needsUpdate = true; } });
+  poster.colorSpace = THREE.SRGBColorSpace;
   const tex = new THREE.VideoTexture(video); tex.colorSpace = THREE.SRGBColorSpace;
-  const scr = new THREE.Mesh(scrGeo, new THREE.MeshBasicMaterial({ map: tex, toneMapped: false, transparent: true }));
+  const swap = () => { if (mat.map !== tex && video.readyState >= 2 && !video.paused) { mat.map = tex; mat.color.set(0xffffff); mat.needsUpdate = true; } };
+  video.addEventListener("playing", swap); video.addEventListener("loadeddata", swap);
+  const scr = new THREE.Mesh(scrGeo, mat);
   scr.position.z = PH.d / 2 + 0.002; g.add(scr);
   g.userData = { video, scr };
   return g;
@@ -42,7 +48,7 @@ function makePhone(video, bodyMat) {
 
 function renderer(canvas, alpha = true) {
   const r = new THREE.WebGLRenderer({ canvas, antialias: true, alpha, powerPreference: "high-performance" });
-  r.setPixelRatio(Math.min(devicePixelRatio, 2)); r.toneMapping = THREE.ACESFilmicToneMapping; r.outputColorSpace = THREE.SRGBColorSpace;
+  r.setPixelRatio(Math.min(devicePixelRatio, innerWidth < 760 ? 1.5 : 2)); r.toneMapping = THREE.ACESFilmicToneMapping; r.outputColorSpace = THREE.SRGBColorSpace;
   return r;
 }
 function glOK() { try { const c = document.createElement("canvas"); return !!(c.getContext("webgl2") || c.getContext("webgl")); } catch { return false; } }
@@ -54,7 +60,7 @@ const story = document.querySelector(".story"), stage = document.getElementById(
 const hero = document.getElementById("hero"), glow = document.getElementById("glow"), cue = document.getElementById("cue");
 const beats = [...document.querySelectorAll(".beat")].map((el) => ({ el, a: +el.dataset.in, b: +el.dataset.out }));
 const ticks = [...document.querySelectorAll(".rail i")];
-const progress = () => FROZEN ?? clamp(-story.getBoundingClientRect().top / Math.max(1, story.offsetHeight - innerHeight));
+const progress = () => FROZEN ?? clamp(-story.getBoundingClientRect().top / Math.max(1, story.offsetHeight - stage.clientHeight));
 
 function layout(p) {
   // the room: a slow dive toward the monitor (the back layer moves least)
@@ -87,24 +93,24 @@ function startStory() {
 
   const main = makePhone(vid("v2/media/clip.mp4"), bodyMat); scene.add(main);
   const ring = new THREE.Group(); scene.add(ring);
-  const ringPhones = STYLES.map((s, i) => { const ph = makePhone(vid(`v2/media/${s}.mp4`), bodyMat); ring.add(ph); return ph; });
+  const ringPhones = STYLES.slice(0, innerWidth < 760 ? 7 : STYLES.length).map((s) => { const ph = makePhone(vid(`v2/media/${s}.mp4`, "metadata"), bodyMat); ring.add(ph); return ph; });
 
   // screen point (px) at depth z -> world position; and world height for a px height at that depth
   const v3 = new THREE.Vector3();
   const toWorld = (x, y, z) => {
-    v3.set((x / innerWidth) * 2 - 1, -(y / innerHeight) * 2 + 1, 0.5).unproject(cam).sub(cam.position).normalize();
+    v3.set((x / W) * 2 - 1, -(y / H) * 2 + 1, 0.5).unproject(cam).sub(cam.position).normalize();
     return cam.position.clone().add(v3.multiplyScalar((z - cam.position.z) / v3.z));
   };
-  const worldH = (px, z) => (px / innerHeight) * 2 * (cam.position.z - z) * Math.tan(THREE.MathUtils.degToRad(cam.fov / 2));
+  const worldH = (px, z) => (px / H) * 2 * (cam.position.z - z) * Math.tan(THREE.MathUtils.degToRad(cam.fov / 2));
 
   // where the phone stands in the photo (1920x1080 source: centre 1675,670, ~200px tall), through background-size: cover
   const photoPhone = () => {
-    const sc = Math.max(innerWidth / 1920, innerHeight / 1080), ox = (innerWidth - 1920 * sc) * 0.635, oy = (innerHeight - 1080 * sc) * 0.4;
+    const sc = Math.max(W / 1920, H / 1080), ox = (W - 1920 * sc) * 0.635, oy = (H - 1080 * sc) * 0.4;
     return { x: ox + 1675 * sc, y: oy + 670 * sc, h: 215 * sc };
   };
 
   let W = 0, H = 0;
-  const size = () => { W = stage.clientWidth; H = stage.clientHeight; R.setSize(W, H, false); cam.aspect = W / H; cam.updateProjectionMatrix(); };
+  const size = () => { const w = stage.clientWidth, h = stage.clientHeight; if (w === W && h === H) return; W = w; H = h; R.setSize(W, H, false); cam.aspect = W / H; cam.updateProjectionMatrix(); };
   size(); addEventListener("resize", size);
 
   let mx = 0, my = 0, tx = 0, ty = 0, sp = progress(), playing = new Set();
@@ -112,30 +118,31 @@ function startStory() {
   const play = (ph, on) => { const v = ph.userData.video; if (on && !playing.has(v)) { v.play().catch(() => {}); playing.add(v); } else if (!on && playing.has(v)) { v.pause(); playing.delete(v); } };
 
   function frame(p) {
-    const phone = innerWidth < 760;
+    const phone = W < 760;
     // main phone keyframes: photo spot -> hero spot -> showcase -> into the ring
     const a = photoPhone(), z0 = 0;
-    const show = phone ? { x: innerWidth * 0.5, y: innerHeight * 0.66, h: innerHeight * 0.5 } : { x: innerWidth * 0.68, y: innerHeight * 0.52, h: innerHeight * 0.72 };
+    const show = phone ? { x: W * 0.5, y: H * 0.72, h: H * 0.42 } : { x: W * 0.68, y: H * 0.52, h: H * 0.72 };
+    const rc = phone ? { x: W * 0.5, y: H * 0.74 } : { x: W * 0.74, y: H * 0.52 };
     const t1 = span(p, 0.03, 0.2);
     const x = mix(a.x, show.x, t1), y = mix(a.y, show.y, t1), hp = mix(a.h, show.h, t1);
     const ringT = span(p, 0.52, 0.66);
     const pos = toWorld(x, y, z0), sc = worldH(hp, z0) / PH.h;
     main.position.copy(pos); main.scale.setScalar(sc * mix(1, phone ? 0.62 : 0.7, ringT));
-    main.position.lerp(toWorld(phone ? innerWidth * 0.5 : innerWidth * 0.74, phone ? innerHeight * 0.68 : innerHeight * 0.52, 0), ringT);
+    main.position.lerp(toWorld(rc.x, rc.y, 0), ringT);
     main.rotation.set(mix(0.04, 0, t1) + my * 0.15, mix(-0.5, -0.22, t1) + mix(0, 0.22, span(p, 0.3, 0.5)) + mx * 0.35, mix(-0.13, 0, t1));
     main.visible = p < 0.995;
     // the ring of styles: fans out from behind the main phone, turns with the scroll
     const fan = span(p, 0.52, 0.68), spin = span(p, 0.52, 1);
     // ring centre and radius keep the left text column clear: it spans from 52% of the width to the right edge
-    const rc = phone ? { x: innerWidth * 0.5, y: innerHeight * 0.68 } : { x: innerWidth * 0.74, y: innerHeight * 0.52 };
-    const R0 = phone ? toWorld(innerWidth * 0.92, rc.y, 0).x - toWorld(rc.x, rc.y, 0).x : toWorld(innerWidth * 0.97, rc.y, 0).x - toWorld(rc.x, rc.y, 0).x;
+    const R0 = phone ? toWorld(W * 0.92, rc.y, 0).x - toWorld(rc.x, rc.y, 0).x : toWorld(W * 0.97, rc.y, 0).x - toWorld(rc.x, rc.y, 0).x;
     ring.position.copy(toWorld(rc.x, rc.y, 0)); ring.position.z = -R0 * 0.75;
     ring.rotation.set(-0.12 + my * 0.1, spin * Math.PI * 1.1 + mx * 0.3, 0);
+    const n = ringPhones.length, ringScale = Math.min(sc * (phone ? 0.5 : 0.56), (2 * Math.PI * R0 / n) / (PH.w * 1.35));
     ringPhones.forEach((ph, i) => {
       const ang = (i / ringPhones.length) * Math.PI * 2;
       const r = R0 * fan;
       ph.position.set(Math.sin(ang) * r, Math.sin(i * 1.7) * 0.25 * fan, Math.cos(ang) * r);
-      ph.rotation.y = ang; ph.scale.setScalar(sc * (phone ? 0.5 : 0.56) * fan + 0.0001);
+      ph.rotation.y = ang; ph.scale.setScalar(ringScale * fan + 0.0001);
       ph.visible = fan > 0.01; play(ph, fan > 0.05 && p < 0.99);
     });
     play(main, p < 0.99);
@@ -201,6 +208,10 @@ function startIcon() {
   requestAnimationFrame(tick);
 }
 
+const roomImg = document.getElementById("room-img");
+const reveal = () => { roomImg.classList.add("in"); requestAnimationFrame(() => stage.classList.remove("wait")); };
+(roomImg.complete ? roomImg.decode().catch(() => {}) : new Promise((r) => { roomImg.onload = roomImg.onerror = r; })).then(reveal);
+setTimeout(reveal, 3500); // never hold the page longer than this on a slow line
 const ok = startStory();
 if (!ok) { const t = () => { layout(progress()); requestAnimationFrame(t); }; t(); }
 startIcon();

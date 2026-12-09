@@ -16,7 +16,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112..125,700..900&family=Host+Grotesk:wght@400..700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="v2/media/room.webp" fetchpriority="high">
+<link rel="preload" as="image" href="v2/media/room.webp" media="(min-width: 961px)" fetchpriority="high">
+<link rel="preload" as="image" href="v2/media/room-960.webp" media="(max-width: 960px)" fetchpriority="high">
+<link rel="preload" as="video" href="v2/media/clip.mp4">
 <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }</script>
 <style>
 /* One system. Type scale 1.25 on a 16px body (12 14 16 20 25 31 39 + fluid display), spacing on an 8px grid,
@@ -65,9 +67,15 @@ a { color: inherit; }
 
 /* ---------- the scroll story: one fixed screen, layers move with p ---------- */
 .story { position: relative; height: 560vh; }
-.stage { position: sticky; top: 0; height: 100vh; height: 100dvh; overflow: hidden; background: #000; }
-.room { position: absolute; inset: 0; background: #000 url(v2/media/room.webp) 63.5% 40% / cover no-repeat; transform-origin: 63.5% 40%; will-change: transform, opacity, filter; }
-@media (max-width: 960px) { .room { background-image: url(v2/media/room-960.webp); } }
+.stage { position: sticky; top: 0; height: 100vh; height: 100lvh; overflow: hidden; background: #000; } /* lvh: the phone URL bar never resizes the 3D scene */
+.room { position: absolute; inset: 0; background: #000 url(v2/media/room-tiny.jpg) 63.5% 40% / cover no-repeat; transform-origin: 63.5% 40%; will-change: transform, opacity, filter; }
+.room img { width: 100%; height: 100%; object-fit: cover; object-position: 63.5% 40%; opacity: 0; transition: opacity .6s; }
+.room img.in { opacity: 1; }
+/* first paint: text and 3D wait for the photo, then enter together */
+.stage .hero, #gl, .cue { transition: opacity .8s cubic-bezier(.22,1,.36,1), translate .8s cubic-bezier(.22,1,.36,1); }
+.stage.wait .hero, .stage.wait .cue, .stage.wait #gl { opacity: 0 !important; }
+.stage.wait .hero { translate: 0 calc(-46% + 1.5rem); }
+@media (max-width: 760px) { .stage.wait .hero { translate: 0 1.5rem; } }
 .shade { position: absolute; inset: 0; pointer-events: none;
   background: linear-gradient(90deg, rgb(0 0 0 / .78) 0%, rgb(0 0 0 / .45) 38%, rgb(0 0 0 / 0) 62%), linear-gradient(0deg, rgb(0 0 0 / .55), rgb(0 0 0 / 0) 35%); }
 .glow { position: absolute; inset: 0; opacity: 0; pointer-events: none; background: radial-gradient(60% 55% at 62% 52%, rgb(255 216 77 / .16), rgb(255 216 77 / 0) 70%); }
@@ -191,8 +199,8 @@ footer a { text-decoration: none; } footer a:hover { color: var(--ink); }
 
 <main id="main">
   <section class="story" id="top" aria-label="How Cliprione turns a stream into a reel">
-    <div class="stage" id="stage">
-      <div class="room" id="room" role="img" aria-label="A streamer's desk at night with a curved monitor and a phone on a stand"></div>
+    <div class="stage wait" id="stage">
+      <div class="room" id="room"><picture><source media="(max-width: 960px)" srcset="v2/media/room-960.webp"><img src="v2/media/room.webp" alt="A streamer's desk at night with a curved monitor and a phone on a stand" fetchpriority="high" decoding="async" width="1920" height="1080" id="room-img"></picture></div>
       <div class="shade"></div>
       <div class="glow" id="glow"></div>
       <canvas id="gl" aria-hidden="true"></canvas>
@@ -226,18 +234,18 @@ footer a { text-decoration: none; } footer a:hover { color: var(--ink); }
         <div class="head"><div><span class="mono">Styles</span><h2 class="h2" id="styles-h">Pick a look. <em>Watch it first.</em></h2></div>
           <p class="lead">Every style is a template the engine renders with your clip, your hook and your voice. These are real renders from the app.</p></div>
         <div class="styles">
-          <figure class="tile"><div class="f"><video data-src="v2/media/story.mp4" muted loop playsinline preload="none"></video></div><b>Story</b></figure>
-          <figure class="tile"><div class="f"><video data-src="v2/media/versus.mp4" muted loop playsinline preload="none"></video></div><b>Versus</b></figure>
-          <figure class="tile"><div class="f"><video data-src="v2/media/stickman.mp4" muted loop playsinline preload="none"></video></div><b>Stickman</b></figure>
-          <figure class="tile"><div class="f"><video data-src="v2/media/ps2.mp4" muted loop playsinline preload="none"></video></div><b>PS2 cutscene</b></figure>
-          <figure class="tile"><div class="f"><video data-src="v2/media/pixel.mp4" muted loop playsinline preload="none"></video></div><b>Pixel</b></figure>
-          <figure class="tile"><div class="f"><video data-src="v2/media/chat.mp4" muted loop playsinline preload="none"></video></div><b>Chat</b></figure>
-          <figure class="tile"><div class="f"><video data-src="v2/media/stats.mp4" muted loop playsinline preload="none"></video></div><b>Stats</b></figure>
-          <figure class="tile"><div class="f"><video data-src="v2/media/tier.mp4" muted loop playsinline preload="none"></video></div><b>Tier list</b></figure>
-          <figure class="tile"><div class="f"><video data-src="v2/media/meme.mp4" muted loop playsinline preload="none"></video></div><b>Meme</b></figure>
-          <figure class="tile"><div class="f"><video data-src="v2/media/quiz.mp4" muted loop playsinline preload="none"></video></div><b>Quiz</b></figure>
-          <figure class="tile"><div class="f"><video data-src="v2/media/terminal.mp4" muted loop playsinline preload="none"></video></div><b>Terminal</b></figure>
-          <figure class="tile"><div class="f"><video data-src="v2/media/cartoon.mp4" muted loop playsinline preload="none"></video></div><b>Cartoon</b></figure>
+          <figure class="tile"><div class="f"><video data-src="v2/media/story.mp4" poster="v2/media/posters/story.jpg" muted loop playsinline preload="none"></video></div><b>Story</b></figure>
+          <figure class="tile"><div class="f"><video data-src="v2/media/versus.mp4" poster="v2/media/posters/versus.jpg" muted loop playsinline preload="none"></video></div><b>Versus</b></figure>
+          <figure class="tile"><div class="f"><video data-src="v2/media/stickman.mp4" poster="v2/media/posters/stickman.jpg" muted loop playsinline preload="none"></video></div><b>Stickman</b></figure>
+          <figure class="tile"><div class="f"><video data-src="v2/media/ps2.mp4" poster="v2/media/posters/ps2.jpg" muted loop playsinline preload="none"></video></div><b>PS2 cutscene</b></figure>
+          <figure class="tile"><div class="f"><video data-src="v2/media/pixel.mp4" poster="v2/media/posters/pixel.jpg" muted loop playsinline preload="none"></video></div><b>Pixel</b></figure>
+          <figure class="tile"><div class="f"><video data-src="v2/media/chat.mp4" poster="v2/media/posters/chat.jpg" muted loop playsinline preload="none"></video></div><b>Chat</b></figure>
+          <figure class="tile"><div class="f"><video data-src="v2/media/stats.mp4" poster="v2/media/posters/stats.jpg" muted loop playsinline preload="none"></video></div><b>Stats</b></figure>
+          <figure class="tile"><div class="f"><video data-src="v2/media/tier.mp4" poster="v2/media/posters/tier.jpg" muted loop playsinline preload="none"></video></div><b>Tier list</b></figure>
+          <figure class="tile"><div class="f"><video data-src="v2/media/meme.mp4" poster="v2/media/posters/meme.jpg" muted loop playsinline preload="none"></video></div><b>Meme</b></figure>
+          <figure class="tile"><div class="f"><video data-src="v2/media/quiz.mp4" poster="v2/media/posters/quiz.jpg" muted loop playsinline preload="none"></video></div><b>Quiz</b></figure>
+          <figure class="tile"><div class="f"><video data-src="v2/media/terminal.mp4" poster="v2/media/posters/terminal.jpg" muted loop playsinline preload="none"></video></div><b>Terminal</b></figure>
+          <figure class="tile"><div class="f"><video data-src="v2/media/cartoon.mp4" poster="v2/media/posters/cartoon.jpg" muted loop playsinline preload="none"></video></div><b>Cartoon</b></figure>
         </div>
       </div>
     </section>
