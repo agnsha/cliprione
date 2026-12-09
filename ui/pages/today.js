@@ -297,10 +297,10 @@
   async function setup(d) {
     const ai = await C.api("/api/ai/status").catch(() => ({}));
     const steps = [
+      ["Make your first reel", "Paste a Twitch, Kick or YouTube link. About 90 seconds later you have a captioned 9:16 reel.", d.reels.total > 0, "studio", "Make a reel"],
       ["Say what you post", "Name, topics and voice: every caption and hook starts from this.", !!d.brand, "settings", "Open Settings"],
-      ["Connect an AI app", "Claude Code, Codex or Cursor gets Cliprione's tools and does the work.", !!ai.ok, "connect", "Connect"],
       ["Add an account", "Each account gets its own browser window; you sign in once.", d.accounts.length > 0, "accounts", "Add account"],
-      ["Make your first reel", "Paste a stream clip link and get a captioned 9:16 reel.", d.reels.total > 0, "studio", "Open Studio"],
+      ["Connect an AI app (optional)", "Claude Code, Codex or Cursor gets Cliprione's tools and does the work for you.", !!ai.ok, "connect", "Connect"],
       ["Turn on autopilot", "Runs a few times a day: makes, posts and engages within your limits.", !!d.autopilot?.on, "autopilot", "Set up"],
     ];
     const done = steps.filter((x) => x[2]).length;

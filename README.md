@@ -20,12 +20,7 @@ A Windows app for clippers and small creators, with your AI app (Claude Code, Co
 
 ## Install
 
-Windows 10 or 11. You need:
-
-- **Python 3.12** on PATH, then `pip install -r engine/requirements.txt` and `playwright install chromium`
-- **ffmpeg** and **yt-dlp** on PATH (`winget install Gyan.FFmpeg yt-dlp.yt-dlp`)
-- **Google Chrome**
-- Optional: an AI app such as [Claude Code](https://claude.com/claude-code) for the assistant and autopilot
+Windows 10 or 11 and Google Chrome. That's it: the first time you open Cliprione it checks for Python 3.12, its libraries and ffmpeg, and installs whatever is missing with one click (winget and pip, per-user, no admin). Optional: an AI app such as [Claude Code](https://claude.com/claude-code) for the assistant and autopilot.
 
 Then either grab the installer from Releases, or run from source:
 
@@ -42,7 +37,7 @@ Settings > Help checks ffmpeg, yt-dlp, Chrome, voices, AI apps and disk space an
 
 ## First run
 
-Home shows a five-step setup card: say what you post, connect an AI app, add an account, make your first reel, turn on autopilot. Each step is one click.
+Home starts with one step: make your first reel. The sidebar shows five places (Home, Make, My reels, Post, Settings); **Show all tools** under them opens autopilot, trends, learning and the rest.
 
 `Ctrl+K` jumps to any page or action.
 

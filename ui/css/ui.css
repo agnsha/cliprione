@@ -301,3 +301,11 @@ dialog.palette input { width: 100%; border: 0; border-bottom: 1px solid var(--li
 .pl-item[aria-selected="true"] { background: var(--signal-wash); }
 .pl-none { padding: 14px; margin: 0; }
 .pl-foot { padding: 8px 20px 12px; border-top: 1px solid var(--line); }
+
+/* simple view toggle under the sidebar places */
+.nav-more { margin: 10px 12px 0; padding: 6px 0; background: none; border: 0; border-top: 1px solid var(--line); text-align: left; font: inherit; font-size: 13px; color: var(--ink-3); cursor: pointer; }
+.nav-more:hover { color: var(--ink); }
+/* Studio: the finished clip reel, right under the form */
+.mk-done { display: flex; gap: 18px; align-items: flex-start; margin-top: 14px; }
+.mk-done video { width: 200px; aspect-ratio: 9 / 16; border-radius: 12px; background: #000; flex: none; }
+.mk-done .row { flex-wrap: wrap; }

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="color-scheme" content="light dark">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self' 'unsafe-inline'">
+  <title>Cliprione setup</title>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/ui.css">
+  <style>
+    body { display: grid; place-items: center; min-height: 100vh; margin: 0; background: var(--canvas); -webkit-app-region: drag; }
+    .card { width: min(560px, 92vw); background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 32px; -webkit-app-region: no-drag; }
+    h1 { font-family: var(--display); font-size: 28px; margin: 0 0 6px; }
+    .steps { list-style: none; padding: 0; margin: 22px 0; display: grid; gap: 10px; }
+    .steps li { display: flex; gap: 12px; align-items: center; padding: 12px 14px; border-radius: 12px; background: var(--surface-2); }
+    .st { width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--line-2); flex: none; display: grid; place-items: center; font-size: 13px; font-weight: 700; }
+    li[data-state="done"] .st { background: var(--ok); border-color: var(--ok); color: #fff; }
+    li[data-state="done"] .st::after { content: "✓"; }
+    li[data-state="busy"] .st { border-color: var(--signal); border-top-color: transparent; animation: spin .8s linear infinite; }
+    li[data-state="fail"] .st { background: #c2362b; border-color: #c2362b; color: #fff; }
+    li[data-state="fail"] .st::after { content: "!"; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    li small { display: block; color: var(--ink-3); }
+    pre { height: 88px; overflow: auto; font: 11px/1.4 var(--mono); color: var(--ink-3); background: var(--surface-2); border-radius: 10px; padding: 10px; margin: 0 0 18px; white-space: pre-wrap; }
+    .row { display: flex; gap: 10px; align-items: center; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>One-time setup</h1>
+    <p class="muted" id="lead">Cliprione needs a few free tools to cut and caption video. Click once and it installs them for you. About 5 minutes, no admin password.</p>
+    <ul class="steps">
+      <li data-id="python"><span class="st"></span><div><b>Python 3.12</b><small>runs the video engine</small></div></li>
+      <li data-id="libs"><span class="st"></span><div><b>Video and caption libraries</b><small>speech-to-text, face finding, downloads</small></div></li>
+      <li data-id="ffmpeg"><span class="st"></span><div><b>ffmpeg</b><small>cuts and encodes the MP4</small></div></li>
+    </ul>
+    <pre id="log" aria-live="polite">Waiting…</pre>
+    <div class="row">
+      <button class="btn primary lg" id="go">Install and open Cliprione</button>
+      <button class="btn quiet" id="skip">Skip</button>
+    </div>
+  </div>
+  <script>
+    const need = new URLSearchParams(location.search).get("need")?.split(",") || [];
+    document.querySelectorAll(".steps li").forEach((li) => { if (!need.includes(li.dataset.id)) li.dataset.state = "done"; });
+    const log = document.getElementById("log"), go = document.getElementById("go");
+    window.cliprione.onSetup((kind, v) => {
+      if (kind === "log") { log.textContent = (log.textContent + "\n" + v).split("\n").slice(-60).join("\n"); log.scrollTop = 1e9; }
+      else { const li = document.querySelector(`li[data-id="${v.id}"]`); if (li) li.dataset.state = v.state; }
+    });
+    go.onclick = async () => {
+      go.disabled = true; go.textContent = "Installing… keep this window open"; log.textContent = "Starting";
+      const ok = await window.cliprione.setupRun();
+      if (!ok) { go.disabled = false; go.textContent = "Try again"; document.getElementById("lead").textContent = "Something did not install. The log below says what. Check your internet and click Try again."; }
+    };
+    document.getElementById("skip").onclick = async () => {
+      const r = await window.cliprione.setupSkip();
+      if (r !== true) log.textContent = "Cliprione can't start without Python yet: " + r;
+    };
+  </script>
+</body>
+</html>

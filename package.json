@@ -1,7 +1,7 @@
 {
   "name": "cliprione",
   "productName": "Cliprione",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Turn stream moments into captioned 9:16 reels and post them everywhere, with an AI app doing the work through local tools.",
   "main": "main.js",
   "scripts": {
@@ -68,6 +68,7 @@
       "allowToChangeInstallationDirectory": true,
       "createDesktopShortcut": true,
       "shortcutName": "Cliprione",
+      "artifactName": "Cliprione-Setup-${version}.${ext}",
       "installerIcon": "build/icon.ico",
       "uninstallerIcon": "build/icon.ico"
     }

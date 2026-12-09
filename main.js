@@ -5,8 +5,69 @@ const crypto = require("crypto");
 const net = require("net");
 const path = require("path");
 
-let engine;
+let engine, win;
 const token = crypto.randomBytes(24).toString("hex");
+const fs = require("fs");
+const { execFile } = require("child_process");
+const engineDir = () => (app.isPackaged ? path.join(process.resourcesPath, "engine") : path.join(__dirname, "engine"));
+
+// ---------- first-run setup: find or install Python 3.12, its libraries, ffmpeg and Chromium ----------
+// winget installs land on PATH only for new processes, so add the usual folders to ours
+const LA = process.env.LOCALAPPDATA || "";
+const extraPath = [path.join(LA, "Microsoft", "WinGet", "Links"), path.join(LA, "Programs", "Python", "Python312"), path.join(LA, "Programs", "Python", "Python312", "Scripts")];
+process.env.PATH = [...extraPath, process.env.PATH].join(path.delimiter);
+let PY = "python";
+const run = (cmd, args, opts = {}) => new Promise((ok) => {
+  const p = spawn(cmd, args, { windowsHide: true, env: process.env, ...opts });
+  let out = "";
+  const log = (d) => { out += d; String(d).split(/\r?\n/).filter(Boolean).forEach((l) => win?.webContents.send("setup-log", l.slice(0, 200))); };
+  p.stdout?.on("data", log); p.stderr?.on("data", log);
+  p.on("error", (e) => ok({ code: -1, out: String(e) }));
+  p.on("exit", (code) => ok({ code, out }));
+});
+const quiet = (cmd, args) => new Promise((ok) => execFile(cmd, args, { windowsHide: true, timeout: 20000 }, (e, so) => ok(e ? null : String(so))));
+async function findPython() {
+  for (const c of [path.join(LA, "Programs", "Python", "Python312", "python.exe"), "python", "py"]) {
+    const v = await quiet(c, [...(c === "py" ? ["-3.12"] : []), "-c", "import sys;print(sys.executable, sys.version_info[:2]>=(3,10))"]);
+    if (v && v.includes("True")) return v.trim().split(" True")[0];
+  }
+  return null;
+}
+const LIBS = "numpy,PIL,cv2,playwright,faster_whisper,requests,edge_tts,soundfile,cryptography,yt_dlp";
+async function missing() {
+  const py = await findPython();
+  if (py) PY = py;
+  const need = [];
+  if (!py) need.push("python");
+  if (!py || (await quiet(PY, ["-c", "import " + LIBS])) === null) need.push("libs");
+  if ((await quiet("ffmpeg", ["-version"])) === null) need.push("ffmpeg");
+  return need;
+}
+async function install() {
+  const step = (id, state) => win?.webContents.send("setup-step", { id, state });
+  const winget = (id) => run("winget", ["install", "-e", "--id", id, "--scope", "user", "--silent", "--accept-package-agreements", "--accept-source-agreements"]);
+  let need = await missing();
+  if (need.includes("python")) {
+    step("python", "busy"); await winget("Python.Python.3.12");
+    const py = await findPython();
+    if (!py) { step("python", "fail"); return false; }
+    PY = py; step("python", "done");
+  } else step("python", "done");
+  step("libs", "busy");
+  await run(PY, ["-m", "pip", "install", "--disable-pip-version-check", "-r", path.join(engineDir(), "requirements.txt")]);
+  await run(PY, ["-m", "playwright", "install", "chromium"]);
+  step("libs", (await quiet(PY, ["-c", "import " + LIBS])) === null ? "fail" : "done");
+  if ((await quiet("ffmpeg", ["-version"])) === null) { step("ffmpeg", "busy"); await winget("Gyan.FFmpeg"); }
+  step("ffmpeg", (await quiet("ffmpeg", ["-version"])) === null ? "fail" : "done");
+  need = await missing();
+  return need.length === 0;
+}
+ipcMain.handle("setup-run", async () => {
+  const ok = await install();
+  if (ok) { await openApp(); return true; }
+  return false;
+});
+ipcMain.handle("setup-skip", () => openApp().then(() => true, (e) => String(e.message)));
 
 function freePort() {
   return new Promise((ok) => {
@@ -19,9 +80,9 @@ function freePort() {
 
 function startEngine(port) {
   return new Promise((ok, fail) => {
-    const dir = app.isPackaged ? path.join(process.resourcesPath, "engine") : path.join(__dirname, "engine");
+    const dir = engineDir();
     const data = app.isPackaged ? { CLIPRIONE_DATA: path.join(app.getPath("userData"), "data") } : {}; // installed app: never write inside Program Files
-    engine = spawn("python", [path.join(dir, "app.py"), String(port), token, "--watch-stdin"], {
+    engine = spawn(PY, [path.join(dir, "app.py"), String(port), token, "--watch-stdin"], {
       cwd: dir,
       windowsHide: true,
       env: { ...process.env, PYTHONIOENCODING: "utf-8", ...data },
@@ -35,10 +96,15 @@ function startEngine(port) {
 
 const overlay = () => ({ color: "#00000000", symbolColor: nativeTheme.shouldUseDarkColors ? "#ECEDEF" : "#16181D", height: 40 });
 
-async function createWindow() {
+async function openApp() {
+  if (engine && engine.exitCode === null) return;
   const port = await freePort();
   await startEngine(port);
-  const win = new BrowserWindow({
+  win.loadFile(path.join(__dirname, "ui", "index.html"), { query: { port: String(port), token } });
+}
+
+async function createWindow() {
+  win = new BrowserWindow({
     width: 1360,
     height: 860,
     minWidth: 960,
@@ -53,7 +119,10 @@ async function createWindow() {
   nativeTheme.on("updated", () => win.setTitleBarOverlay(overlay()));
   win.webContents.setWindowOpenHandler(() => ({ action: "deny" }));
   win.webContents.on("will-navigate", (e) => e.preventDefault());
-  win.loadFile(path.join(__dirname, "ui", "index.html"), { query: { port: String(port), token } });
+  const need = await missing();
+  if (process.env.CLIPRIONE_SETUP) need.push(...process.env.CLIPRIONE_SETUP.split(",")); // test the setup screen
+  if (need.length) return win.loadFile(path.join(__dirname, "ui", "setup.html"), { query: { need: need.join(",") } });
+  await openApp();
 }
 
 ipcMain.handle("open-external", (_e, url) => {
@@ -74,7 +143,7 @@ app.whenReady().then(createWindow).catch((e) => {
   console.error(e);
   dialog.showErrorBox("Cliprione could not start", `${e.message}
 
-Cliprione needs Python 3.12 on PATH with its packages (see README.md).`);
+Close Cliprione and open it again: it checks Python, its libraries and ffmpeg, and offers to install what is missing.`);
   app.quit();
 });
 app.on("window-all-closed", () => app.quit());

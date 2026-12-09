@@ -515,6 +515,12 @@ main, footer, .nav { position: relative; z-index: 1; }
   *, *::before, *::after { animation-duration: 1ms !important; animation-delay: 0ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; }
   .band__row, .ruler__head { animation: none; }
 }
+.start3 { list-style: none; counter-reset: s; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; max-width: 760px; margin: 8px auto 28px; padding: 0; text-align: left; }
+.start3 li { counter-increment: s; padding: 16px 18px; border: 1px solid rgb(255 255 255 / .1); border-radius: 14px; background: rgb(255 255 255 / .03); }
+.start3 li::before { content: counter(s, decimal-leading-zero); display: block; font: 600 12px/1 var(--mono, monospace); color: var(--accent); margin-bottom: 10px; }
+.start3 b { display: block; font-size: 16px; }
+.start3 span { font-size: 14px; opacity: .7; }
+@media (max-width: 640px) { .start3 { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
@@ -1101,7 +1107,7 @@ main, footer, .nav { position: relative; z-index: 1; }
         </div>
         <div id="fq2" role="tabpanel" aria-labelledby="ft2" hidden>
           <details class="qa" name="faq"><summary><span class="qa__n">01</span>Does it work on Mac or Linux?<span class="qa__ic" aria-hidden="true"></span></summary><p>Not yet. Cliprione is a Windows 10 or 11 app.</p></details>
-          <details class="qa" name="faq"><summary><span class="qa__n">02</span>What do I need installed?<span class="qa__ic" aria-hidden="true"></span></summary><p>Python 3.12, ffmpeg, yt-dlp and Google Chrome. Settings, Help checks each one and tells you what to fix.</p></details>
+          <details class="qa" name="faq"><summary><span class="qa__n">02</span>What do I need installed?<span class="qa__ic" aria-hidden="true"></span></summary><p>Nothing up front. The first time you open Cliprione it checks your PC and installs what is missing (Python, ffmpeg and the caption libraries) with one click, in about five minutes, no admin password. You only need Windows 10 or 11 and Google Chrome.</p></details>
           <details class="qa" name="faq"><summary><span class="qa__n">03</span>Why does Windows SmartScreen warn me?<span class="qa__ic" aria-hidden="true"></span></summary><p>The installer is unsigned, so SmartScreen asks once. If you would rather not click through, run it from source.</p></details>
           <details class="qa" name="faq"><summary><span class="qa__n">04</span>Which voices can it use?<span class="qa__ic" aria-hidden="true"></span></summary><p>Edge voices work out of the box. Kokoro runs free on your PC once you install it, and ElevenLabs works with your own key.</p></details>
           <details class="qa" name="faq"><summary><span class="qa__n">05</span>Where do my keys and files stay?<span class="qa__ic" aria-hidden="true"></span></summary><p>On your PC. The engine listens on 127.0.0.1 only, with a one-time token, and API keys are encrypted with Windows DPAPI.</p></details>
@@ -1117,6 +1123,11 @@ main, footer, .nav { position: relative; z-index: 1; }
       <div class="final">
         <h2 class="display" id="final-h">Your next reel is <em>one paste away</em></h2>
         <p>Free for Windows 10 and 11. No account needed.</p>
+        <ol class="start3" aria-label="Your first reel in three steps">
+          <li><b>Download</b><span>One installer, about 130 MB.</span></li>
+          <li><b>Click Install once</b><span>It sets up Python and ffmpeg for you.</span></li>
+          <li><b>Paste a link</b><span>Your reel plays about 90 seconds later.</span></li>
+        </ol>
         <div class="row">
           <a class="btn btn--primary btn--lg" href="https://github.com/agnsha/cliprione/releases/latest/download/Cliprione-Setup-1.0.0.exe">Start clipping free<svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg></a>
           <a class="btn btn--ghost btn--lg" href="https://github.com/agnsha/cliprione"><img src="assets/icons/github.svg" alt="" width="16" height="16" style="filter:invert(1)">Read the source</a>

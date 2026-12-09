@@ -203,18 +203,25 @@
   };
 
   let cleanup = [];
+  // simple view (default): five places and the pages a new user needs; "All tools" shows everything
+  const SIMPLE = new Set(["today", "studio", "styles", "library", "accounts", "settings", "connect", "help"]);
+  C.simple = () => localStorage.getItem("pro") !== "1";
+  const shown = (p, cur) => !C.simple() || SIMPLE.has(p.id) || p.id === cur;
+  const label = (g) => (C.simple() && { create: "Make", library: "My reels", accounts: "Post" }[g.id]) || g.label;
   function sidebar() {
+    const more = C.h("button", { class: "nav-more", type: "button", title: C.simple() ? "Show autopilot, trends, learning and the rest" : "Back to the five main places",
+      on: { click: () => { localStorage.setItem("pro", C.simple() ? "1" : "0"); sidebar(); route(); } } }, C.simple() ? "Show all tools" : "Simple view");
     document.querySelector(".nav").replaceChildren(...C.groups.map((g) => {
-      const ps = C.groupPages(g), t = groupBadge(g);
-      return ps.length ? C.h("a", { href: "#/" + ps[0].id, "data-group": g.id }, C.icon(g.icon), C.h("span", {}, g.label), C.h("span", { class: "badge", hidden: !t }, t || "")) : null;
-    }).filter(Boolean));
+      const ps = C.groupPages(g).filter((p) => shown(p)), t = groupBadge(g);
+      return ps.length ? C.h("a", { href: "#/" + ps[0].id, "data-group": g.id }, C.icon(g.icon), C.h("span", {}, label(g)), C.h("span", { class: "badge", hidden: !t }, t || "")) : null;
+    }).filter(Boolean), more);
   }
   // the group's pages as tabs; the pill slides when you move between tabs of one group
   let tabsEl;
   function tabs(p) {
-    const ps = C.pages.filter((x) => x.group === p.group).sort((a, b) => a.order - b.order);
+    const ps = C.pages.filter((x) => x.group === p.group && shown(x, p.id)).sort((a, b) => a.order - b.order);
     if (ps.length < 2) return (tabsEl = null);
-    if (tabsEl?.dataset.group !== p.group) tabsEl = C.h("nav", { class: "tabs", "data-group": p.group, "aria-label": "Sections" }, C.h("i", { class: "pill", "aria-hidden": "true" }),
+    if (tabsEl?.dataset.group !== p.group || tabsEl.childElementCount - 1 !== ps.length) tabsEl = C.h("nav", { class: "tabs", "data-group": p.group, "aria-label": "Sections" }, C.h("i", { class: "pill", "aria-hidden": "true" }),
       ps.map((x) => C.h("a", { href: "#/" + x.id, "data-id": x.id }, x.title, C.h("span", { class: "badge", hidden: !C.badges[x.id] }, C.badges[x.id] || ""))));
     const el = tabsEl;
     el.querySelectorAll("a").forEach((a) => (a.dataset.id === p.id ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current")));

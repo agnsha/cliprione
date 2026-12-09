@@ -318,10 +318,33 @@ button.mk-card,a.mk-card{cursor:pointer}a.mk-card{text-decoration:none}
         C.clear(out, h("p", { class: "hint" }, "Downloading and captioning the clip. This takes 20-60 seconds…"));
         const c = await C.act(go, () => C.tool("save_clip", { url: url.value.trim(), ...(from.value ? { start: +from.value } : {}) }));
         if (!c) return C.clear(out);
-        C.clear(out, h("div", { class: "mk-frames" }, (c.frames || []).slice(0, 4).map((f) => h("img", { src: C.media(f), alt: "" }))),
+        C.clear(out, h("div", { class: "mk-frames" }, (c.frames || []).slice(0, 4).map((f) => h("img", { src: C.media(f.path || f), alt: "" }))),
           h("p", { class: "hint" }, `${c.streamer || "Clip"} · ${Math.round(c.seconds)} s · ${c.cam ? "webcam found, it goes on top" : "no webcam, full frame"}`));
         const r = await C.act(go, () => C.tool("make_clip_reel", { clip: c.clip, ...(hook.value.trim() ? { hook: hook.value.trim() } : {}) }));
-        if (r) { C.sound("send"); C.toast(r.hook ? "Rendering. It shows up in Library in a minute or two." : "Saved. Add a hook in Library to render it."); }
+        if (!r) return;
+        C.sound("send");
+        if (!r.started) return out.append(h("p", { class: "hint" }, "Saved. Add a hook in Library to render it."));
+        // stay on this screen: count up while it renders, then play the reel right here
+        const t0 = Date.now(), wait = h("p", { class: "hint" }, "Rendering your reel…");
+        out.append(wait);
+        go.disabled = true;
+        for (;;) {
+          await new Promise((ok) => setTimeout(ok, 3000));
+          if (!document.body.contains(out)) return;
+          const g = await C.tool("get_reel", { id: r.reel }).catch(() => null), st = g?.status || g?.reel?.status;
+          const video = g?.video || g?.reel?.video;
+          if (st === "rendered" && video) {
+            go.disabled = false; wait.remove();
+            out.append(h("div", { class: "mk-done" }, h("video", { src: C.media(video, Date.now()), controls: true, autoplay: true, loop: true, playsinline: true }),
+              h("div", {}, h("h3", {}, "Your reel is ready"), h("p", { class: "muted" }, `${r.hook} · rendered in ${Math.round((Date.now() - t0) / 1000)} s`),
+                h("div", { class: "row" }, window.cliprione && h("button", { class: "btn primary", type: "button", on: { click: () => window.cliprione.showFile(video) } }, C.icon("folder_open"), "Show the MP4"),
+                  h("button", { class: "btn", type: "button", on: { click: () => C.go("library") } }, "Open in My reels"),
+                  h("button", { class: "btn", type: "button", on: { click: () => C.go("accounts") } }, "Post it")))));
+            return;
+          }
+          if (st && st !== "rendering" && st !== "queued") { go.disabled = false; wait.textContent = `Render stopped (${st}). Open it in My reels to see why.`; return; }
+          wait.textContent = `Rendering your reel… ${Math.round((Date.now() - t0) / 1000)} s (usually about 90 s)`;
+        }
       } } },
         h("div", { class: "mk-way-h" }, h("span", { class: "ico" }, C.icon("cut")), h("div", {}, h("h3", {}, "Clip a stream"), h("p", { class: "muted" }, "Webcam on top, gameplay below, word captions and a hook. The streamer is credited."))),
         h("div", { class: "row" }, url, from), hook, h("div", { class: "row" }, go), out);
@@ -571,7 +594,7 @@ button.mk-card,a.mk-card{cursor:pointer}a.mk-card{text-decoration:none}
       C.toast(`${made.length} openings made; they are under Reels`);
     }
 
-    const id = ctx.params.id || reels[0]?.id;
+    const id = ctx.params.id; // Studio opens on "What are we making?"; a reel opens from My reels or the list here
     if (id) await open(id); else draw();
   }
 
