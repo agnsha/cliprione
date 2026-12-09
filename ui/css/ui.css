@@ -309,3 +309,8 @@ dialog.palette input { width: 100%; border: 0; border-bottom: 1px solid var(--li
 .mk-done { display: flex; gap: 18px; align-items: flex-start; margin-top: 14px; }
 .mk-done video { width: 200px; aspect-ratio: 9 / 16; border-radius: 12px; background: #000; flex: none; }
 .mk-done .row { flex-wrap: wrap; }
+/* updates */
+.upd { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.upd h2 { margin: 0 0 4px; }
+.upd p { margin: 0; }
+.upd-nudge { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; padding: 8px 10px; border-radius: var(--r-1); background: var(--signal); color: var(--on-signal); font-weight: 600; font-size: 13px; text-decoration: none; }

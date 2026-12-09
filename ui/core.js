@@ -257,9 +257,40 @@
   }
   C.refresh = route;
 
+  // ---------- updates: card on Settings, a nudge in the sidebar when a new version is out ----------
+  C.updateCard = () => {
+    const U = window.cliprione, h = C.h;
+    const msg = h("p", { class: "muted" }, "Checking for updates…"), btn = h("button", { class: "btn primary", hidden: true });
+    const card = h("section", { class: "card upd" }, h("div", {}, h("h2", {}, "Updates"), msg), btn);
+    if (!U?.updateCheck) { msg.textContent = "Updates work in the installed app."; return card; }
+    const check = async () => {
+      btn.hidden = true; msg.textContent = "Checking for updates…";
+      const r = await U.updateCheck();
+      if (r.error) { msg.textContent = `You have version ${r.current}. ${r.error}`; btn.hidden = false; btn.textContent = "Check again"; btn.onclick = check; return; }
+      if (!r.available) { msg.textContent = `You have the newest version (${r.current}).`; return; }
+      msg.textContent = `Version ${r.latest} is out. You have ${r.current}.` + (r.notes ? " " + r.notes : "");
+      btn.hidden = false; btn.textContent = `Update to ${r.latest}`;
+      btn.onclick = async () => {
+        btn.disabled = true; btn.textContent = "Downloading… 0%";
+        U.onUpdateProgress((p) => (btn.textContent = `Downloading… ${p}%`));
+        try { await U.updateDownload(); } catch (e) { btn.disabled = false; btn.textContent = "Try again"; msg.textContent = "The download failed: " + e.message; return; }
+        btn.disabled = false; btn.textContent = "Restart and install"; msg.textContent = `Version ${r.latest} is downloaded. Cliprione closes, installs it and opens again (about 20 seconds).`;
+        btn.onclick = () => { btn.disabled = true; btn.textContent = "Restarting…"; U.updateInstall(); };
+      };
+    };
+    check();
+    return card;
+  };
+  const updateNudge = async () => {
+    const r = await window.cliprione?.updateCheck?.().catch(() => null);
+    if (!r?.available) return;
+    document.querySelector(".side-foot").prepend(C.h("a", { class: "upd-nudge", href: "#/settings" }, C.icon("arrow_down"), `Update ${r.latest} is ready`));
+  };
+
   document.addEventListener("DOMContentLoaded", async () => {
     if (window.cliprione) document.querySelector(".shell").classList.add("mica"); // real Mica only in the app window
     sidebar();
+    setTimeout(updateNudge, 4000);
     window.addEventListener("hashchange", route);
     document.querySelector("#mute").addEventListener("click", (e) => {
       const m = localStorage.getItem("muted") === "1" ? "0" : "1";

@@ -207,7 +207,7 @@
       const snd = h("input", { type: "checkbox", id: "snd", checked: !muted, on: { change: (e) => { if (e.target.checked === (localStorage.getItem("muted") === "1")) document.querySelector("#mute")?.click(); } } });
       const logs = () => C.api("/api/system/logs").then((l) => C.sheet("Engine log", (body) => body.append(h("pre", { class: "code", style: { maxHeight: "60vh" } }, l.lines.join("\n") || "The log is empty."),
         h("div", { class: "row end" }, showBtn(l.path, "Show log file"))), { wide: true }), (e) => C.toast(e.message, "bad"));
-      C.clear(ctx.root, h("div", { class: "stack lg", style: { maxWidth: "860px" } },
+      C.clear(ctx.root, h("div", { class: "stack lg", style: { maxWidth: "860px" } }, C.updateCard(),
         section("Brand profile", h("div", { class: "stack" }, h("div", { class: "cols-2" }, field("Name", f.name), field("Topics", f.topics, "Comma between topics")),
           field("What it posts about", f.about), field("Voice", f.voice, "How captions and replies sound"),
           h("div", { class: "cols-2" }, field("Never", f.never, "One rule per line"), field("Links", f.links, "One https:// link per line"))), null, "What the AI works from in this workspace."),

@@ -67,6 +67,22 @@ ipcMain.handle("setup-run", async () => {
   if (ok) { await openApp(); return true; }
   return false;
 });
+// ---------- in-app updates from GitHub Releases (latest.yml), installed on restart ----------
+const { autoUpdater } = require("electron-updater");
+autoUpdater.autoDownload = false;
+const newer = (a, b) => { const x = a.split(".").map(Number), y = b.split(".").map(Number); for (let i = 0; i < 3; i++) if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) > (y[i] || 0); return false; };
+autoUpdater.on("download-progress", (p) => win?.webContents.send("update-progress", Math.round(p.percent)));
+ipcMain.handle("update-check", async () => {
+  const current = app.getVersion();
+  if (!app.isPackaged) return { current, error: "Updates work in the installed app, not from source." };
+  try {
+    const r = await autoUpdater.checkForUpdates();
+    const latest = r?.updateInfo?.version || current;
+    return { current, latest, available: newer(latest, current), notes: String(r?.updateInfo?.releaseNotes || "").replace(/<[^>]+>/g, "").slice(0, 600) };
+  } catch (e) { return { current, error: "Could not reach GitHub: " + e.message.split(String.fromCharCode(10))[0] }; }
+});
+ipcMain.handle("update-download", async () => { await autoUpdater.downloadUpdate(); return true; });
+ipcMain.handle("update-install", () => { engine?.kill(); setImmediate(() => autoUpdater.quitAndInstall(true, true)); });
 ipcMain.handle("setup-skip", () => openApp().then(() => true, (e) => String(e.message)));
 
 function freePort() {
