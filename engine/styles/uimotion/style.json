@@ -1,7 +1,7 @@
 {
  "id": "uimotion",
  "name": "UI motion",
- "description": "One interface shape that morphs between states: button, loader, card, done.",
+ "description": "One shape that morphs through an app's controls: button, loader, toggle, slider, done. Beat text: label | kind.",
  "aspect": "9:16",
  "kind": "text",
  "voice": true,
@@ -37,29 +37,34 @@
   }
  },
  "example": {
-  "title": "What happens when you tap pay",
-  "hook": "WHAT HAPPENS WHEN YOU TAP *PAY*",
+  "title": "4 tiny animations that make an app feel expensive",
+  "hook": "4 TINY ANIMATIONS THAT MAKE AN APP FEEL *EXPENSIVE*",
   "hook_style": "gap",
   "fields": {},
   "beats": [
    {
-    "text": "Tap Pay | 💳",
-    "say": "You tap pay.",
+    "text": "Get started | button",
+    "say": "A button that answers your tap.",
     "visual": ""
    },
    {
-    "text": "Checking | ⏳",
-    "say": "Your bank checks the card.",
+    "text": "Loading | loading",
+    "say": "A loader that spins fast, so the wait feels short.",
     "visual": ""
    },
    {
-    "text": "Approved | ✅",
-    "say": "Approved in under two seconds.",
+    "text": "Dark mode | toggle",
+    "say": "A toggle that slides, not snaps.",
     "visual": ""
    },
    {
-    "text": "Receipt sent | 📩",
-    "say": "And the receipt lands.",
+    "text": "Volume | slider",
+    "say": "A slider that follows your finger.",
+    "visual": ""
+   },
+   {
+    "text": "Saved | done",
+    "say": "And a check that draws itself.",
     "visual": ""
    }
   ]

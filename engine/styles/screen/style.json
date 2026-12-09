@@ -44,6 +44,11 @@
    "type": "text",
    "default": "Follow for part 2",
    "help": "End card call to action"
+  },
+  "product": {
+   "type": "text",
+   "default": "",
+   "help": "App name shown as a label under the window"
   }
  },
  "example": {

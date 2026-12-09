@@ -1,7 +1,7 @@
 {
  "id": "meme",
  "name": "Meme panels",
- "description": "Meme panels with Impact text and a big reaction that slams in. Made-up content.",
+ "description": "Meme slideshow: a white caption bar on top, the picture below (beat visual = an image, else the emoji), one meme per beat.",
  "aspect": "9:16",
  "kind": "text",
  "voice": true,
@@ -43,18 +43,18 @@
   "fields": {},
   "beats": [
    {
-    "text": "ALARM RINGS | 😴 | 5 MORE MINUTES",
-    "say": "The alarm rings. Five more minutes.",
+    "text": "me opening the fridge for the 9th time hoping new food appeared | 🧐",
+    "say": "Me opening the fridge for the ninth time.",
     "visual": ""
    },
    {
-    "text": "CHECKS TIME | 😳 | IT IS 9:40",
-    "say": "Checks the time. It is nine forty.",
+    "text": "the same 3 eggs: | 🥚",
+    "say": "The same three eggs.",
     "visual": ""
    },
    {
-    "text": "GETS TO WORK | 💀 | MEETING STARTED",
-    "say": "Gets to work. The meeting already started.",
+    "text": "me ordering food anyway | 📱 | NO REGRETS",
+    "say": "Ordering food anyway.",
     "visual": ""
    }
   ]

@@ -9,7 +9,7 @@
  "fields": {
   "theme": {
    "type": "select",
-   "default": "dark",
+   "default": "light",
    "help": "Colour theme",
    "options": [
     "dark",
@@ -34,13 +34,20 @@
    "type": "text",
    "default": "Follow for part 2",
    "help": "End card call to action"
+  },
+  "kicker": {
+   "type": "text",
+   "default": "",
+   "help": "Small line above the number (source, data set)"
   }
  },
  "example": {
   "title": "Your phone time in numbers",
   "hook": "YOUR PHONE TIME IN *NUMBERS*",
   "hook_style": "number",
-  "fields": {},
+  "fields": {
+   "kicker": "Screen time · 2026 survey"
+  },
   "beats": [
    {
     "text": "4.5 h | a day on the phone (example)",

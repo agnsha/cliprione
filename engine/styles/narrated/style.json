@@ -48,13 +48,35 @@
    "type": "text",
    "default": "Follow for part 2",
    "help": "End card call to action"
+  },
+  "sub": {
+   "type": "text",
+   "default": "r/AskReddit",
+   "help": "Subreddit on the card"
+  },
+  "user": {
+   "type": "text",
+   "default": "throwaway_22",
+   "help": "Username on the card"
+  },
+  "upvotes": {
+   "type": "text",
+   "default": "18.4K",
+   "help": "Upvotes on the card"
+  },
+  "comments": {
+   "type": "text",
+   "default": "2,113",
+   "help": "Comments on the card"
   }
  },
  "example": {
   "title": "AITA for eating my own cake",
   "hook": "AITA FOR EATING MY OWN *CAKE*?",
   "hook_style": "callout",
-  "fields": {},
+  "fields": {
+   "sub": "r/AmItheAsshole"
+  },
   "beats": [
    {
     "text": "My roommate labelled my cake as hers.",

@@ -3,8 +3,8 @@
 <body>
 <script src="../_shared/kit.js"></script>
 <script>
-// A small 3D world on a round wooden base that fills up line by line: houses, trees, cars, people, towers drop in;
-// rain, snow or fire arrive with the words; a brass plaque on the base counts the years or the number.
+// A small 3D world on a floating block of ground (grass, soil and rock layers) that fills up line by line: houses, trees, cars, people, towers drop in;
+// rain, snow or fire arrive with the words; a counter in the top-left corner counts the years or the number.
 let R, F;
 const D = K.d3;
 const PIECE = { house: "house", home: "house", tree: "tree", car: "car", fire: "fire", money: "bank", bank: "bank", rocket: "tower", chart: "tower", laptop: "tower", heart: "people", trophy: "people", water: "lake", ice: "lake" };
@@ -49,27 +49,29 @@ window.seek = (t) => {
   const c = K.ctx, W = R.w, H = R.h, B = K.beatAt(t), b = B.b;
   c.setTransform(1, 0, 0, 1, 0, 0);
   const night = b.tags.time === "night" || b.weather === "rain";
-  const g = c.createRadialGradient(W / 2, H * 0.45, 100, W / 2, H * 0.45, H * 0.8);
-  g.addColorStop(0, night ? "#3a4560" : "#f4ead8"); g.addColorStop(1, night ? "#151a26" : "#c9b89b");
+  const g = c.createLinearGradient(0, 0, 0, H);
+  g.addColorStop(0, night ? "#151a26" : "#8fcaf2"); g.addColorStop(1, night ? "#3a4560" : "#eef8ff");
   c.fillStyle = g; c.fillRect(0, 0, W, H);
   const ang = t * 0.18 + B.i * 0.4, dist = 23 - 2 * K.ease.io(B.p);
   D.begin({ pos: [Math.sin(ang) * dist, 15, Math.cos(ang) * dist], target: [0, -1.5, 0], fov: 46 }, { amb: night ? 0.35 : 0.5, outline: "rgba(40,30,20,.55)" });
-  D.cyl(6.2, 0.4, "#9a6a3c", 24, { cap: "#6fae55" });
-  D.push(); D.move(0, -1.2, 0); D.cyl(6.6, 1.2, "#7a4f2a", 24, { cap: "#8a5a34" }); D.pop();
+  // the block: grass on top, then soil, rock and a dark bottom layer; a road runs along the front edge
+  [[-0.2, 0.6, "#5f9e47", "#74b85a"], [-1.8, 1.6, "#8a5a34"], [-3, 1.2, "#77706a"], [-3.9, 0.9, "#4f3d2e"]].forEach(([y, h, side, top], k) => {
+    D.push(); D.move(0, y, 0); D.box(13, h, 13, top ? [side, side, side, side, top, side] : side, { skip: k === 3 ? ["top"] : k ? ["top", "bottom"] : ["bottom"] }); D.pop();
+  });
+  D.push(); D.move(0, 0.4, 5.6); D.box(13, 0.04, 1.4, "#55585e"); for (let x = -5.5; x < 6; x += 2) { D.push(); D.move(x, 0.04, 0); D.box(0.9, 0.02, 0.14, "#f2f2f2"); D.pop(); } D.pop();
   R.pieces.forEach((p) => piece(p, t));
   D.end(c);
   // fire on the newest pieces, weather over the scene
   if (b.burn) R.pieces.filter((p) => p.beat === B.i).forEach((p) => { const s = D.project([p.x, 1.6, p.z]); if (s) { K.P.look = "flat"; K.P.lw = 3; K.prop("fire", s[0], s[1] - 60, 160, t); } });
   if (b.weather === "rain") K.particles(160, t, 0.7, (i, k, r) => { c.strokeStyle = "rgba(200,220,255,.6)"; c.lineWidth = 3; c.beginPath(); c.moveTo(r(1) * W, k * H); c.lineTo(r(1) * W - 10, k * H + 40); c.stroke(); });
   if (b.weather === "snow") K.particles(120, t, 5, (i, k, r) => { c.fillStyle = "#fff"; c.beginPath(); c.arc(r(1) * W + Math.sin(k * 8 + i) * 30, k * H, 6, 0, K.TAU); c.fill(); });
-  // brass plaque on the base
-  const pl = D.project([Math.sin(ang) * 6.4, -0.6, Math.cos(ang) * 6.4]);
-  if (b.count && pl) {
+  // the counter: a dark tag in the top-left corner, label small, number big
+  if (b.count) {
     const n = b.count, from = b.prevCount && b.prevCount.year === n.year ? b.prevCount.value : n.year ? n.value : 0;
-    const v = K.lerp(from, n.value, K.ease.io(K.seg(B.lt, 0.1, 1.2)));
-    c.fillStyle = "#c9a24a"; c.strokeStyle = "#6a4f1a"; c.lineWidth = 6;
-    c.beginPath(); c.roundRect(pl[0] - 220, pl[1] - 50, 440, 100, 14); c.fill(); c.stroke();
-    K.text(c, (F.counter_label ? F.counter_label + " " : "") + K.fmtNum(v, n), pl[0], pl[1] + 4, { size: 54, font: K.font(54, "Georgia, serif", 700), fill: "#3a2a0c" });
+    const v = K.lerp(from, n.value, K.ease.io(K.seg(B.lt, 0.1, 1.2))), x = W * 0.07, y = H * 0.1;
+    c.fillStyle = "rgba(18,20,26,.86)"; c.beginPath(); c.roundRect(x, y, 380, 150, 22); c.fill();
+    K.text(c, (F.counter_label || (n.year ? "YEAR" : "TOTAL")).toUpperCase(), x + 30, y + 42, { size: 30, font: K.font(30, "'Segoe UI', sans-serif", 700), fill: "#a9b0bd", align: "left" });
+    K.text(c, K.fmtNum(v, n), x + 30, y + 100, { size: 64, font: K.font(64, "'Arial Black', sans-serif"), fill: "#ffd84d", align: "left" });
   }
   K.caption(c, t, { y: H * 0.8, size: W * 0.08 });
   K.endCard(c, t);

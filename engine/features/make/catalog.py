@@ -123,7 +123,7 @@ STYLES = [
     _s("stats", "Stats", "text", "Numbers that count up on screen, one per beat.",
        "test", "1 video, 48 hours, 2.1 million views", on=True),
     _s("versus", "Versus", "text", "Two sides split on screen, round by round, then a winner.",
-       "versus", "GTA 5 vs GTA 6: the same jump", on=True, proven=True, aliases=["vs"]),
+       "versus", "GTA 5 vs GTA 6: the same jump", on=True, proven=True, aliases=["vs", "free_vs_paid", "freepaid"]),
     _s("terminal", "Terminal", "text", "Text typed into a terminal; the log tells the story.",
        "test", "I let a script run my channel for a week"),
     _s("narrated", "Narrated post", "text", "A Reddit or greentext post read out over moving gameplay.",

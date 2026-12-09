@@ -10,11 +10,11 @@
     story: { mode: "swap", bg: "#1a1210", acc: "#FF8A3D", card: (b, i) => `<div class="big-n">${String(i + 1).padStart(2, "0")}</div><div class="head">${M(b.text)}</div>` },
     list: { mode: "stack", bg: "#0f1622", acc: "#3AA6FF", card: (b, i) => `<div class="row"><b class="n">${i + 1}</b><div>${M(b.text)}</div></div>` },
     post: { mode: "stack", bg: "#0d1b2a", acc: "#3AA6FF", typed: true, card: (b, i, r) => `<div class="post"><div class="who"><i class="av">${E((r.fields.name || "A")[0])}</i><div><b>${E(r.fields.name || "Anon")}</b><span>${E(r.fields.handle || "@anon")}</span></div></div><div class="body typed"></div><div class="meta"><span>Reply</span><span class="lk" data-n="${E(r.fields.likes || "12.4K")}">0</span></div></div>` },
-    stats: { mode: "swap", bg: "#0c1410", acc: "#2BD67B", card: (b) => { const [v, l] = P(b.text); return `<div class="stat"><div class="v mono" data-count="${E(v)}">${E(v)}</div><div class="l">${M(l || "")}</div><div class="bar"><i style="width:${R.clamp(pct(v) / 100, .08, 1) * 100}%"></i></div></div>`; } },
+    stats: { mode: "swap", bg: "#eceef1", light: true, acc: "#2f6bff", card: (b, i, r) => { const [v, l] = P(b.text); return `<div class="stat">${r.fields.kicker ? `<div class="k mono">${E(r.fields.kicker)}</div>` : ""}<div class="v" data-count="${E(v)}">${E(v)}</div><div class="l">${M(l || "")}</div><div class="bar"><i style="width:${R.clamp(pct(v) / 100, .08, 1) * 100}%"></i></div></div>`; } },
     versus: { mode: "swap", bg: "#111", acc: "#FFD84D", card: (b) => { const [n, a, c, w] = P(b.text); return `<div class="vs ${(w || "").toUpperCase()}"><div class="rd">${M(n || "")}</div><div class="side a">${M(a || "")}</div><div class="mid">VS</div><div class="side b">${M(c || "")}</div></div>`; } },
     terminal: { mode: "stack", bg: "#05080a", acc: "#2BD67B", parts: true, card: (b) => P(b.text).map((l, k) => `<div class="tl ${k ? "out" : "cmd"}">${E(l)}</div>`).join("") },
     narrated: { mode: "stack", bg: "#1b1b1b", acc: "#FFD84D", runner: true, card: (b, i, r) => r.fields.mode === "greentext" ? `<div class="gt">&gt;${E(b.text)}</div>` : `<div class="rd-line">${M(b.text)}</div>` },
-    meme: { mode: "swap", bg: "#000", acc: "#fff", shake: 14, card: (b) => { const [top, art, bot] = P(b.text); return `<div class="meme"><div class="mt">${E(top || "")}</div><div class="art emoji">${E(art || "😐")}</div><div class="mt">${E(bot || "")}</div></div>`; } },
+    meme: { mode: "swap", bg: "#000", acc: "#fff", shake: 5, card: (b) => { const [top, art, bot] = P(b.text), v = String(b.visual || "").trim(); const pic = /\.(png|jpe?g|webp|gif)$/i.test(v) ? `<img src="${E(R.url(v))}">` : `<span class="art emoji">${E(art || "😐")}</span>`; return `<div class="meme"><div class="mbar">${E(top || "")}</div><div class="mart">${pic}</div>${bot ? `<div class="mbot">${E(bot)}</div>` : ""}</div>`; } },
     slides: { mode: "swap", bg: "#efe9df", light: true, acc: "#111", slide: true, card: (b, i, r) => `<div class="sl"><div class="pg mono">${i + 1}/${r.beats.length}</div><div class="st">${M(b.text)}</div></div>` },
     chat: { mode: "stack", bg: "#0b0b0d", acc: "#3AA6FF", card: (b) => { const m = b.text.match(/^\s*([AB])\s*:\s*(.*)$/i) || [0, "A", b.text]; return `<div class="bub ${m[1].toUpperCase() === "B" ? "me" : ""}"><span class="dots">•••</span><span class="msg">${M(m[2])}</span></div>`; } },
     quiz: { mode: "swap", bg: "#101a2e", acc: "#FFD84D", card: (b) => { const [q, ...o] = P(b.text); return `<div class="quiz"><div class="q">${M(q)}</div>${o.map((x, k) => `<div class="opt ${x.startsWith("*") ? "ok" : ""}"><b>${"ABCD"[k]}</b>${E(R.plain(x))}</div>`).join("")}<div class="ring mono"></div></div>`; } },
@@ -30,8 +30,8 @@
     series: { mode: "stack", bg: "#071410", acc: "#2BD67B", card: (b) => { const [d, v, n] = P(b.text); return `<div class="log"><b class="mono">${E(d)}</b><span class="mono ${String(v).trim().startsWith("-") ? "neg" : "pos"}">${E(v || "")}</span><div>${M(n || "")}</div></div>`; } },
     vote: { mode: "stack", bg: "#14101c", acc: "#FFD84D", card: (b) => { const t = P(b.text); if (/^poll/i.test(t[0])) { const n = pct(t[3] || "50"); return `<div class="poll"><div class="pr"><i style="--w:${n}%"></i><span>${E(t[1] || "")}</span><b>${n}%</b></div><div class="pr"><i style="--w:${100 - n}%"></i><span>${E(t[2] || "")}</span><b>${100 - n}%</b></div></div>`; } return `<div class="cm"><i class="av">${E((t[0] || "u")[0])}</i><div><b>${E(t[0])}</b><div>${M(t[1] || "")}</div><span>♥ ${E(t[2] || "")}</span></div></div>`; } },
     ask: { mode: "stack", bg: "#0d0f14", acc: "#2BD67B", typed: true, card: (b) => { const q = /^\s*q\s*:/i.test(b.text); return `<div class="ask ${q ? "q" : "a"}">${q ? "" : '<i class="bot">✦</i>'}<div class="typed"></div></div>`; } },
-    screen: { mode: "screen", bg: "#16181d", acc: "#FFD84D" },
-    uimotion: { mode: "morph", bg: "#0b0c10", acc: "#3AA6FF" },
+    screen: { mode: "screen", bg: "#1d1236", acc: "#FFD84D" },
+    uimotion: { mode: "morph", bg: "#170f33", acc: "#6d5dfc" },
     dumb: { mode: "swap", bg: "#ff3b30", acc: "#FFD84D", shake: 22, dumb: true, card: (b) => { const [s, art] = P(b.text); return `<div class="dumb"><div class="art emoji">${E(art || "🤯")}</div><div class="ds">${M(s)}</div></div>`; } },
   };
 
@@ -45,13 +45,14 @@
         st = stage;
         document.documentElement.style.setProperty("--acc", D.acc);
         st.classList.add("s-" + id);
-        st.style.background = D.light ? D.bg : `radial-gradient(120% 80% at 50% 20%, ${D.bg} 0%, #050506 100%)`;
-        if (D.light) document.documentElement.style.setProperty("--ink", "#15171B");
+        const light = D.light;
+        st.style.background = light ? D.bg : `radial-gradient(120% 80% at 50% 20%, ${D.bg} 0%, #050506 100%)`;
+        if (light) document.documentElement.style.setProperty("--ink", "#15171B");
         const blobs = R.el("div", "blobs fill", '<i></i><i></i><i></i>', st);
         extra.blobs = [...blobs.children];
         if (D.runner) extra.runner = runner(st, r);
         cam = R.el("div", "cam fill", "", st);
-        const top = R.tall ? 330 : r.h * 0.2, bottom = R.tall ? r.h * 0.6 : r.h * 0.95;
+        const top = R.tall ? 330 : r.h * 0.2, bottom = id === "narrated" && D.runner && R.tall ? r.h * 0.44 : R.tall ? r.h * 0.6 : r.h * 0.95;
         box = R.el("div", "box", "", cam);
         R.css(box, { top: top + "px", height: bottom - top + "px" });
         extra.rail = R.el("div", "rail", "", box);
@@ -61,6 +62,10 @@
         else if (D.mode === "morph") buildMorph(r);
         else cards = r.beats.map((b, i) => { const c = R.el("div", "card", D.card(b, i, r), extra.rail); c.style.opacity = 0; return c; });
         if (D.mode === "swap") cards.forEach((c) => c.classList.add("one"));
+        if (id === "narrated" && r.fields.mode !== "greentext") {
+          extra.rail.prepend(R.el("div", "rd-head", `<i class="av"></i><div><b>${E(r.fields.sub || "r/AskReddit")}</b><span>u/${E(r.fields.user || "throwaway_22")} · 5h</span></div>`));
+          extra.meta = R.el("div", "rd-meta", `<span>▲ <b data-n="${E(r.fields.upvotes || "18.4K")}">0</b> ▼</span><span>💬 ${E(r.fields.comments || "2,113")}</span>`, extra.rail);
+        }
         if (D.watch) extra.watch = R.el("div", "watch mono", "0:00.0", cam);
         hook = R.hookCard(cam, r.hook || r.title, { size: R.plain(r.hook).length > 28 ? 64 : 76 });
         hookTo = top - 60;
@@ -73,6 +78,7 @@
         R.tf(cam, sx, sy, 1.012 + 0.012 * R.wave(t, 0.13) + pun, D.dumb ? 2.5 * R.wave(t, 0.7) : 0);
         extra.blobs.forEach((e, k) => R.tf(e, 260 * R.wave(t, 0.05 + k * 0.03, k * 2), 300 * R.wave(t, 0.04 + k * 0.02, k), 1 + 0.15 * R.wave(t, 0.1, k)));
         extra.runner?.(t);
+        if (extra.meta) { const n = extra.meta.querySelector("[data-n]"); n.textContent = R.count(n.dataset.n, t, 1.1, 3.2); }
         // the hook: big in frame 0, moves up to a header as the first beat lands
         const hp = R.in(t, 0.9, 0.5, "inOut");
         const hy = R.lerp(r.h * 0.4, hookTo, hp), hs = R.lerp(1.02 + 0.04 * R.wave(t, 1.5), 0.62, hp);
@@ -167,6 +173,7 @@
       else view.innerHTML = '<div class="mock"><div class="side"></div><div class="main"><div class="h1"></div>' + Array.from({ length: 6 }, (_, k) => `<div class="mrow"><i></i><b style="width:${40 + (k * 17) % 50}%"></b></div>`).join("") + '<div class="btnm">Save</div></div></div>';
       extra.cursor = R.el("div", "cursor", "➤", view);
       extra.ripple = R.el("div", "ripple", "", view);
+      if (r.fields.product) R.el("div", "ppill", E(r.fields.product), box);
       extra.label = R.el("div", "slabel", "", box);
       extra.pts = r.beats.map((b, k) => { const m = String(b.visual || "").match(/(\d+(?:\.\d+)?)\s*,\s*(\d+(?:\.\d+)?)/); return m ? [+m[1], +m[2]] : [[0.3, 0.3], [0.7, 0.45], [0.5, 0.7], [0.78, 0.86]][k % 4]; });
     }
@@ -184,36 +191,67 @@
       extra.label.style.opacity = R.in(t, Math.max(b.start, 1.1), 0.3);
     }
 
-    // ----- UI motion: one shape morphing between states -----
+    // ----- UI motion: one shape that becomes a button, a loader, a toggle, a slider, a check or a card; a cursor drives it -----
+    // beat text "label | kind" (kind: button, loading, toggle, slider, done, card); no kind = the next one in that order
+    const SIZE = { button: [560, 150, 75], loading: [190, 190, 95], toggle: [250, 136, 68], slider: [700, 54, 27], done: [210, 210, 105], card: [760, 420, 44] };
     function buildMorph(r) {
-      extra.m = R.el("div", "morph", '<div class="mi emoji"></div><div class="mt"></div>', box);
-      const shapes = [[520, 150, 75, "#3AA6FF"], [180, 180, 90, "#FFD84D"], [760, 420, 40, "#1E2127"], [300, 300, 150, "#2BD67B"], [880, 220, 28, "#FF8A3D"]];
-      extra.st = r.beats.map((b, k) => { const [label, icon] = P(b.text); return { s: shapes[k % shapes.length], label, icon: icon || "" }; });
+      extra.m = R.el("div", "morph", "", box);
+      extra.ml = R.el("div", "mlab", "", box);
+      extra.cur = R.el("div", "mcur", '<svg viewBox="0 0 24 24" width="84" height="84"><path d="M4 2l16 10-7 1.5L9.5 21z" fill="#fff" stroke="#111" stroke-width="1.4" stroke-linejoin="round"/></svg>', box);
+      const order = ["button", "loading", "toggle", "slider", "done"];
+      extra.st = r.beats.map((b, k) => { const [label, kind] = P(b.text), kd = String(kind || "").trim().toLowerCase(); const kk = SIZE[kd] ? kd : order[k % order.length]; return { kind: kk, s: SIZE[kk], label }; });
     }
     function drawMorph(t, r, i) {
-      const a = extra.st[Math.max(0, i - 1)].s, c = extra.st[i].s, p = R.in(t, Math.max(r.beats[i].start, i ? 0 : 1.1), 0.55, "back");
-      const m = extra.m;
-      R.css(m, { width: R.lerp(a[0], c[0], p) + "px", height: R.lerp(a[1], c[1], p) + "px", borderRadius: R.lerp(a[2], c[2], p) + "px", background: p > 0.5 ? c[3] : a[3] });
-      m.style.transform = `translate(-50%,-50%) rotate(${4 * R.wave(t, 0.3)}deg) scale(${t < 1.1 ? 0 : 1})`;
-      m.firstChild.textContent = extra.st[i].icon;
-      m.lastChild.innerHTML = M(extra.st[i].label);
-      m.lastChild.style.opacity = R.prog(t, r.beats[i].start + 0.25, r.beats[i].start + 0.5);
+      const s0 = Math.max(r.beats[i].start, i ? 0 : 1.1), C = extra.st[i], a = extra.st[Math.max(0, i - 1)].s, m = extra.m;
+      const p = R.in(t, s0, 0.5, "back"), click = s0 + 0.55, act = R.in(t, click + 0.1, 0.45, "inOut"), shown = t >= 1.1;
+      R.css(m, { width: R.lerp(a[0], C.s[0], p) + "px", height: R.lerp(a[1], C.s[1], p) + "px", borderRadius: R.lerp(a[2], C.s[2], p) + "px" });
+      if (m.dataset.k !== C.kind + i) {
+        m.dataset.k = C.kind + i;
+        m.className = "morph k-" + C.kind;
+        const txt = C.kind === "button" || C.kind === "card";
+        m.innerHTML = txt ? `<span class="bt">${M(C.label)}</span>` : { loading: '<i class="spin"></i>', toggle: '<i class="knob"></i>', slider: '<i class="fill"></i><i class="knob"></i>' }[C.kind] || '<svg viewBox="0 0 24 24"><path class="ck" d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+        extra.ml.innerHTML = txt ? "" : M(C.label);
+      }
+      m.style.opacity = shown ? 1 : 0;
+      m.style.transform = `translate(-50%,-50%) scale(${1 - 0.06 * R.bump(t, [click], 0.18)})`;
+      const v = 0.15 + 0.6 * act;
+      if (C.kind === "loading") m.firstChild.style.transform = `rotate(${t * 520}deg)`;
+      m.style.background = C.kind === "toggle" && act > 0.5 ? "var(--acc)" : "";
+      if (C.kind === "toggle") m.firstChild.style.transform = `translateX(${act * 114}px)`;
+      if (C.kind === "slider") { m.children[0].style.width = v * 100 + "%"; m.children[1].style.left = `calc(${v * 100}% - 40px)`; }
+      if (C.kind === "done") m.querySelector(".ck").style.strokeDashoffset = 30 * (1 - R.in(t, s0 + 0.3, 0.5));
+      extra.ml.style.opacity = R.prog(t, s0 + 0.2, s0 + 0.5);
+      // the cursor glides in, presses, and drags the toggle or slider with it
+      const W = box.clientWidth, H = box.clientHeight * 0.46, cp = R.in(t, s0, 0.55, "inOut");
+      const tx = W / 2 + (C.kind === "slider" ? (v - 0.5) * C.s[0] : C.kind === "toggle" ? (act - 0.5) * 114 : 30);
+      R.tf(extra.cur, R.lerp(W * 0.82, tx, cp), R.lerp(H * 1.9, H + 10, cp), 1 - 0.15 * R.bump(t, [click], 0.18));
+      extra.cur.style.opacity = shown ? 1 : 0;
     }
 
     // ----- narrated: an endless runner drawn on canvas, or the user's own background video -----
     function runner(st, r) {
       if (r.fields.background && R.isVideo(r.fields.background)) { R.video(st, r.fields.background, { cls: "fill bgv" }); return null; }
       const c = R.el("canvas", "fill", null, st);
-      c.width = r.w / 2; c.height = r.h / 2;
+      c.width = r.w / 2; c.height = r.h / 2; R.css(c, { width: "100%", height: "100%" });
       const g = c.getContext("2d");
-      return (t) => {
-        const w = c.width, h = c.height, sp = 260 * t;
-        g.fillStyle = "#58b6ff"; g.fillRect(0, 0, w, h);
-        for (let k = 0; k < 5; k++) { g.fillStyle = `hsl(${120 + k * 8} 45% ${30 + k * 6}%)`; const off = (sp * (0.2 + k * 0.2)) % 160; for (let x = -160; x < w + 160; x += 160) g.fillRect(x - off, h * (0.42 + k * 0.1), 120, h); }
-        g.fillStyle = "#6b4b2a"; g.fillRect(0, h * 0.84, w, h);
-        for (let x = -(sp % 90); x < w; x += 90) { g.fillStyle = "#7fd04c"; g.fillRect(x, h * 0.83, 70, 14); }
-        const jy = Math.abs(Math.sin(t * 3.1)) * 90;
-        g.fillStyle = "#fff"; g.fillRect(w * 0.3, h * 0.83 - 60 - jy, 34, 60);
+      return (t) => { // a synthwave road: striped sun, neon edges, lines rushing in, cubes to dodge, a glowing cube that hops
+        const w = c.width, h = c.height, hz = h * 0.56, cx = w / 2, road = (f) => 8 + (w * 0.65 - 8) * f;
+        g.shadowBlur = 0; g.globalAlpha = 1;
+        let gr = g.createLinearGradient(0, 0, 0, hz); gr.addColorStop(0, "#0b0620"); gr.addColorStop(1, "#3a0f4f"); g.fillStyle = gr; g.fillRect(0, 0, w, hz);
+        const sr = w * 0.24, sy = hz - sr * 0.35;
+        g.save(); g.beginPath(); g.rect(0, 0, w, hz); g.clip(); g.beginPath(); g.arc(cx, sy, sr, 0, Math.PI * 2); g.clip();
+        gr = g.createLinearGradient(0, sy - sr, 0, sy + sr); gr.addColorStop(0, "#ffd25a"); gr.addColorStop(1, "#ff4f8b"); g.fillStyle = gr; g.fillRect(cx - sr, sy - sr, sr * 2, sr * 2);
+        g.fillStyle = "#3a0f4f"; for (let k = 0; k < 6; k++) g.fillRect(cx - sr, sy + sr * (0.04 + k * 0.15), sr * 2, 3 + k * 2.4);
+        g.restore();
+        gr = g.createLinearGradient(0, hz, 0, h); gr.addColorStop(0, "#1a0833"); gr.addColorStop(1, "#05020c"); g.fillStyle = gr; g.fillRect(0, hz, w, h - hz);
+        g.lineWidth = 2; g.strokeStyle = "#ff3fd1"; g.shadowColor = "#ff3fd1"; g.shadowBlur = 12;
+        for (let k = 0; k < 10; k++) { const f = ((k + (t * 1.6) % 1) / 10) ** 2, y = hz + (h - hz) * f; g.globalAlpha = Math.min(1, f * 3); g.beginPath(); g.moveTo(cx - road(f), y); g.lineTo(cx + road(f), y); g.stroke(); }
+        g.globalAlpha = 1; g.lineWidth = 4; g.strokeStyle = "#22e6ff"; g.shadowColor = "#22e6ff"; g.shadowBlur = 18;
+        g.beginPath(); g.moveTo(cx - 8, hz); g.lineTo(cx - road(1), h); g.moveTo(cx + 8, hz); g.lineTo(cx + road(1), h); g.stroke();
+        [-0.6, 0.6, 0.3].forEach((lane, k) => { const f = ((t * 0.45 + k / 3) % 1) ** 2, y = hz + (h - hz) * f, s = 6 + 90 * f; g.fillStyle = g.shadowColor = k === 1 ? "#ffd25a" : "#ff3b5c"; g.fillRect(cx + lane * road(f) * 0.6 - s / 2, y - s, s, s); });
+        const ps = w * 0.14, px = cx - ps / 2, py = h * 0.84 - ps - Math.abs(Math.sin(t * 2.4)) * h * 0.06;
+        g.fillStyle = "#8b5cf6"; g.shadowColor = "#a78bfa"; g.shadowBlur = 40; g.fillRect(px, py, ps, ps);
+        g.shadowBlur = 0; g.strokeStyle = "#d8ccff"; g.lineWidth = 4; g.strokeRect(px, py, ps, ps);
       };
     }
   };
